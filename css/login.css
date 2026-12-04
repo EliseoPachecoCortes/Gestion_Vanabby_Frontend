@@ -1,0 +1,184 @@
+:root {
+    --login-background: #faf9f7;
+    --login-card-background: #ffffff;
+    --login-primary: #8857ef;
+    --login-primary-hover: #7043d5;
+    --login-text: #252b38;
+    --login-text-secondary: #7b7890;
+    --login-input-border: #e7e5ee;
+    --login-placeholder: #b8b8b8;
+}
+
+/* Página de inicio de sesión */
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 32px 16px;
+    background-color: var(--login-background);
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Identificación del sistema */
+
+.login-header {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.login-logo {
+    display: block;
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.login-title {
+    margin-bottom: 5px;
+    color: var(--login-text);
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.login-subtitle {
+    margin-bottom: 0;
+    color: var(--login-text-secondary);
+    font-size: 20px;
+}
+
+/* Tarjeta de acceso */
+
+.login-card {
+    width: 100%;
+    max-width: 510px;
+    min-height: 340px;
+    padding: 40px 35px;
+
+    background-color: var(--login-card-background);
+    border: 1px solid #eeebf2;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(40, 30, 80, 0.06);
+}
+
+.login-form {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+/* Campos del formulario */
+
+.login-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 15px;
+
+    background-color: #ffffff;
+    border: 1px solid var(--login-input-border);
+    border-radius: 10px;
+
+    color: var(--login-text);
+    font-size: 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-input::placeholder {
+    color: var(--login-placeholder);
+    opacity: 1;
+}
+
+.login-input:focus {
+    background-color: #ffffff;
+    border-color: var(--login-primary);
+    box-shadow: 0 0 0 0.2rem rgba(136, 87, 239, 0.16);
+}
+
+.login-password {
+    margin-top: 48px;
+}
+
+/* Recuperación de contraseña */
+
+.login-recovery-link {
+    margin-top: 24px;
+    color: #3d3d3d;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+}
+
+.login-recovery-link:hover {
+    color: var(--login-primary);
+}
+
+/* Botón de ingreso */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 165px;
+    min-height: 44px;
+    margin: 34px auto 0;
+    padding: 10px 24px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: var(--login-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(136, 87, 239, 0.25);
+
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.login-button:hover,
+.login-button:focus-visible {
+    background-color: var(--login-primary-hover);
+    color: #ffffff;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 576px) {
+
+    .login-page {
+        padding: 24px 16px;
+    }
+
+    .login-logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .login-subtitle {
+        font-size: 17px;
+    }
+
+    .login-card {
+        padding: 35px 24px;
+    }
+
+    .login-input {
+        font-size: 15px;
+    }
+
+    .login-recovery-link {
+        font-size: 15px;
+    }
+}

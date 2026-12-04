@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoreo · Repostería Vanabby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/monitoreo.css">
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="marca" href="./inicio.html" aria-label="Vanabby, página principal"><strong>VANABBY</strong><small>Repostería</small></a>
+    <nav aria-label="Navegación principal"><a class="side-btn" href="./inicio.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>Inicio</span></a></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__title" id="tituloVista"></div>
+      <div class="topbar__user">
+        <i class="bi bi-person-circle avatar-icon" aria-hidden="true"></i>
+        <div class="user-info"><strong>P. M. Ramírez</strong><small>Administrador</small></div>
+        <time class="topbar__date" id="fechaActual"></time>
+        <a class="btn-salir" href="./login.html" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ 1. HUB ============ -->
+      <section class="view" id="v-hub" data-title="Centro de Monitoreo Analítico VANABBY">
+        <h1 class="h1">Tableros de Estado y Analítica Operativa</h1>
+        <p class="muted mb">Una vista clara de tu operación, en un solo lugar.</p>
+        <div class="hub-grid">
+          <article class="card hub-card">
+            <div class="hub-card__top"><span class="ico"><i class='bi bi-truck' aria-hidden='true'></i></span><span class="badge badge-lilac">• 5 en ruta</span></div>
+            <h3>Monitoreo de Pedidos y Envíos</h3>
+            <p class="muted small">Sigue cada pedido desde la cocina hasta la puerta del cliente.</p>
+            <div class="hub-card__foot"><span class="muted small">Live Order Tracker</span><button class="btn btn-primary" data-go="v-pedidos">Abrir Módulo de Pedidos →</button></div>
+          </article>
+          <article class="card hub-card">
+            <div class="hub-card__top"><span class="ico"><i class='bi bi-box-seam' aria-hidden='true'></i></span><span class="badge badge-orange">• 3 insumos en mínimo</span></div>
+            <h3>Monitoreo de Productos y Almacén</h3>
+            <p class="muted small">Controla existencias, productos más vendidos y caducidades.</p>
+            <div class="hub-card__foot"><span class="muted small">Stock Health Index</span><button class="btn btn-primary" data-go="v-almacen">Abrir Módulo de Almacén →</button></div>
+          </article>
+          <article class="card hub-card">
+            <div class="hub-card__top"><span class="ico"><i class='bi bi-people' aria-hidden='true'></i></span><span class="badge badge-lilac">• 64.2% retorno</span></div>
+            <h3>Monitoreo de Clientes y Reseñas</h3>
+            <p class="muted small">Conoce a tus clientes y descubre lo que más les gusta.</p>
+            <div class="hub-card__foot"><span class="muted small">Customer Retention</span><button class="btn btn-primary" data-go="v-clientes">Abrir Módulo de Clientes →</button></div>
+          </article>
+          <article class="card hub-card">
+            <div class="hub-card__top"><span class="ico"><i class='bi bi-shield-check' aria-hidden='true'></i></span><span class="badge badge-lilac">• 100% trazabilidad activa</span></div>
+            <h3>Bitácora de Auditoría</h3>
+            <p class="muted small">Consulta la trazabilidad de cada acción en tu negocio.</p>
+            <div class="hub-card__foot"><span class="muted small">Security Health</span><button class="btn btn-primary" data-go="v-auditoria">Abrir Módulo de Auditoría →</button></div>
+          </article>
+        </div>
+        <footer class="hub-foot muted small"><span>VANABBY Repostería · Centro de operaciones</span><span class="ok-dot">● Todos los módulos conectados</span></footer>
+      </section>
+
+      <!-- ============ 2. PEDIDOS Y ENVÍOS ============ -->
+      <section class="view" id="v-pedidos" data-title="Monitoreo de Pedidos y Envíos" hidden>
+        <div class="row-between">
+          <button class="link-back" data-go="v-hub">← Volver al Hub Principal</button>
+          <span class="muted small" id="pedOperacion"></span>
+        </div>
+        <div class="tabs" data-periodo-group="pedidos">
+          <button class="active" data-periodo="hoy">Hoy</button><button data-periodo="semana">Semana</button><button data-periodo="mes">Mes</button><button data-periodo="custom">Personalizado</button>
+        </div>
+        <div class="kpis" id="kpisPedidos"></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="row-between"><div><h3>Tracking de Pedidos Activos</h3><p class="muted small">Próximas entregas primero</p></div>
+              <select id="filtroTracking" class="mini-select"><option value="">Estado: Todos</option><option>En camino</option><option>Listo</option><option>En cocina</option><option>Pendiente</option></select></div>
+            <div class="global-table-scroll"><table class="tabla"><thead><tr><th>Folio</th><th>Cliente</th><th>Hora Entrega</th><th>Estado</th><th>Conductor</th><th>Acciones</th></tr></thead><tbody id="tbodyTracking"></tbody></table></div>
+            <div class="row-between small muted pad-t"><span id="pieTracking"></span><button class="link" data-go="v-seguimiento">Ver Tracking Detallado →</button></div>
+          </div>
+          <div class="card">
+            <h3>Estadísticas de Entrega y Alertas</h3>
+            <div class="eficiencia">
+              <div><small class="muted">Eficiencia de Entregas</small><div class="big" id="efValor">98.5%</div><div class="bar"><i id="efBar" style="width:98.5%"></i></div><small class="muted">meta: 95%</small></div>
+              <div class="ring" id="efRing" style="--p:98.5"></div>
+            </div>
+            <div class="mini-stats"><div><b>13</b><small>Entregados</small></div><div><b>0</b><small>Cancelados</small></div><div class="warn"><b>1</b><small>Con retraso</small></div><div><b>~32 min</b><small>Tiempo promedio</small></div></div>
+            <h4 class="mt">ALERTAS ACTIVAS</h4>
+            <div class="alerta"><b><i class='bi bi-exclamation-triangle' aria-hidden='true'></i> 1 retraso · Zona Norte · Tráfico Intenso</b><p class="small">#ENV-021 · Entrega estimada 14:45 (+15 min). Conductor: E. Torres</p><p class="small muted">Cliente notificado · Cancelaciones de hoy: 0</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. PRODUCTOS Y ALMACÉN ============ -->
+      <section class="view" id="v-almacen" data-title="Monitoreo de Productos y Almacén" hidden>
+        <div class="row-between"><button class="link-back" data-go="v-hub">← Volver al Hub Principal</button><span class="muted small">Inventario sincronizado</span></div>
+        <div class="tabs" data-periodo-group="almacen"><button class="active" data-periodo="hoy">Hoy</button><button data-periodo="semana">Semana</button><button data-periodo="mes">Mes</button><button data-periodo="custom">Personalizado</button></div>
+        <div class="kpis kpis3">
+          <div class="card kpi"><div><small class="muted">Top Producto</small><div class="big">Red Velvet</div><small class="muted" id="topUds">42 uds. hoy</small></div><span class="ico"><i class='bi bi-cake2' aria-hidden='true'></i></span></div>
+          <div class="card kpi"><div><small class="muted">Insumo Crítico</small><div class="big">Harina de trigo</div><small class="muted">15% restante</small></div><span class="ico"><i class='bi bi-flower1' aria-hidden='true'></i></span></div>
+          <div class="card kpi"><div><small class="muted">Proyección de Caducidad</small><div class="big">Crema para batir</div><small class="muted">caduca en 2 días</small></div><span class="ico"><i class='bi bi-hourglass-split' aria-hidden='true'></i></span></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="row-between"><h3>Rendimiento y Nivel de Inventario</h3>
+              <select class="mini-select" id="filtroCat"><option value="">Todas las categorías</option><option>Pasteles</option><option>Individual</option><option>Tartas</option></select></div>
+            <div class="tabs inner" id="tabsRanking"><button class="active" data-rank="mas">Más vendidos</button><button data-rank="menos">Menos vendidos</button></div>
+            <div class="global-table-scroll"><table class="tabla"><thead><tr><th>Producto</th><th>Categoría</th><th>Ventas del día</th><th>Nivel de stock</th><th>Analítica</th></tr></thead><tbody id="tbodyRanking"></tbody></table></div>
+            <div class="tip">Planifica tu producción con datos del día.<br><small>Red Velvet lidera con 42 uds. · Repón los insumos críticos antes del siguiente turno.</small></div>
+          </div>
+          <div class="card">
+            <h3>Materia Prima Crítica</h3>
+            <div id="materiaCritica"></div>
+            <h4 class="mt">Por caducar</h4>
+            <div id="porCaducar"></div>
+            <div class="tip lilac">Análisis de consumo disponible<br><small>Revisa la proyección de insumos y el histórico de consumo en el módulo de Analítica de Consumo.</small>
+              <button class="btn btn-outline mt" data-go="v-consumo">Ver analítica de Harina →</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. CLIENTES Y RESEÑAS ============ -->
+      <section class="view" id="v-clientes" data-title="Monitoreo de Clientes y Reseñas" hidden>
+        <div class="row-between"><button class="link-back" data-go="v-hub">← Volver al Hub Principal</button><span class="muted small">Relación con clientes · Últimos 7 días</span></div>
+        <div class="tabs" data-periodo-group="clientes"><button class="active" data-periodo="hoy">Hoy</button><button data-periodo="semana">Semana</button><button data-periodo="mes">Mes</button><button data-periodo="custom">Personalizado</button></div>
+        <div class="two-col rev">
+          <div class="card">
+            <h3>Resumen de Clientes</h3>
+            <div class="mini-stats three"><div><b>18</b><small>Recurrentes</small></div><div><b>10</b><small>Nuevos</small></div><div><b>28</b><small>Total</small></div></div>
+            <div class="bar"><i style="width:64.2%"></i></div>
+            <p class="badge badge-lilac mt"><i class='bi bi-arrow-repeat' aria-hidden='true'></i> 64.2% tasa de retorno</p>
+            <p class="chip-activos"><span class="badge badge-lilac">• Clientes activos</span> <span class="muted small">64.2% retorno · 35.8% nuevo</span></p>
+          </div>
+          <div class="card">
+            <div class="row-between"><h3>Análisis de Sentimiento y Reseñas Recientes</h3><b class="rating">★ 5.0</b></div>
+            <div class="sent small"><span class="g">● Positivo 94%</span><span class="o">● Neutro 4%</span><span class="r">● Negativo 2%</span></div>
+            <div id="listaResenas"></div>
+            <button class="link-back" data-go="v-cliente-detalle">Ver Perfil de Cliente →</button>
+          </div>
+        </div>
+        <div class="two-col rev">
+          <div class="card"><div class="row-between"><h3>Ventas por Período</h3><span class="muted small">Semana <i class='bi bi-chevron-down' aria-hidden='true'></i></span></div><p class="muted small" id="ventasTotal"></p><div class="bars" id="chartVentas"></div><div class="row-between small mt"><span id="ventasHoy"></span><span class="ok-dot">▲ 8.3% vs ayer</span></div></div>
+          <div class="card"><h3>Horas y Días de Mayor Demanda</h3><p class="muted small">Patrón semanal · últimas 4 semanas</p><div id="heatmap"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ 5. AUDITORÍA ============ -->
+      <section class="view" id="v-auditoria" data-title="Bitácora de Auditoría" hidden>
+        <button class="link-back" data-go="v-hub">← Volver al Hub Principal</button>
+        <div class="row-between mb">
+          <span class="muted small"><i class='bi bi-shield-check' aria-hidden='true'></i> Registro inalterable · Todos los roles · Solo lectura</span>
+          <div class="row-gap"><span class="badge badge-red" id="contSensibles"></span><button class="btn btn-outline" id="btnExportarBitacora"><i class='bi bi-box-arrow-up' aria-hidden='true'></i> Exportar bitácora</button></div>
+        </div>
+        <div class="filtros">
+          <input type="search" id="audBuscar" placeholder="Buscar usuario, acción...">
+          <select id="audRol"><option value="">Rol</option></select>
+          <select id="audModulo"><option value="">Módulo</option></select>
+          <button class="btn btn-light" id="audSensibles"><i class='bi bi-exclamation-triangle' aria-hidden='true'></i> Acciones sensibles</button>
+          <input type="date" id="audFecha">
+        </div>
+        <div class="card nopad">
+          <div class="row-between pad"><h3>Actividad del sistema</h3><span class="muted small" id="audResumen"></span></div>
+          <div class="global-table-scroll"><table class="tabla"><thead><tr><th>Fecha/Hora</th><th>Usuario</th><th>Rol</th><th>Módulo</th><th>Acción realizada</th><th>Registro afectado</th><th>Modificación (anterior → nuevo)</th><th>IP</th><th>Dispositivo</th><th>Acción</th></tr></thead><tbody id="tbodyAud"></tbody></table></div>
+          <p class="muted small pad"><i class='bi bi-info-circle' aria-hidden='true'></i> Las filas resaltadas identifican cambios de precio y cancelaciones de pago.</p>
+        </div>
+      </section>
+
+      <!-- ============ 6. DETALLE: CONSUMO ============ -->
+      <section class="view" id="v-consumo" data-title="Analítica de Consumo - Harina de Trigo" hidden>
+        <button class="link-back" data-go="v-almacen">← Volver a Monitoreo de Almacén</button>
+        <p class="muted small">Harina de Trigo · #INS-004 · Categoría: Harinas y derivados · Sincronizado · 13 Oct 2026, 14:30</p>
+        <h2 class="mb">Harina de Trigo <span class="badge badge-red">• Nivel Crítico · 15%</span></h2>
+        <div class="kpis kpis3">
+          <div class="card kpi"><div><small class="muted">Stock Actual</small><div class="big red">15 kg</div><small class="muted">Mínimo recomendado: 50 kg</small></div><span class="ico"><i class='bi bi-exclamation-triangle' aria-hidden='true'></i></span></div>
+          <div class="card kpi"><div><small class="muted">Consumo Promedio Diario</small><div class="big">12 kg / día</div><small class="muted">Promedio últimos 30 días</small></div><span class="ico"><i class='bi bi-graph-up-arrow' aria-hidden='true'></i></span></div>
+          <div class="card kpi"><div><small class="muted">Días de Autonomía Restantes</small><div class="big red" id="autonomia"></div><small class="red small">▲ Reabastecimiento urgente</small></div><span class="ico"><i class='bi bi-calendar-check' aria-hidden='true'></i></span></div>
+        </div>
+        <div class="two-col">
+          <div class="card"><h3>Consumo histórico · últimos 30 días</h3><div class="row-between"><p class="muted small">Consumo real vs umbral de reorden (solo lectura)</p><div class="leyenda-linea"><span><i style="background:#7c5cf0"></i>Consumo real</span><span><i style="background:#dc2626"></i>Umbral de reorden</span></div></div><div id="chartConsumo"></div></div>
+          <div>
+            <div class="card"><h3>Tiempo de entrega · Proveedores</h3><div id="proveedoresTiempo"></div><div class="tip lilac small">Proveedor recomendado: Molinos del Sur · Lead time más corto para reposición urgente.</div></div>
+            <div class="card mt"><div class="global-table-scroll"><table class="tabla"><thead><tr><th>Lote</th><th>Cantidad</th><th>Caducidad</th><th>Estado</th></tr></thead><tbody>
+              <tr><td class="link">#LT-2241</td><td>8 kg</td><td>15 Oct 2026</td><td><span class="badge badge-orange">• 2 días</span></td></tr>
+              <tr><td class="link">#LT-2238</td><td>7 kg</td><td>18 Oct 2026</td><td><span class="badge badge-orange">• 5 días</span></td></tr>
+              <tr><td class="link">#LT-2235</td><td>0 kg</td><td>13 Oct 2026</td><td><span class="badge badge-red">• Agotado</span></td></tr></tbody></table></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. DETALLE: CLIENTE ============ -->
+      <section class="view" id="v-cliente-detalle" data-title="Analítica de Cliente - Ana García" hidden>
+        <button class="link-back" data-go="v-clientes">← Volver a Monitoreo de Clientes</button>
+        <div class="card perfil">
+          <div class="avatar-lg">AG</div>
+          <div><h2>Ana García</h2><span class="badge badge-lilac">• VIP / Recurrente</span><p class="muted small mt">ana.garcia@email.com · 55 1234 5678</p></div>
+          <div class="perfil__k"><small class="muted">Lifetime Value</small><b>$12,450 MXN</b></div>
+          <div class="perfil__k"><small class="muted">Total Orders</small><b>8</b></div>
+          <div class="perfil__k"><small class="muted">Avg Ticket</small><b>$1,556 MXN</b></div>
+        </div>
+        <div class="two-col rev">
+          <div class="card"><div class="row-between"><h3>Historial de Pedidos</h3><span class="muted small">8 pedidos</span></div>
+            <div class="global-table-scroll"><table class="tabla"><thead><tr><th>Folio</th><th>Date</th><th>Items</th><th>Amount</th><th>Status</th></tr></thead><tbody id="tbodyHistorial"></tbody></table></div>
+            <p class="muted small mt">Mostrando 4 de 8 pedidos</p></div>
+          <div class="card"><h3>Reseñas y preferencias</h3>
+            <div class="resena"><div class="avatar-sm">AG</div><div><b>Ana García</b> <span class="stars">★★★★★</span><br><small class="muted">13 Oct 2026 · Compra verificada</small></div></div>
+            <blockquote>“El Red Velvet tiene un sabor increíble… ¡Mi favorito! Siempre cuidan cada detalle.”<br><small class="rubros">Sabor <span class="stars">★★★★★</span> · Atención <span class="stars">★★★★★</span></small></blockquote>
+            <div class="two-col rev inner">
+              <div><h4>Productos favoritos</h4><div class="donut-wrap"><div class="donut" style="background:conic-gradient(#7c3aed 0 62.5%,#a78bfa 62.5% 87.5%,#ddd6fe 87.5% 100%)"></div>
+                <ul class="leyenda"><li><i style="background:#7c3aed"></i>Red Velvet 62.5%</li><li><i style="background:#a78bfa"></i>Cupcakes 25%</li><li><i style="background:#ddd6fe"></i>Otros 12.5%</li></ul></div></div>
+              <div><h4>Historial de calificación</h4><div id="chartRating"></div></div>
+            </div>
+            <p class="muted small">Cliente desde febrero de 2026 · Prefiere entregas por la tarde.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ 8. DETALLE: SEGUIMIENTO ============ -->
+      <section class="view" id="v-seguimiento" data-title="Seguimiento en Tiempo Real #PD-1052" hidden>
+        <button class="link-back" data-go="v-pedidos">← Volver a Monitoreo de Pedidos</button>
+        <div class="two-col rev">
+          <div>
+            <div class="card perfil2"><div class="avatar-sm lg">AG</div><div><b>Ana García</b><br><small class="muted">Cliente VIP · 8 pedidos</small><p class="small mt"><i class='bi bi-geo-alt' aria-hidden='true'></i> Av. Reforma 123<br><span class="muted">Zona Norte, Ciudad de México · Tel. 55 1234 5678</span></p></div><span class="badge badge-lilac">• En Ruta</span></div>
+            <div class="card mt"><div class="row-between"><h3>Desglose del pedido</h3><span class="badge badge-green">• Pagado</span></div>
+              <div class="item-ped"><span class="ico"><i class='bi bi-cake2' aria-hidden='true'></i></span><div><b>Red Velvet Aniversario - $1,500 MXN</b><br><small class="muted">1 pastel · 12 porciones · Mensaje: "Feliz aniversario"</small></div></div>
+              <div class="row-between small mt"><span class="muted">Total pagado · Transferencia #PG-0812</span><b>$1,500 MXN</b></div></div>
+            <div class="card mt"><h3>Seguimiento del pedido</h3><div class="timeline" id="timeline"></div></div>
+          </div>
+          <div class="card">
+            <h3>Envío y repartidor</h3>
+            <div class="two-col rev inner"><div class="box"><small class="muted">Repartidor asignado</small><br><b>E. Torres</b> <small class="muted">ID: DRV-882</small></div><div class="box"><small class="muted">Hora estimada de entrega</small><br><b>14:45</b> <small class="red">+15 min estimado</small></div></div>
+            <div class="row-between small mt"><b>Ruta de entrega · #ENV-021</b><span class="link">Zona Norte</span></div>
+            <svg class="mapa" viewBox="0 0 360 200" aria-label="Mapa ilustrativo de la ruta">
+              <rect width="360" height="200" fill="#eef0ec"/>
+              <g fill="#dfe3dc"><rect x="10" y="10" width="90" height="60"/><rect x="115" y="10" width="110" height="60"/><rect x="240" y="10" width="110" height="60"/><rect x="10" y="85" width="90" height="50"/><rect x="240" y="85" width="110" height="50"/><rect x="10" y="150" width="340" height="40"/></g>
+              <rect x="125" y="85" width="100" height="50" fill="#d3e5d0" rx="6"/>
+              <polyline id="ruta" points="35,150 35,110 105,110 105,70 235,70 235,25" fill="none" stroke="#7c5cf0" stroke-width="3"/>
+              <circle cx="35" cy="150" r="5" fill="#fff" stroke="#7c5cf0" stroke-width="2"/>
+              <circle id="camion" cx="105" cy="90" r="9" fill="#7c5cf0"/><path id="camionIco" d="M0 0h7v5H0zM7 1.5h2.5L11 3v2H7z" fill="#fff" transform="translate(99 87)"/>
+              <circle cx="244" cy="19" r="3.5" fill="#7c5cf0"/><text x="251" y="22" font-size="10" fill="#333">Zona Norte</text>
+              <rect x="22" y="158" width="104" height="16" rx="8" fill="#fff" stroke="#e0dcef"/><text x="30" y="169" font-size="8" fill="#666">GPS · Última ubicación 14:30</text>
+            </svg>
+            <div class="row-between mt"><span class="small">Velocidad actual</span><span class="badge badge-lilac" id="velocidad">32 km/h</span></div>
+            <div class="alerta amarilla small"><i class='bi bi-clock' aria-hidden='true'></i> Tráfico intenso · Retraso estimado de 15 min</div>
+            <p class="muted small mt">El cliente ha sido notificado de la nueva hora de llegada.<br>GPS 19.4621° N · 99.1284° O</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 9. DETALLE: INSPECCIÓN DE REGISTRO ============ -->
+      <section class="view" id="v-inspeccion" data-title="Inspección de Registro" hidden>
+        <button class="link-back" data-go="v-auditoria">← Volver a Bitácora</button>
+        <div class="card insp">
+          <div class="alerta" id="inspAlerta"></div>
+          <div class="row-between mt"><h2 id="inspTitulo"></h2><span class="badge badge-lilac">• Solo lectura</span></div>
+          <p class="muted small" id="inspSub"></p>
+          <div class="form-grid mt" id="inspDatos"></div>
+          <div class="form-grid mt" id="inspValores"></div>
+          <div class="row-between mt"><div><b class="small">Registro protegido e inalterable</b><br><small class="muted">Conserva el historial completo de la modificación.</small></div><button class="btn btn-primary" id="btnReportePDF"><i class="bi bi-download" aria-hidden="true"></i> Descargar Reporte PDF</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/validaciones.js"></script>
+<script src="../js/cp-autocomplete.js"></script>
+<script src="../js/monitoreo.js"></script>
+</body>
+</html>

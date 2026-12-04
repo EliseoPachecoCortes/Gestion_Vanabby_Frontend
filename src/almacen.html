@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Almacén | Repostería Vanabby</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/almacen.css">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+
+    <!-- Navegación lateral -->
+    <aside class="menu-lateral position-fixed top-0 start-0 h-100 border-end">
+
+        <a href="./inicio.html" class="marca d-block text-center text-decoration-none py-4">
+            <strong>VANABBY</strong>
+            <small class="d-block">Repostería</small>
+        </a>
+
+        <nav class="px-2" aria-label="Navegación principal">
+
+            <a href="./inicio.html"
+               class="enlace-menu d-flex flex-column align-items-center gap-2 rounded-3 py-3">
+
+                <i class="bi bi-house-door fs-4" aria-hidden="true"></i>
+                <span>Inicio</span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <!-- Barra superior -->
+        <header class="barra-superior bg-white border-bottom d-flex align-items-center justify-content-end gap-3 px-4">
+
+            <i class="bi bi-person-circle fs-1" aria-hidden="true"></i>
+
+            <div class="datos-usuario">
+                <strong class="d-block">P. M. Ramírez</strong>
+                <small class="text-secondary">Administrador</small>
+            </div>
+
+            <time id="fecha-actual" class="border-start ps-3 text-nowrap"></time>
+
+            <a href="./login.html"
+               class="text-dark fs-4 ms-2"
+               aria-label="Cerrar sesión">
+
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+
+            </a>
+
+        </header>
+
+        <main class="container-fluid px-3 px-lg-4 py-4">
+
+            <!-- LISTADO DE INSUMOS -->
+            <section id="vista-listado" class="vista-almacen" aria-labelledby="titulo-almacen">
+
+                <header class="mb-3">
+
+                    <h1 id="titulo-almacen" class="fs-4 fw-bold mb-1">
+                        Almacén
+                    </h1>
+
+                    <p class="small text-secondary mb-0">
+                        Control de insumos y existencias.
+                    </p>
+
+                </header>
+
+                <!-- Indicadores -->
+                <section class="row g-3 mb-3" aria-label="Resumen del almacén">
+
+                    <div class="col-md-4">
+
+                        <article class="card tarjeta-panel h-100">
+
+                            <div class="card-body d-flex align-items-center gap-3">
+
+                                <span class="icono-indicador">
+                                    <i class="bi bi-box-seam" aria-hidden="true"></i>
+                                </span>
+
+                                <div>
+                                    <h2 class="small text-secondary fw-normal mb-1">
+                                        Insumos totales
+                                    </h2>
+
+                                    <strong class="fs-4" id="indicador-total">0</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <article class="card tarjeta-panel h-100">
+
+                            <div class="card-body d-flex align-items-center gap-3">
+
+                                <span class="icono-indicador">
+                                    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                                </span>
+
+                                <div>
+                                    <h2 class="small text-secondary fw-normal mb-1">
+                                        Stock bajo
+                                    </h2>
+
+                                    <strong class="fs-4" id="indicador-bajo">0</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <article class="card tarjeta-panel h-100">
+
+                            <div class="card-body d-flex align-items-center gap-3">
+
+                                <span class="icono-indicador">
+                                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                                </span>
+
+                                <div>
+                                    <h2 class="small text-secondary fw-normal mb-1">
+                                        Por caducar
+                                    </h2>
+
+                                    <strong class="fs-4" id="indicador-caducar">0</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- Búsqueda y acceso al registro -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                    <form id="formulario-busqueda"
+                          class="input-group input-group-sm campo-busqueda"
+                          role="search">
+
+                        <label for="buscar-insumo" class="visually-hidden">
+                            Buscar insumo
+                        </label>
+
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-secondary" aria-hidden="true"></i>
+                        </span>
+
+                        <input id="buscar-insumo"
+                               type="search"
+                               class="form-control border-start-0"
+                               placeholder="Buscar insumo...">
+
+                    </form>
+
+                    <div class="d-flex gap-2">
+                        <button type="button"
+                                class="btn btn-outline-secondary btn-sm px-3"
+                                data-vista="sugerencia">
+                            <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>
+                            Sugerencia de compra
+                        </button>
+                        <button type="button"
+                                class="btn boton-morado btn-sm px-3"
+                                data-vista="agregar">
+                            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                            Agregar insumo
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Tabla de insumos -->
+                <section class="card tarjeta-panel overflow-hidden"
+                         aria-labelledby="titulo-listado">
+
+                    <h2 id="titulo-listado" class="visually-hidden">
+                        Lista de insumos almacenados
+                    </h2>
+
+                    <div class="table-responsive">
+
+                        <table class="table tabla-insumos align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+                                    <th scope="col">Insumo</th>
+                                    <th scope="col">Categoría</th>
+                                    <th scope="col">Existencia</th>
+                                    <th scope="col">Unidad</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-insumos">
+
+                                <!-- Harina de trigo -->
+                                <tr
+                                    data-nombre="Harina de trigo"
+                                    data-categoria="Harinas"
+                                    data-existencia="25"
+                                    data-unidad="kg"
+                                    data-minimo="5"
+                                    data-caducidad="2026-11-15"
+                                    data-estado="Disponible"
+                                >
+
+                                    <th scope="row">Harina de trigo</th>
+                                    <td>Harinas</td>
+                                    <td>25</td>
+                                    <td>kg</td>
+
+                                    <td>
+                                        <span class="badge estado-disponible">
+                                            Disponible
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="detalle"
+                                                    aria-label="Ver harina de trigo">
+
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="editar"
+                                                    aria-label="Editar harina de trigo">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal-eliminar-insumo"
+                                                    aria-label="Eliminar harina de trigo">
+
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Azúcar refinada -->
+                                <tr
+                                    data-nombre="Azúcar refinada"
+                                    data-categoria="Endulzantes"
+                                    data-existencia="4"
+                                    data-unidad="kg"
+                                    data-minimo="5"
+                                    data-caducidad="2027-03-20"
+                                    data-estado="Bajo"
+                                >
+
+                                    <th scope="row">Azúcar refinada</th>
+                                    <td>Endulzantes</td>
+                                    <td>4</td>
+                                    <td>kg</td>
+
+                                    <td>
+                                        <span class="badge estado-bajo">
+                                            Bajo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="detalle"
+                                                    aria-label="Ver azúcar refinada">
+
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="editar"
+                                                    aria-label="Editar azúcar refinada">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal-eliminar-insumo"
+                                                    aria-label="Eliminar azúcar refinada">
+
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Mantequilla -->
+                                <tr
+                                    data-nombre="Mantequilla sin sal"
+                                    data-categoria="Lácteos"
+                                    data-existencia="2"
+                                    data-unidad="kg"
+                                    data-minimo="5"
+                                    data-caducidad="2026-11-02"
+                                    data-estado="Crítico"
+                                >
+
+                                    <th scope="row">Mantequilla sin sal</th>
+                                    <td>Lácteos</td>
+                                    <td>2</td>
+                                    <td>kg</td>
+
+                                    <td>
+                                        <span class="badge estado-critico">
+                                            Crítico
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="detalle"
+                                                    aria-label="Ver mantequilla sin sal">
+
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="editar"
+                                                    aria-label="Editar mantequilla sin sal">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal-eliminar-insumo"
+                                                    aria-label="Eliminar mantequilla sin sal">
+
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Huevos -->
+                                <tr
+                                    data-nombre="Huevos"
+                                    data-categoria="Huevos"
+                                    data-existencia="36"
+                                    data-unidad="pzas"
+                                    data-minimo="12"
+                                    data-caducidad="2026-11-05"
+                                    data-estado="Disponible"
+                                >
+
+                                    <th scope="row">Huevos</th>
+                                    <td>Huevos</td>
+                                    <td>36</td>
+                                    <td>pzas</td>
+
+                                    <td>
+                                        <span class="badge estado-disponible">
+                                            Disponible
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="detalle"
+                                                    aria-label="Ver huevos">
+
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="editar"
+                                                    aria-label="Editar huevos">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal-eliminar-insumo"
+                                                    aria-label="Eliminar huevos">
+
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Cacao -->
+                                <tr
+                                    data-nombre="Cacao en polvo"
+                                    data-categoria="Chocolates"
+                                    data-existencia="3"
+                                    data-unidad="kg"
+                                    data-minimo="5"
+                                    data-caducidad="2027-06-01"
+                                    data-estado="Bajo"
+                                >
+
+                                    <th scope="row">Cacao en polvo</th>
+                                    <td>Chocolates</td>
+                                    <td>3</td>
+                                    <td>kg</td>
+
+                                    <td>
+                                        <span class="badge estado-bajo">
+                                            Bajo
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="detalle"
+                                                    aria-label="Ver cacao en polvo">
+
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="editar"
+                                                    aria-label="Editar cacao en polvo">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal-eliminar-insumo"
+                                                    aria-label="Eliminar cacao en polvo">
+
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Vainilla -->
+                                <tr
+                                    data-nombre="Vainilla"
+                                    data-categoria="Esencias"
+                                    data-existencia="250"
+                                    data-unidad="ml"
+                                    data-minimo="100"
+                                    data-caducidad="2027-09-01"
+                                    data-estado="Disponible"
+                                >
+
+                                    <th scope="row">Vainilla</th>
+                                    <td>Esencias</td>
+                                    <td>250</td>
+                                    <td>ml</td>
+
+                                    <td>
+                                        <span class="badge estado-disponible">
+                                            Disponible
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="detalle"
+                                                    aria-label="Ver vainilla">
+
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-vista="editar"
+                                                    aria-label="Editar vainilla">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-light btn-sm btn-solo-icono"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal-eliminar-insumo"
+                                                    aria-label="Eliminar vainilla">
+
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="sin-resultados"
+                       class="text-secondary text-center py-4 mb-0"
+                       hidden>
+
+                        No se encontraron insumos.
+
+                    </p>
+
+                    <footer class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-3 py-3">
+
+                        <small id="contador-insumos" class="text-secondary">
+                            Mostrando 1–6 de 248 insumos
+                        </small>
+
+                        <nav aria-label="Paginación del almacén">
+
+                            <ul class="pagination pagination-sm mb-0">
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">‹</span>
+                                </li>
+
+                                <li class="page-item active" aria-current="page">
+                                    <span class="page-link">1</span>
+                                </li>
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">2</span>
+                                </li>
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">3</span>
+                                </li>
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">…</span>
+                                </li>
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">42</span>
+                                </li>
+
+                                <li class="page-item disabled">
+                                    <span class="page-link">›</span>
+                                </li>
+
+                            </ul>
+
+                        </nav>
+
+                    </footer>
+
+                </section>
+
+            </section>
+
+
+            <!-- DETALLE DEL INSUMO -->
+            <section id="vista-detalle"
+                     class="vista-almacen d-none"
+                     aria-labelledby="titulo-detalle">
+
+                <header class="mb-4">
+
+                    <button type="button"
+                            class="btn btn-link boton-volver p-0 mb-2"
+                            data-vista="listado">
+
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        Volver a almacén
+
+                    </button>
+
+                    <h1 id="titulo-detalle" class="fs-4 fw-bold mb-1">
+                        Detalles del insumo
+                    </h1>
+
+                    <p class="small text-secondary mb-0">
+                        Información del producto almacenado.
+                    </p>
+
+                </header>
+
+                <article class="card tarjeta-panel formulario-contenedor mx-auto">
+
+                    <header class="card-header bg-white d-flex justify-content-between align-items-center gap-3 p-4">
+
+                        <h2 id="detalle-nombre" class="fs-5 fw-bold mb-0">
+                            Harina de trigo
+                        </h2>
+
+                        <span id="detalle-estado"
+                              class="badge estado-disponible">
+                            Disponible
+                        </span>
+
+                    </header>
+
+                    <div class="card-body p-4">
+
+                        <dl class="row g-4 mb-0">
+
+                            <div class="col-sm-6">
+
+                                <dt>Nombre</dt>
+                                <dd id="detalle-nombre-campo">Harina de trigo</dd>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <dt>Categoría</dt>
+                                <dd id="detalle-categoria">Harinas</dd>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <dt>Existencia actual</dt>
+                                <dd id="detalle-existencia">25 kg</dd>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <dt>Stock mínimo</dt>
+                                <dd id="detalle-minimo">5 kg</dd>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <dt>Fecha de caducidad</dt>
+                                <dd id="detalle-caducidad">15 nov 2026</dd>
+
+                            </div>
+
+                        </dl>
+
+                        <hr class="my-4">
+
+                        <section aria-labelledby="titulo-lotes">
+
+                            <h3 id="titulo-lotes" class="fs-6 fw-bold mb-1">Lotes del insumo</h3>
+                            <p class="small text-secondary">Se usa primero el lote que caduca antes (FEFO). Los lotes caducados no se usan en producción.</p>
+
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">Lote</th>
+                                            <th scope="col">Cantidad</th>
+                                            <th scope="col">Caducidad</th>
+                                            <th scope="col">Orden de uso</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-lotes"></tbody>
+                                </table>
+                            </div>
+
+                            <p id="sin-lotes" class="small text-secondary" hidden>Este insumo no tiene lotes con existencia.</p>
+
+                            <div id="formulario-lote" class="row g-2 align-items-end">
+                                <div class="col-sm-4">
+                                    <label for="lote-numero" class="form-label small">Número de lote</label>
+                                    <input id="lote-numero" class="form-control form-control-sm" maxlength="30" autocomplete="off">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="lote-cantidad" class="form-label small">Cantidad</label>
+                                    <input id="lote-cantidad" type="number" min="0" step="any" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="lote-caducidad" class="form-label small">Caducidad</label>
+                                    <input id="lote-caducidad" type="date" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-sm-2">
+                                    <button id="agregar-lote" type="button" class="btn boton-morado btn-sm w-100"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i> Registrar entrada</button>
+                                </div>
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <footer class="card-footer bg-white d-flex justify-content-end gap-2 p-3">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-vista="listado">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
+                        </button>
+
+                        <button type="button"
+                                class="btn boton-morado"
+                                data-vista="editar">
+                            <i class="bi bi-pencil" aria-hidden="true"></i> Editar insumo
+                        </button>
+
+                    </footer>
+
+                </article>
+
+            </section>
+
+
+            <!-- AGREGAR / EDITAR INSUMO -->
+            <section id="vista-formulario"
+                     class="vista-almacen d-none"
+                     aria-labelledby="titulo-formulario">
+
+                <header class="mb-4">
+
+                    <button type="button"
+                            class="btn btn-link boton-volver p-0 mb-2"
+                            data-vista="listado">
+
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        Volver a almacén
+
+                    </button>
+
+                    <h1 id="titulo-formulario" class="fs-4 fw-bold mb-1">
+                        Agregar insumo
+                    </h1>
+
+                    <p id="descripcion-formulario" class="small text-secondary mb-0">
+                        Registrar un nuevo insumo en el almacén.
+                    </p>
+
+                </header>
+
+                <form id="formulario-insumo"
+                      class="card tarjeta-panel formulario-contenedor mx-auto">
+
+                    <header class="card-header bg-white p-4">
+
+                        <h2 id="titulo-datos" class="fs-6 fw-bold mb-1">
+                            Información del insumo
+                        </h2>
+
+                        <p class="small text-secondary mb-0">
+                            Los campos marcados con * son obligatorios.
+                        </p>
+
+                    </header>
+
+                    <div class="card-body p-4">
+
+                        <div class="row g-3">
+
+                            <!-- Nombre -->
+                            <div class="col-sm-6">
+
+                                <label for="insumo-nombre" class="form-label">
+                                    Nombre del insumo <span class="texto-morado">*</span>
+                                </label>
+
+                                <input id="insumo-nombre"
+                                       name="nombre"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. Harina de trigo"
+                                       required>
+
+                            </div>
+
+                            <!-- Categoría -->
+                            <div class="col-sm-6">
+
+                                <label for="insumo-categoria" class="form-label">
+                                    Categoría <span class="texto-morado">*</span>
+                                </label>
+
+                                <select id="insumo-categoria"
+                                        name="categoria"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="" selected disabled>
+                                        Seleccionar categoría
+                                    </option>
+
+                                    <option value="Harinas">Harinas</option>
+                                    <option value="Endulzantes">Endulzantes</option>
+                                    <option value="Lácteos">Lácteos</option>
+                                    <option value="Huevos">Huevos</option>
+                                    <option value="Chocolates">Chocolates</option>
+                                    <option value="Esencias">Esencias</option>
+                                    <option value="Otros">Otros</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Cantidad -->
+                            <div class="col-sm-6">
+
+                                <label for="insumo-cantidad" class="form-label">
+                                    <span id="etiqueta-cantidad">Cantidad inicial</span>
+                                    <span class="texto-morado">*</span>
+                                </label>
+
+                                <input id="insumo-cantidad"
+                                       name="cantidad"
+                                       type="number"
+                                       class="form-control"
+                                       min="0"
+                                       step="0.01"
+                                       placeholder="0"
+                                       required>
+
+                            </div>
+
+                            <!-- Unidad -->
+                            <div class="col-sm-6">
+
+                                <label for="insumo-unidad" class="form-label">
+                                    Unidad de medida <span class="texto-morado">*</span>
+                                </label>
+
+                                <select id="insumo-unidad"
+                                        name="unidad"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="" selected disabled>
+                                        Seleccionar unidad
+                                    </option>
+
+                                    <option value="kg">Kilogramos (kg)</option>
+                                    <option value="g">Gramos (g)</option>
+                                    <option value="L">Litros (L)</option>
+                                    <option value="ml">Mililitros (ml)</option>
+                                    <option value="pzas">Piezas (pzas)</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Stock mínimo -->
+                            <div class="col-sm-6">
+
+                                <label for="insumo-minimo" class="form-label">
+                                    Stock mínimo <span class="texto-morado">*</span>
+                                </label>
+
+                                <input id="insumo-minimo"
+                                       name="minimo"
+                                       type="number"
+                                       class="form-control"
+                                       min="0"
+                                       step="0.01"
+                                       placeholder="0"
+                                       required>
+
+                            </div>
+
+                            <!-- Caducidad -->
+                            <div class="col-sm-6">
+
+                                <label for="insumo-caducidad" class="form-label">
+                                    Fecha de caducidad
+                                    <span class="text-secondary fw-normal">(opcional)</span>
+                                </label>
+
+                                <input id="insumo-caducidad"
+                                       name="caducidad"
+                                       type="date"
+                                       class="form-control">
+
+                            </div>
+
+                            <!-- Motivo del ajuste (solo si cambia la existencia al editar) -->
+                            <div class="col-sm-12" id="campo-motivo" hidden>
+                                <label for="insumo-motivo" class="form-label">
+                                    Motivo del ajuste de existencia
+                                    <span class="text-secondary fw-normal">(obligatorio si cambias la cantidad)</span>
+                                </label>
+                                <input id="insumo-motivo"
+                                       name="motivo"
+                                       type="text"
+                                       maxlength="120"
+                                       class="form-control"
+                                       placeholder="Ej. merma, conteo físico, error de captura">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <footer class="card-footer bg-white d-flex justify-content-end gap-2 p-3">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-vista="listado">
+                            <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                        </button>
+
+                        <button id="guardar-insumo"
+                                type="button"
+                                class="btn boton-morado"
+                                data-vista="listado">
+                            <i class="bi bi-check-lg" aria-hidden="true"></i> Guardar insumo
+                        </button>
+
+                    </footer>
+
+                </form>
+
+            </section>
+
+
+            <!-- SUGERENCIA DE COMPRA -->
+            <section id="vista-sugerencia"
+                     class="vista-almacen d-none"
+                     aria-labelledby="titulo-sugerencia">
+
+                <header class="mb-4">
+
+                    <button type="button"
+                            class="btn btn-link boton-volver p-0 mb-2"
+                            data-vista="listado">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        Volver a almacén
+                    </button>
+
+                    <h1 id="titulo-sugerencia" class="fs-4 fw-bold mb-1">
+                        Sugerencia de compra
+                    </h1>
+
+                    <p class="small text-secondary mb-0">
+                        Insumos con stock bajo o crítico. La cantidad sugerida lleva cada insumo al doble de su mínimo.
+                    </p>
+
+                </header>
+
+                <article class="card tarjeta-panel overflow-hidden">
+
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Insumo</th>
+                                    <th scope="col">Existencia</th>
+                                    <th scope="col">Mínimo</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Cantidad sugerida</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-sugerencia"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="sin-sugerencias" class="p-4 mb-0 text-secondary" hidden>
+                        Todos los insumos están por encima de su mínimo.
+                    </p>
+
+                    <footer class="card-footer bg-white d-flex justify-content-end gap-2 p-3">
+                        <button id="exportar-sugerencia" type="button" class="btn btn-outline-secondary"><i class="bi bi-download" aria-hidden="true"></i> Exportar CSV</button>
+                        <a href="./compras.html" class="btn boton-morado">Ir a Compras</a>
+                    </footer>
+
+                </article>
+
+            </section>
+        </main>
+
+    </div>
+
+
+    <!-- MODAL: ELIMINAR INSUMO -->
+    <div class="modal fade"
+         id="modal-eliminar-insumo"
+         tabindex="-1"
+         aria-labelledby="titulo-eliminar"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-eliminar">
+
+            <article class="modal-content modal-vanabby">
+
+                <div class="modal-body p-4">
+
+                    <span class="icono-eliminar mb-3">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                    </span>
+
+                    <h2 id="titulo-eliminar" class="fs-5 fw-bold mb-2">
+                        Eliminar insumo
+                    </h2>
+
+                    <p class="text-secondary small mb-3">
+                        ¿Estás seguro de que deseas eliminar este insumo?
+                    </p>
+
+                    <p id="eliminar-nombre"
+                       class="bg-body-tertiary rounded-3 p-3 fw-semibold mb-3">
+                        Harina de trigo
+                    </p>
+
+                    <p class="text-secondary small mb-0">
+                        Esta acción no se puede deshacer.
+                    </p>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button type="button" id="confirmar-eliminar-insumo"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal">
+
+                        <i class="bi bi-trash" aria-hidden="true"></i> Eliminar
+
+                    </button>
+
+                </footer>
+
+            </article>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/cp-autocomplete.js"></script>
+    <script src="../js/inventario.js"></script>
+    <script src="../js/almacen.js"></script>
+
+</body>
+</html>

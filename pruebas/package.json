@@ -1,0 +1,11 @@
+{
+  "name": "vanabby-pruebas",
+  "private": true,
+  "description": "Pruebas de las pantallas de Repostería Vanabby (se ejecutan en jsdom, sin navegador)",
+  "scripts": {
+    "test": "node correr.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.0"
+  }
+}

@@ -1,0 +1,141 @@
+
+<section
+    id="vista-formulario"
+    class="vista-almacen"
+    aria-labelledby="titulo-formulario"
+    hidden
+>
+    <header class="encabezado-pagina">
+
+        <button
+            type="button"
+            class="boton-volver"
+            data-vista="listado"
+        >
+            ← Volver a almacén
+        </button>
+
+        <h1 id="titulo-formulario">Agregar insumo</h1>
+
+        <p id="descripcion-formulario">
+            Registrar un nuevo insumo en el almacén.
+        </p>
+
+    </header>
+
+    <form id="formulario-insumo" class="tarjeta-formulario">
+
+        <header class="encabezado-tarjeta">
+            <h2 id="titulo-datos">Información del insumo</h2>
+            <p>Los campos marcados con * son obligatorios.</p>
+        </header>
+
+        <fieldset class="campos-insumo">
+
+            <legend class="titulo-oculto">Datos del insumo</legend>
+
+            <label for="insumo-nombre">
+                Nombre del insumo *
+                <input
+                    type="text"
+                    id="insumo-nombre"
+                    name="nombre"
+                    placeholder="Ej. Harina de trigo"
+                    required
+                >
+            </label>
+
+            <label for="insumo-categoria">
+                Categoría *
+                <select
+                    id="insumo-categoria"
+                    name="categoria"
+                    required
+                >
+                    <option value="">Seleccionar categoría</option>
+                    <option value="Harinas">Harinas</option>
+                    <option value="Endulzantes">Endulzantes</option>
+                    <option value="Lácteos">Lácteos</option>
+                    <option value="Huevos">Huevos</option>
+                    <option value="Chocolates">Chocolates</option>
+                    <option value="Esencias">Esencias</option>
+                    <option value="Otros">Otros</option>
+                </select>
+            </label>
+
+            <label for="insumo-cantidad">
+                <span id="etiqueta-cantidad">Cantidad inicial</span> *
+                <input
+                    type="number"
+                    id="insumo-cantidad"
+                    name="cantidad"
+                    min="0"
+                    step="0.01"
+                    placeholder="0"
+                    required
+                >
+            </label>
+
+            <label for="insumo-unidad">
+                Unidad de medida *
+                <select
+                    id="insumo-unidad"
+                    name="unidad"
+                    required
+                >
+                    <option value="">Seleccionar unidad</option>
+                    <option value="kg">Kilogramos (kg)</option>
+                    <option value="g">Gramos (g)</option>
+                    <option value="L">Litros (L)</option>
+                    <option value="ml">Mililitros (ml)</option>
+                    <option value="pzas">Piezas (pzas)</option>
+                </select>
+            </label>
+
+            <label for="insumo-minimo">
+                Stock mínimo *
+                <input
+                    type="number"
+                    id="insumo-minimo"
+                    name="minimo"
+                    min="0"
+                    step="0.01"
+                    placeholder="0"
+                    required
+                >
+            </label>
+
+            <label for="insumo-caducidad">
+                Fecha de caducidad (opcional)
+                <input
+                    type="date"
+                    id="insumo-caducidad"
+                    name="caducidad"
+                >
+            </label>
+
+        </fieldset>
+
+        <footer class="pie-tarjeta">
+
+            <button
+                type="button"
+                class="boton-secundario"
+                data-vista="listado"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                id="guardar-insumo"
+                class="boton-principal"
+            >
+                Guardar insumo
+            </button>
+
+        </footer>
+
+    </form>
+
+</section>

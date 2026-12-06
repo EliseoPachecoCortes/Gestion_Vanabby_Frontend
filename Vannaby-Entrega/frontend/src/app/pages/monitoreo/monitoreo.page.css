@@ -1,0 +1,164 @@
+/* ===== Monitoreo ===== */
+html.vanabby-integrated .h1 { font-size: 22px; margin-bottom: 4px; }
+html.vanabby-integrated .mb { margin-bottom: 14px; }
+html.vanabby-integrated .mt { margin-top: 12px; }
+html.vanabby-integrated .pad { padding: 14px 18px; }
+html.vanabby-integrated .pad-t { padding-top: 12px; }
+html.vanabby-integrated .nopad { padding: 0; overflow-x: auto; }
+html.vanabby-integrated .red { color: var(--red-text); }
+html.vanabby-integrated .link { color: var(--primary); font-weight: 600; cursor: pointer; }
+html.vanabby-integrated .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+html.vanabby-integrated .row-gap { display: flex; gap: 10px; align-items: center; }
+html.vanabby-integrated .ico { font-size: 22px; background: var(--lilac-soft); border-radius: 10px; width: 42px; height: 42px; display: grid; place-items: center; }
+html.vanabby-integrated .big { font-size: 22px; font-weight: 800; margin: 2px 0; }
+html.vanabby-integrated .mini-select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; font-size: 12px; }
+html.vanabby-integrated .link-back { color: var(--primary); font-weight: 600; font-size: 12px; padding: 6px 0; margin-bottom: 8px; display: inline-block; }
+html.vanabby-integrated .link-back:hover { text-decoration: underline; }
+
+html.vanabby-integrated .view { animation: pop .18s ease-out; }
+
+/* Hub */
+html.vanabby-integrated .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+html.vanabby-integrated .hub-card { display: flex; flex-direction: column; gap: 8px; min-height: 190px; }
+html.vanabby-integrated .hub-card__top { display: flex; justify-content: space-between; align-items: center; }
+html.vanabby-integrated .hub-card h3 { font-size: 17px; margin: 6px 0 0; }
+html.vanabby-integrated .hub-card__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+html.vanabby-integrated .hub-foot { display: flex; justify-content: space-between; margin-top: 18px; }
+html.vanabby-integrated .ok-dot { color: var(--green-text); font-weight: 600; }
+
+/* Tabs */
+html.vanabby-integrated .tabs { display: inline-flex; background: #eceaf3; border-radius: 10px; padding: 3px; margin: 8px 0 14px; }
+html.vanabby-integrated .tabs button { padding: 6px 14px; font-size: 12px; border-radius: 8px; font-weight: 600; color: var(--muted); }
+html.vanabby-integrated .tabs button.active { background: #fff; color: var(--primary); box-shadow: var(--shadow); }
+html.vanabby-integrated .tabs.inner { margin: 6px 0 10px; }
+
+/* KPIs */
+html.vanabby-integrated .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+html.vanabby-integrated .kpis3 { grid-template-columns: repeat(3, 1fr); }
+html.vanabby-integrated .kpi { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+html.vanabby-integrated .kpi.alert { background: #fdeaea; border-color: #f5c6c6; }
+html.vanabby-integrated .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+html.vanabby-integrated .two-col.rev { grid-template-columns: 1fr 1fr; }
+html.vanabby-integrated .two-col.inner { gap: 12px; margin: 10px 0; }
+
+/* Barras / progreso */
+html.vanabby-integrated .bar { height: 7px; background: #ece8f7; border-radius: 99px; overflow: hidden; margin: 6px 0; }
+html.vanabby-integrated .bar i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+html.vanabby-integrated .eficiencia { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--lilac-soft); border-radius: 12px; padding: 14px; margin: 10px 0; }
+html.vanabby-integrated .eficiencia .big { font-size: 32px; color: var(--primary); }
+html.vanabby-integrated .ring {
+  --p: 98.5; width: 84px; height: 84px; border-radius: 50%; flex: none;
+  background: conic-gradient(var(--primary) calc(var(--p) * 1%), #e6e1f6 0);
+  -webkit-mask: radial-gradient(circle 28px, transparent 98%, #000 100%);
+  mask: radial-gradient(circle 28px, transparent 98%, #000 100%);
+}
+html.vanabby-integrated .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 6px; }
+html.vanabby-integrated .mini-stats.three { grid-template-columns: repeat(3, 1fr); margin: 10px 0; }
+html.vanabby-integrated .mini-stats b { display: block; font-size: 18px; }
+html.vanabby-integrated .mini-stats small { color: var(--muted); font-size: 10px; }
+html.vanabby-integrated .mini-stats .warn b { color: var(--red-text); }
+html.vanabby-integrated .alerta { background: #fdeaea; border: 1px solid #f5c6c6; border-radius: 10px; padding: 10px 12px; color: #8a1c1c; margin-top: 8px; }
+html.vanabby-integrated .alerta.amarilla { background: #fff4d6; border-color: #f3dc9a; color: #8a6d00; }
+html.vanabby-integrated .tip { background: #f4efe3; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 12px; font-weight: 600; }
+html.vanabby-integrated .tip.lilac { background: var(--lilac-soft); color: #4a3a8f; }
+html.vanabby-integrated .tip small { font-weight: 400; }
+html.vanabby-integrated h4 { font-size: 12px; margin-bottom: 6px; }
+
+/* Stock bars */
+html.vanabby-integrated .stock-bar { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+html.vanabby-integrated .stock-bar .bar { flex: 1; margin: 0; }
+html.vanabby-integrated .stock-bar small { font-size: 11px; }
+html.vanabby-integrated .prod-cell { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+html.vanabby-integrated .prod-cell .thumb { width: 28px; height: 28px; border-radius: 6px; background: var(--lilac-soft); display: grid; place-items: center; }
+html.vanabby-integrated .mp-row { margin-bottom: 10px; }
+html.vanabby-integrated .mp-row .row-between { font-size: 12px; }
+html.vanabby-integrated .mp-row .bar i { background: #dc2626; }
+html.vanabby-integrated .cad-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 6px 0; }
+
+/* Reseñas */
+html.vanabby-integrated .rating { color: var(--primary); font-size: 20px; }
+html.vanabby-integrated .sent { display: flex; gap: 14px; margin: 8px 0; }
+html.vanabby-integrated .sent .g { color: var(--green-text); } html.vanabby-integrated .sent .o { color: var(--orange-text); } html.vanabby-integrated .sent .r { color: var(--red-text); }
+html.vanabby-integrated .resena { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+html.vanabby-integrated .avatar-sm { width: 30px; height: 30px; border-radius: 50%; background: var(--lilac); color: #5a3fc0; display: grid; place-items: center; font-weight: 700; font-size: 11px; flex: none; }
+html.vanabby-integrated .avatar-sm.lg { width: 42px; height: 42px; font-size: 14px; }
+html.vanabby-integrated .avatar-lg { width: 62px; height: 62px; border-radius: 50%; background: var(--lilac); color: #5a3fc0; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+html.vanabby-integrated .stars { color: var(--primary); letter-spacing: 2px; }
+html.vanabby-integrated blockquote { background: var(--lilac-soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin: 8px 0; }
+
+/* Gráficas */
+html.vanabby-integrated .bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding-top: 10px; }
+html.vanabby-integrated .bars .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-size: 10px; color: var(--muted); }
+html.vanabby-integrated .bars .col i { width: 100%; background: #ddd5fb; border-radius: 6px 6px 0 0; transition: height .4s; }
+html.vanabby-integrated .bars .col.hoy i { background: var(--primary); }
+html.vanabby-integrated .heat { display: grid; grid-template-columns: 30px repeat(8, 1fr); gap: 3px; font-size: 10px; color: var(--muted); align-items: center; }
+html.vanabby-integrated .heat .c { height: 20px; border-radius: 4px; }
+html.vanabby-integrated .heat-leyenda { display: flex; gap: 4px; align-items: center; justify-content: flex-end; font-size: 10px; margin-top: 8px; color: var(--muted); }
+html.vanabby-integrated .heat-leyenda i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+html.vanabby-integrated .donut-wrap { display: flex; align-items: center; gap: 12px; }
+html.vanabby-integrated .donut { width: 90px; height: 90px; border-radius: 50%; flex: none; -webkit-mask: radial-gradient(circle 26px, transparent 98%, #000 100%); mask: radial-gradient(circle 26px, transparent 98%, #000 100%); }
+html.vanabby-integrated .leyenda { list-style: none; font-size: 11px; display: flex; flex-direction: column; gap: 4px; }
+html.vanabby-integrated .leyenda i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+html.vanabby-integrated .chart-svg { width: 100%; height: auto; display: block; }
+html.vanabby-integrated .prov-row { margin-bottom: 12px; font-size: 12px; }
+html.vanabby-integrated .prov-row .row-between b { font-size: 12px; }
+
+/* Auditoría */
+html.vanabby-integrated .filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+html.vanabby-integrated .filtros input, html.vanabby-integrated .filtros select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: #fff; }
+html.vanabby-integrated .filtros input[type=search] { flex: 1; min-width: 200px; }
+html.vanabby-integrated .filtros .btn.activo { background: var(--red); color: var(--red-text); }
+html.vanabby-integrated tr.sensible td { background: #fdeaea !important; }
+html.vanabby-integrated tr.sensible td .acc { color: var(--red-text); font-weight: 700; }
+html.vanabby-integrated .nopad .tabla td, html.vanabby-integrated .nopad .tabla th { white-space: nowrap; font-size: 12px; }
+
+/* Perfil / seguimiento */
+html.vanabby-integrated .perfil { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; flex-wrap: wrap; }
+html.vanabby-integrated .perfil__k { margin-left: auto; text-align: right; }
+html.vanabby-integrated .perfil__k + .perfil__k { margin-left: 24px; }
+html.vanabby-integrated .perfil__k b { display: block; font-size: 20px; }
+html.vanabby-integrated .perfil2 { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+html.vanabby-integrated .perfil2 > div:nth-child(2) { flex: 1; }
+html.vanabby-integrated .item-ped { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+html.vanabby-integrated .box { background: #f4f3f7; border-radius: 10px; padding: 10px; font-size: 12px; }
+html.vanabby-integrated .timeline { display: flex; justify-content: space-between; position: relative; margin-top: 16px; }
+html.vanabby-integrated .timeline::before { content: ""; position: absolute; top: 9px; left: 8%; right: 8%; height: 2px; background: #e6e1f6; }
+html.vanabby-integrated .t-step { position: relative; text-align: center; flex: 1; font-size: 11px; color: var(--muted); }
+html.vanabby-integrated .t-step i { display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid #d8d2ee; margin: 0 auto 6px; position: relative; z-index: 1; font-style: normal; font-size: 11px; line-height: 16px; }
+html.vanabby-integrated .t-step.hecho i { background: var(--primary); border-color: var(--primary); color: #fff; }
+html.vanabby-integrated .t-step.actual i { background: #fff; border: 5px solid var(--primary); }
+html.vanabby-integrated .t-step.actual b { color: var(--primary); }
+html.vanabby-integrated .mapa { width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid var(--line); }
+html.vanabby-integrated .insp { max-width: 720px; margin: 0 auto; }
+html.vanabby-integrated .insp .dato small { color: var(--muted); display: block; font-size: 11px; }
+html.vanabby-integrated .insp .dato b { font-size: 13px; }
+html.vanabby-integrated .valor { border-radius: 12px; padding: 14px; }
+html.vanabby-integrated .valor.ant { background: #fde4e4; color: var(--red-text); }
+html.vanabby-integrated .valor.nue { background: #d9f5e4; color: var(--green-text); }
+html.vanabby-integrated .valor b { display: block; font-size: 24px; }
+
+@media (max-width: 980px) {
+  html.vanabby-integrated .hub-grid, html.vanabby-integrated .two-col, html.vanabby-integrated .two-col.rev, html.vanabby-integrated .kpis, html.vanabby-integrated .kpis3 { grid-template-columns: 1fr; }
+  html.vanabby-integrated .perfil__k { margin-left: 0; text-align: left; }
+}
+
+/* Ajustes según mockups */
+html.vanabby-integrated .chip-activos { margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+html.vanabby-integrated .leyenda-linea { display: flex; gap: 14px; font-size: 11px; color: var(--muted); }
+html.vanabby-integrated .leyenda-linea i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+html.vanabby-integrated .rubros { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+html.vanabby-integrated .t-tiempo { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; white-space: normal; }
+html.vanabby-integrated .acc-cell { display: flex; align-items: center; gap: 6px; }
+html.vanabby-integrated .kebab { position: relative; }
+html.vanabby-integrated .kebab-menu { position: absolute; right: 0; top: 34px; z-index: 30; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 22px rgba(30,25,50,.18); min-width: 180px; padding: 4px; }
+html.vanabby-integrated .kebab-menu button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 12px; }
+html.vanabby-integrated .kebab-menu button:hover { background: var(--lilac-soft); color: var(--primary-dark); }
+
+/* Íconos de línea según mockups */
+html.vanabby-integrated .ico .bi { font-size: 20px; color: #4a3a8f; }
+html.vanabby-integrated .kpi.alert .ico .bi { color: var(--red-text); }
+html.vanabby-integrated .prod-cell .thumb .bi { font-size: 14px; color: #5a3fc0; }
+html.vanabby-integrated .item-ped .ico .bi { color: #b3124f; }
+html.vanabby-integrated .kebab .btn-icon .bi { font-size: 16px; }
+html.vanabby-integrated .alerta .bi, html.vanabby-integrated .badge .bi, html.vanabby-integrated .link-back .bi { margin-right: 3px; }
+html.vanabby-integrated .t-step i .bi { font-size: 10px; }

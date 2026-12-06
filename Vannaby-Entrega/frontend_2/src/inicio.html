@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inicio | Repostería Vanabby</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/inicio.css">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+
+    <!-- Navegación lateral -->
+    <aside class="barra-lateral">
+
+        <a class="marca" href="./inicio.html" aria-label="Vanabby, página principal">
+            <strong>VANABBY</strong>
+            <small>Repostería</small>
+        </a>
+
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+
+            <a class="enlace-inicio" href="./inicio.html" aria-current="page">
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+                <span>Inicio</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <!-- Encabezado de la aplicación -->
+        <header class="barra-superior">
+
+            <section class="perfil-usuario" aria-label="Sesión actual">
+
+                <i class="bi bi-person-circle icono-perfil" aria-hidden="true"></i>
+
+                <p class="datos-usuario">
+                    <strong>P. M. Ramírez</strong>
+                    <small>Administrador</small>
+                </p>
+
+            </section>
+
+            <time id="fecha-actual" class="fecha-actual" datetime="2026-10-13">
+                13 Oct 2026
+            </time>
+
+            <a
+                class="cerrar-sesion"
+                href="./login.html"
+                aria-label="Cerrar sesión"
+                title="Cerrar sesión"
+            >
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </header>
+
+        <main class="contenido-principal container-fluid">
+
+            <!-- Bienvenida -->
+            <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+
+                <h1 id="titulo-bienvenida">
+                    ¡Hola Pablo Mata Ramírez!
+                </h1>
+
+                <p>Panel de Control</p>
+
+            </section>
+
+            <!-- Carrusel de módulos -->
+            <section class="seccion-modulos" aria-label="Módulos del sistema">
+
+                <header class="encabezado-modulos">
+                    <h2>Módulos</h2>
+                </header>
+
+                <div class="carrusel-modulos-layout" role="group" aria-label="Navegación de módulos">
+                    <button
+                        class="control-carrusel control-carrusel--prev"
+                        type="button"
+                        data-bs-target="#carrusel-modulos"
+                        data-bs-slide="prev"
+                        data-tooltip="Módulo anterior"
+                        title="Módulo anterior"
+                        aria-label="Módulos anteriores"
+                    >
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <div
+                        id="carrusel-modulos"
+                        class="carousel slide"
+                        data-bs-interval="false"
+                        data-bs-touch="true"
+                    >
+
+                        <div class="carousel-inner">
+
+                            <!-- Primera página -->
+                            <div class="carousel-item active">
+
+                                <nav class="cuadricula-modulos" aria-label="Primer grupo de módulos">
+
+                                    <a href="./productos.html" class="tarjeta-modulo modulo-productos">
+                                        <i class="bi bi-gift" aria-hidden="true"></i>
+                                        <span>Productos</span>
+                                    </a>
+
+                                    <a href="./clientes.html" class="tarjeta-modulo modulo-clientes">
+                                        <i class="bi bi-people-fill" aria-hidden="true"></i>
+                                        <span>Clientes</span>
+                                    </a>
+
+                                    <a href="./pagos.html" class="tarjeta-modulo modulo-pagos">
+                                        <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                                        <span>Pagos</span>
+                                    </a>
+
+                                    <a href="./envios.html" class="tarjeta-modulo modulo-envios">
+                                        <i class="bi bi-truck" aria-hidden="true"></i>
+                                        <span>Envíos</span>
+                                    </a>
+
+                                </nav>
+
+                            </div>
+
+                            <!-- Segunda página -->
+                            <div class="carousel-item">
+
+                                <nav class="cuadricula-modulos" aria-label="Segundo grupo de módulos">
+
+                                    <a href="./almacen.html" class="tarjeta-modulo modulo-almacen">
+                                        <i class="bi bi-box-seam" aria-hidden="true"></i>
+                                        <span>Almacén</span>
+                                    </a>
+
+                                    <a href="./compras.html" class="tarjeta-modulo modulo-compras">
+                                        <i class="bi bi-cart3" aria-hidden="true"></i>
+                                        <span>Compras</span>
+                                    </a>
+
+                                    <a href="./monitoreo.html" class="tarjeta-modulo modulo-monitoreo">
+                                        <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                                        <span>Monitoreo</span>
+                                    </a>
+
+                                    <a href="./pedidos.html" class="tarjeta-modulo modulo-pedidos">
+                                        <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+                                        <span>Pedidos</span>
+                                    </a>
+
+                                </nav>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="control-carrusel control-carrusel--next"
+                        type="button"
+                        data-bs-target="#carrusel-modulos"
+                        data-bs-slide="next"
+                        data-tooltip="Módulo siguiente"
+                        title="Módulo siguiente"
+                        aria-label="Módulos siguientes"
+                    >
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Productos destacados -->
+            <section class="seccion-destacados" aria-labelledby="titulo-destacados">
+
+                <header class="encabezado-destacados">
+
+                    <h2 id="titulo-destacados">Productos Destacados</h2>
+
+                    <a href="./productos.html" class="ver-mas">
+                        Ver más
+                    </a>
+
+                </header>
+
+                <div id="productos-destacados" class="row row-cols-1 row-cols-md-3 g-3">
+                    <div class="col-12">
+                        <p id="estado-productos-destacados" class="estado-productos-destacados" role="status" aria-live="polite">
+                            Cargando productos…
+                        </p>
+                    </div>
+                </div>
+
+                <template id="plantilla-producto-destacado">
+                    <article class="col">
+                        <figure class="tarjeta-producto">
+                            <img class="imagen-producto" alt="" hidden>
+                            <button class="boton-agregar-rapido" type="button" title="Agregar pedido" aria-label="Agregar pedido">
+                                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                            </button>
+                            <figcaption class="contenido-producto">
+                                <div class="datos-producto">
+                                    <span class="nombre-producto"></span>
+                                    <span class="precio-producto"></span>
+                                </div>
+                                <button
+                                    class="btn boton-vista-rapida"
+                                    type="button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modal-producto"
+                                    data-tooltip="Ver detalles del producto"
+                                    title="Ver detalles del producto"
+                                >
+                                    Ver detalles
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </template>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Ventana de detalles del producto -->
+    <div
+        class="modal fade"
+        id="modal-producto"
+        tabindex="-1"
+        aria-labelledby="titulo-modal"
+        aria-hidden="true"
+    >
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <section class="modal-content modal-detalles">
+
+                <header class="modal-header">
+
+                    <h2 id="titulo-modal" class="modal-title">
+                        DETALLES DEL PRODUCTO
+                    </h2>
+
+                    <button
+                        type="button"
+                        class="btn-close cerrar-modal"
+                        data-bs-dismiss="modal"
+                        data-tooltip="Cerrar detalles del producto"
+                        title="Cerrar detalles del producto"
+                        aria-label="Cerrar"
+                    ></button>
+
+                </header>
+
+                <div class="modal-body">
+
+                    <div class="resumen-producto">
+
+                        <img
+                            id="detalle-imagen"
+                            class="imagen-detalle"
+                            alt=""
+                            hidden
+                        >
+
+                        <section class="informacion-producto" aria-labelledby="detalle-nombre">
+
+                            <h3 id="detalle-nombre"></h3>
+
+                            <dl class="filas-informacion">
+
+                                <div>
+                                    <dt>Categoría:</dt>
+                                    <dd id="detalle-categoria"></dd>
+                                </div>
+
+                                <div>
+                                    <dt>Precio:</dt>
+                                    <dd id="detalle-precio"></dd>
+                                </div>
+
+                                <div>
+                                    <dt>Disponibilidad:</dt>
+                                    <dd id="detalle-disponibilidad"></dd>
+                                </div>
+
+                            </dl>
+
+                        </section>
+
+                    </div>
+
+                    <section class="especificaciones" aria-labelledby="titulo-especificaciones">
+
+                        <h3 id="titulo-especificaciones">
+                            Descripción y preparación
+                        </h3>
+
+                        <dl class="filas-informacion">
+
+                            <div>
+                                <dt>Descripción:</dt>
+                                <dd id="detalle-descripcion"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Preparación:</dt>
+                                <dd id="detalle-preparacion"></dd>
+                            </div>
+
+                        </dl>
+
+                    </section>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button
+                        id="boton-agregar-pedido"
+                        type="button"
+                        class="btn boton-pedido"
+                    >
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i> Agregar Pedido
+                    </button>
+
+                </footer>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- Notificación provisional -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+        <div
+            class="toast"
+            id="notificacion-pedido"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+
+            <div class="toast-header">
+
+                <strong class="me-auto">Pedido</strong>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="toast"
+                    aria-label="Cerrar"
+                ></button>
+
+            </div>
+
+            <div class="toast-body" id="mensaje-pedido"></div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/cp-autocomplete.js"></script>
+    <script src="../js/inicio.js?v=2"></script>
+
+</body>
+</html>

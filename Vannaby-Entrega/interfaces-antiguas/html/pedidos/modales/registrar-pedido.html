@@ -1,0 +1,313 @@
+
+<dialog
+    id="registrar-pedido"
+    class="modal-pedidos modal-pedidos-amplio"
+    aria-labelledby="titulo-formulario-pedido"
+>
+    <form id="formulario-pedido">
+
+        <input type="hidden" id="pedido-id" name="id">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-formulario-pedido">
+                Registrar pedido
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="registrar-pedido"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <!-- Selección del cliente -->
+            <fieldset class="grupo-formulario">
+
+                <legend>Selección de cliente</legend>
+
+                <section class="campos-formulario">
+
+                    <label for="buscar-cliente">Buscar cliente</label>
+                    <input
+                        type="search"
+                        id="buscar-cliente"
+                        class="campo-formulario"
+                        placeholder="Buscar por nombre..."
+                    >
+
+                    <label for="seleccionar-cliente">Cliente</label>
+                    <select
+                        id="seleccionar-cliente"
+                        name="cliente-id"
+                        class="campo-formulario"
+                        required
+                    >
+                        <option value="">Seleccionar cliente</option>
+                    </select>
+
+                </section>
+
+            </fieldset>
+
+            <!-- Información del cliente -->
+            <fieldset class="grupo-formulario">
+
+                <legend>Información del cliente (solo lectura)</legend>
+
+                <section class="cuadricula-formulario">
+
+                    <label>
+                        Nombre completo
+                        <input
+                            type="text"
+                            id="cliente-nombre"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Teléfono
+                        <input
+                            type="tel"
+                            id="cliente-telefono"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Colonia
+                        <input
+                            type="text"
+                            id="cliente-colonia"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Calle
+                        <input
+                            type="text"
+                            id="cliente-calle"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Número exterior
+                        <input
+                            type="text"
+                            id="cliente-numero-exterior"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Número interior
+                        <input
+                            type="text"
+                            id="cliente-numero-interior"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Municipio
+                        <input
+                            type="text"
+                            id="cliente-municipio"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Estado
+                        <input
+                            type="text"
+                            id="cliente-estado"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                    <label>
+                        Código postal
+                        <input
+                            type="text"
+                            id="cliente-codigo-postal"
+                            class="campo-formulario"
+                            readonly
+                        >
+                    </label>
+
+                </section>
+
+            </fieldset>
+
+            <!-- Información de entrega -->
+            <fieldset class="grupo-formulario">
+
+                <legend>Entrega</legend>
+
+                <section class="cuadricula-formulario">
+
+                    <label>
+                        Modalidad
+                        <select
+                            id="pedido-modalidad"
+                            name="modalidad"
+                            class="campo-formulario"
+                            required
+                        >
+                            <option value="">Seleccionar modalidad</option>
+                            <option value="A domicilio">A domicilio</option>
+                            <option value="Recoger en tienda">Recoger en tienda</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Fecha de entrega
+                        <input
+                            type="date"
+                            id="pedido-fecha"
+                            name="fecha"
+                            class="campo-formulario"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Hora de entrega
+                        <input
+                            type="time"
+                            id="pedido-hora"
+                            name="hora"
+                            class="campo-formulario"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Prioridad
+                        <select
+                            id="pedido-prioridad"
+                            name="prioridad"
+                            class="campo-formulario"
+                            required
+                        >
+                            <option value="Normal">Normal</option>
+                            <option value="Urgente">Urgente</option>
+                            <option value="No urgente">No urgente</option>
+                        </select>
+                    </label>
+
+                </section>
+
+            </fieldset>
+
+            <!-- Productos del pedido -->
+            <fieldset class="grupo-formulario">
+
+                <legend>Resumen del pedido</legend>
+
+                <section class="agregar-productos">
+
+                    <label for="seleccionar-producto">
+                        Producto
+                    </label>
+
+                    <select
+                        id="seleccionar-producto"
+                        class="campo-formulario"
+                    >
+                        <option value="">Seleccionar producto</option>
+                    </select>
+
+                    <label for="cantidad-producto">
+                        Cantidad
+                    </label>
+
+                    <input
+                        type="number"
+                        id="cantidad-producto"
+                        class="campo-formulario"
+                        min="1"
+                        step="1"
+                        value="1"
+                    >
+
+                    <button
+                        type="button"
+                        id="agregar-producto"
+                        class="boton-agregar-producto"
+                    >
+                        Agregar
+                    </button>
+
+                </section>
+
+                <ul id="lista-productos-pedido" class="lista-productos-pedido">
+                </ul>
+
+                <p id="mensaje-productos-vacios" class="mensaje-sin-productos">
+                    No se han agregado productos al pedido.
+                </p>
+
+                <section class="resumen-importes" aria-label="Importes del pedido">
+
+                    <p>
+                        <span>Subtotal:</span>
+                        <output id="pedido-subtotal">—</output>
+                    </p>
+
+                    <p>
+                        <span>Envío:</span>
+                        <output id="pedido-envio">—</output>
+                    </p>
+
+                    <p class="total-pedido">
+                        <strong>Total MXN:</strong>
+                        <output id="pedido-total">—</output>
+                    </p>
+
+                </section>
+
+            </fieldset>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-secundario"
+                data-cerrar-modal="registrar-pedido"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                id="guardar-pedido"
+                class="boton-guardar"
+            >
+                Guardar pedido
+            </button>
+
+        </footer>
+
+    </form>
+</dialog>

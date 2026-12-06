@@ -1,0 +1,40 @@
+<vb-shell>
+  @switch (vista()) {
+    @case ('listado') {
+      <section class="vista-almacen">
+        <div class="banner">
+          <div><h1>Almacén</h1><p>Control de insumos y existencias.</p></div>
+          <button class="btn btn-green" (click)="abrirFormulario()">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Agregar insumo
+          </button>
+        </div>
+
+        <app-resumen-almacen [total]="svc.resumen().total" [bajo]="svc.resumen().bajo" [porCaducar]="svc.resumen().porCaducar" />
+
+        <app-insumos-lista
+          [insumos]="svc.insumos()" [cargando]="svc.cargando()"
+          (consultaAplicada)="confirmarConsulta($event)"
+          (ver)="ver($event)" (editar)="abrirFormulario($event)" (eliminar)="eliminando.set($event)" />
+      </section>
+    }
+    @case ('detalle') {
+      @if (seleccionado(); as i) {
+        <section class="vista-almacen">
+          <app-insumo-detalle [insumo]="i" (volver)="mostrarVista('listado')" (editar)="abrirFormulario(i)" />
+        </section>
+      }
+    }
+    @case ('formulario') {
+      <section class="vista-almacen">
+        <app-insumo-form
+          [insumo]="editando() ? seleccionado() : null" [unidades]="svc.unidades()" [categorias]="svc.categorias"
+          [guardando]="guardando()" (guardado)="guardar($event)" (cancelar)="mostrarVista('listado')" />
+      </section>
+    }
+  }
+</vb-shell>
+
+@if (eliminando(); as i) {
+  <app-eliminar-insumo-modal [insumo]="i"
+    (confirmar)="confirmarEliminar(i)" (oculto)="eliminando.set(null)" />
+}

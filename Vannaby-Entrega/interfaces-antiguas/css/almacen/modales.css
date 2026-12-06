@@ -1,0 +1,97 @@
+
+/* Modal de eliminación */
+
+.modal-almacen {
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #302b38;
+    box-shadow: 0 12px 35px #00000026;
+}
+
+.modal-almacen::backdrop {
+    background: #00000080;
+}
+
+.contenido-confirmacion {
+    display: flex;
+    flex-direction: column;
+}
+
+.encabezado-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #eeebf2;
+}
+
+.encabezado-modal h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.boton-cerrar-modal {
+    border: none;
+    background: transparent;
+    color: #77717e;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.contenido-modal {
+    padding: 24px;
+    text-align: center;
+}
+
+.nombre-confirmacion {
+    margin: 16px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f4f1f7;
+    font-weight: 700;
+}
+
+.advertencia-eliminacion {
+    color: #b33d47;
+    font-size: 13px;
+}
+
+.pie-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid #eeebf2;
+}
+
+.boton-eliminar {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #b33d47;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-eliminar:hover {
+    background: #922c35;
+}
+
+@media (max-width: 600px) {
+    .encabezado-modal,
+    .contenido-modal,
+    .pie-modal {
+        padding: 16px;
+    }
+}

@@ -1,0 +1,231 @@
+<aside class="barra-lateral" aria-label="Barra lateral">
+  <a href="/inicio" class="marca"><strong>VANABBY</strong><small>Repostería</small></a>
+  <nav class="navegacion-principal" aria-label="Navegación principal">
+    <a href="/inicio" class="enlace-inicio">
+      <span class="icono-navegacion" aria-hidden="true">⌂</span><span>Inicio</span>
+    </a>
+  </nav>
+</aside>
+
+<div class="estructura-principal">
+  <header class="barra-superior">
+    <section class="perfil-usuario" aria-label="Sesión actual">
+      <span class="icono-perfil" aria-hidden="true">◉</span>
+      <p class="datos-usuario"><strong>{{ auth.usuario()?.nombre }}</strong><small>{{ auth.rolEtiqueta() }}</small></p>
+    </section>
+    <time class="fecha-actual" [attr.datetime]="fechaIso">{{ fechaTexto }}</time>
+    <button type="button" class="cerrar-sesion" (click)="auth.cerrarSesion()" aria-label="Cerrar sesión">
+      <span aria-hidden="true">⇥</span>
+    </button>
+  </header>
+
+  <main class="contenido-principal">
+    @switch (vista()) {
+      @case ('listado') {
+        <section class="vista-envios" aria-labelledby="titulo-envios">
+          <header class="encabezado-pagina">
+            <h1 id="titulo-envios">Envíos</h1>
+            <p>Gestión de entregas, direcciones y empleados responsables.</p>
+          </header>
+
+          <section class="indicadores-envios" aria-label="Resumen de envíos">
+            <article class="tarjeta-indicador">
+              <span class="icono-indicador" aria-hidden="true">□</span>
+              <h2>Total de envíos</h2><strong>{{ envios().length }}</strong>
+            </article>
+            <article class="tarjeta-indicador">
+              <span class="icono-indicador" aria-hidden="true">↗</span>
+              <h2>Con fecha de salida</h2><strong>{{ totalConSalida() }}</strong>
+            </article>
+            <article class="tarjeta-indicador">
+              <span class="icono-indicador" aria-hidden="true">✓</span>
+              <h2>Con entrega registrada</h2><strong>{{ totalConEntrega() }}</strong>
+            </article>
+          </section>
+
+          <section class="seccion-listado" aria-labelledby="titulo-listado">
+            <header class="encabezado-listado">
+              <h2 id="titulo-listado">Listado de envíos</h2>
+              <label for="buscar-envio" class="titulo-oculto">Buscar envío</label>
+              <input type="search" id="buscar-envio" class="campo-busqueda"
+                placeholder="Buscar por envío, pedido o cliente..." [value]="busqueda()"
+                (input)="actualizarBusqueda($event)">
+              <button type="button" class="boton-principal" (click)="registrar()">+ Registrar envío</button>
+            </header>
+
+            <section class="contenedor-tabla" aria-label="Tabla de envíos">
+              <table class="tabla-envios">
+                <thead>
+                  <tr>
+                    <th scope="col">ID envío</th><th scope="col">Pedido</th><th scope="col">Cliente</th>
+                    <th scope="col">Dirección</th><th scope="col">Empleado</th><th scope="col">Costo de envío</th>
+                    <th scope="col">Fecha de salida</th><th scope="col">Entrega real</th><th scope="col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (envio of enviosFiltrados(); track envio.envio_id) {
+                    <tr class="fila-envio">
+                      <td>{{ envio.envio_id }}</td>
+                      <td>{{ texto(envio.pedido_id) }}</td>
+                      <td>{{ texto(envio.cliente) }}</td>
+                      <td>{{ direccionEnvio(envio) }}</td>
+                      <td>{{ empleadoEnvio(envio) }}</td>
+                      <td>{{ moneda(envio.costo_envio) }}</td>
+                      <td>{{ texto(envio.fecha_salida) }}</td>
+                      <td>{{ texto(envio.fecha_entrega_real) }}</td>
+                      <td class="acciones-envio">
+                        <button type="button" aria-label="Ver detalles del envío" (click)="verDetalle(envio)">Ver</button>
+                        <button type="button" aria-label="Editar envío" (click)="editar(envio)">Editar</button>
+                        <button type="button" aria-label="Cambiar estado del envío" (click)="abrirEstado(envio)">Estado</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (enviosFiltrados().length === 0) {
+                <p class="estado-vacio">No hay envíos para mostrar.</p>
+              }
+            </section>
+            <footer class="pie-listado"><small>{{ enviosFiltrados().length }} envíos</small></footer>
+          </section>
+        </section>
+      }
+
+      @case ('detalle') {
+        <section class="vista-envios" aria-labelledby="titulo-detalle">
+          <header class="encabezado-pagina">
+            <button type="button" class="boton-volver" (click)="mostrarListado()">← Volver a envíos</button>
+            <h1 id="titulo-detalle">Detalles del envío</h1>
+            <p>Información general de la entrega registrada.</p>
+          </header>
+
+          @if (envioSeleccionado(); as envio) {
+            <article class="tarjeta-detalle">
+              <header class="encabezado-tarjeta"><h2>Envío #{{ texto(envio.envio_id, '—') }}</h2></header>
+              <dl class="datos-detalle">
+                <div><dt>ID del envío</dt><dd>{{ texto(envio.envio_id) }}</dd></div>
+                <div><dt>Pedido</dt><dd>{{ texto(envio.pedido_id) }}</dd></div>
+                <div><dt>Cliente</dt><dd>{{ texto(envio.cliente) }}</dd></div>
+                <div><dt>Teléfono</dt><dd>{{ texto(envio.telefono) }}</dd></div>
+                <div><dt>Dirección de entrega</dt><dd>{{ direccionEnvio(envio) }}</dd></div>
+                <div><dt>Empleado responsable</dt><dd>{{ empleadoEnvio(envio) }}</dd></div>
+                <div><dt>Costo de envío (MXN)</dt><dd>{{ moneda(envio.costo_envio) }}</dd></div>
+                <div><dt>Fecha de salida</dt><dd><time [attr.datetime]="envio.fecha_salida?.replace(' ', 'T') || null">
+                  {{ texto(envio.fecha_salida) }}</time></dd></div>
+                <div><dt>Fecha de entrega real</dt><dd><time [attr.datetime]="envio.fecha_entrega_real?.replace(' ', 'T') || null">
+                  {{ texto(envio.fecha_entrega_real) }}</time></dd></div>
+                <div class="detalle-observaciones"><dt>Notas del envío</dt><dd>{{ texto(envio.notas) }}</dd></div>
+              </dl>
+              <footer class="pie-tarjeta">
+                <button type="button" class="boton-secundario" (click)="mostrarListado()">Volver</button>
+                <button type="button" class="boton-principal" (click)="editarSeleccionado()">Editar envío</button>
+              </footer>
+            </article>
+          }
+        </section>
+      }
+
+      @case ('formulario') {
+        <section class="vista-envios" aria-labelledby="titulo-formulario">
+          <header class="encabezado-pagina">
+            <button type="button" class="boton-volver" (click)="mostrarListado()">← Volver a envíos</button>
+            <h1 id="titulo-formulario">{{ editando() ? 'Editar envío' : 'Registrar envío' }}</h1>
+            <p>{{ editando()
+              ? 'Modificar los datos del envío seleccionado.'
+              : 'Registrar una entrega a partir de un pedido existente.' }}</p>
+          </header>
+
+          <form class="tarjeta-formulario" novalidate [formGroup]="formulario" (ngSubmit)="guardarEnvio()">
+            <input type="hidden" name="envio_id" formControlName="envio_id">
+            <header class="encabezado-tarjeta"><h2>Información del envío</h2></header>
+            <fieldset class="campos-envio">
+              <legend class="titulo-oculto">Datos de la entrega</legend>
+
+              <label for="envio-pedido">Pedido *
+                <select id="envio-pedido" name="pedido_id" formControlName="pedido_id" required (change)="revisarErrores()" [attr.aria-invalid]="errores()['pedido_id'] ? 'true' : null">
+                  <option value="">Selecciona un pedido</option>
+                  @if (opcionPedidoActual(); as opcion) {
+                    <option [value]="opcion.id">{{ opcion.descripcion }}</option>
+                  }
+                  @for (pedido of pedidos(); track pedido.id) {
+                    <option [value]="pedido.id">{{ pedido.descripcion }}</option>
+                  }
+                </select>
+                @if (errores()['pedido_id']) { <span class="mensaje-campo" role="alert">{{ errores()['pedido_id'] }}</span> }
+              </label>
+
+              <label for="envio-cliente">Cliente
+                <input type="text" id="envio-cliente" [value]="envioSeleccionado()?.cliente || ''" readonly>
+              </label>
+              <label for="envio-telefono">Teléfono del cliente
+                <input type="tel" id="envio-telefono" [value]="envioSeleccionado()?.telefono || ''" readonly>
+              </label>
+
+              <label for="envio-direccion">Dirección de entrega *
+                <select id="envio-direccion" name="direccion_id" formControlName="direccion_id" required (change)="revisarErrores()" [attr.aria-invalid]="errores()['direccion_id'] ? 'true' : null">
+                  <option value="">Selecciona una dirección</option>
+                  @if (opcionDireccionActual(); as opcion) {
+                    <option [value]="opcion.id">{{ opcion.descripcion }}</option>
+                  }
+                  @for (direccion of direcciones(); track direccion.id) {
+                    <option [value]="direccion.id">{{ direccion.descripcion }}</option>
+                  }
+                </select>
+                @if (errores()['direccion_id']) { <span class="mensaje-campo" role="alert">{{ errores()['direccion_id'] }}</span> }
+              </label>
+
+              <label for="envio-repartidor">Empleado responsable
+                <select id="envio-repartidor" name="empleado_id" formControlName="empleado_id" (change)="revisarErrores()" [attr.aria-invalid]="errores()['empleado_id'] ? 'true' : null">
+                  <option value="">Sin asignar</option>
+                  @if (opcionEmpleadoActual(); as opcion) {
+                    <option [value]="opcion.id">{{ opcion.descripcion }}</option>
+                  }
+                  @for (empleado of empleados(); track empleado.id) {
+                    <option [value]="empleado.id">{{ empleado.descripcion }}</option>
+                  }
+                </select>
+                @if (errores()['empleado_id']) { <span class="mensaje-campo" role="alert">{{ errores()['empleado_id'] }}</span> }
+              </label>
+
+              <label for="envio-costo">Costo de envío (MXN) *
+                <input type="number" id="envio-costo" name="costo_envio" min="0" step="0.01"
+                  placeholder="0.00" formControlName="costo_envio" required (input)="revisarErrores()" [attr.aria-invalid]="errores()['costo_envio'] ? 'true' : null">
+                @if (errores()['costo_envio']) { <span class="mensaje-campo" role="alert">{{ errores()['costo_envio'] }}</span> }
+              </label>
+              <label for="envio-fecha-salida">Fecha y hora de salida
+                <input type="datetime-local" id="envio-fecha-salida" name="fecha_salida" formControlName="fecha_salida" (input)="revisarErrores()" [attr.aria-invalid]="errores()['fecha_salida'] ? 'true' : null">
+                @if (errores()['fecha_salida']) { <span class="mensaje-campo" role="alert">{{ errores()['fecha_salida'] }}</span> }
+              </label>
+              <label for="envio-fecha-entrega-real">Fecha y hora de entrega real
+                <input type="datetime-local" id="envio-fecha-entrega-real" name="fecha_entrega_real"
+                  formControlName="fecha_entrega_real" (input)="revisarErrores()" [attr.aria-invalid]="errores()['fecha_entrega_real'] ? 'true' : null">
+                @if (errores()['fecha_entrega_real']) { <span class="mensaje-campo" role="alert">{{ errores()['fecha_entrega_real'] }}</span> }
+              </label>
+              <label for="envio-observaciones">Notas del envío
+                <textarea id="envio-observaciones" name="notas" rows="3"
+                  placeholder="Indicaciones u observaciones de la entrega" maxlength="500" formControlName="notas" (input)="revisarErrores()" [attr.aria-invalid]="errores()['notas'] ? 'true' : null"></textarea>
+                @if (errores()['notas']) { <span class="mensaje-campo" role="alert">{{ errores()['notas'] }}</span> }
+              </label>
+            </fieldset>
+
+            @if (errores()['envio_id']) { <p class="mensaje-campo" role="alert">{{ errores()['envio_id'] }}</p> }
+            @if (mensaje()) {
+              <p class="mensaje-operacion" role="alert">{{ mensaje() }}</p>
+            }
+
+            <footer class="pie-tarjeta">
+              <button type="button" class="boton-secundario" (click)="mostrarListado()">Cancelar</button>
+              <button type="submit" class="boton-principal" [disabled]="guardando()">
+                {{ editando() ? 'Guardar cambios' : 'Registrar envío' }}
+              </button>
+            </footer>
+          </form>
+        </section>
+      }
+    }
+  </main>
+
+  <footer class="pie-pagina"><small>Repostería Vanabby - Sistema de Gestión</small></footer>
+</div>
+
+<app-estado-envio-modal (actualizado)="cargarDatos()" />

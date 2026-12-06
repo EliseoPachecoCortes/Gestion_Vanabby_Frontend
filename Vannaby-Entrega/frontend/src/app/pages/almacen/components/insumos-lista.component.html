@@ -1,0 +1,85 @@
+<section class="card tabla-card">
+  <div class="tabla-head">
+    <h2>Insumos <span class="badge badge-lilac">{{ insumos().length }}</span></h2>
+    <div class="tabla-head__tools">
+      <form class="buscador-wrap" role="search" (submit)="consultar($event)">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label for="buscar-insumo" class="visually-hidden">Buscar insumo</label>
+        <input id="buscar-insumo" name="busqueda" type="search" placeholder="Buscar insumo..."
+               [ngModel]="busqueda()" (ngModelChange)="buscar($event)">
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenedor actualizado -->
+  <div class="tabla-scroll table-responsive zona-datos-almacen">
+    <table class="tabla">
+      <thead>
+        <tr><th>Insumo</th><th>Categoría</th><th>Existencia</th><th>Unidad</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        @if (cargando()) {
+          <tr><td colspan="6" class="muted small" style="text-align:center;padding:30px">Cargando insumos…</td></tr>
+        } @else {
+          @for (i of paginados(); track i.id) {
+            <tr>
+              <td><strong>{{ i.nombre }}</strong></td>
+              <td>{{ i.categoria }}</td>
+              <td>{{ i.existencia }}</td>
+              <td>{{ i.unidad }}</td>
+              <td>
+                <span [class]="'badge ' + estilosEstado[i.estado]">{{ i.estado }}</span>
+                @if (i.caducado) { <span class="badge badge-red" title="Lote vencido">Caducado</span> }
+                @else if (i.porCaducar) { <span class="badge badge-orange" title="Caduca en menos de 7 días">Por caducar</span> }
+              </td>
+              <td class="acciones">
+                <button type="button" class="btn-icon" title="Ver insumo" [attr.aria-label]="'Ver ' + i.nombre.toLowerCase()" (click)="ver.emit(i)">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-icon" title="Editar insumo" [attr.aria-label]="'Editar ' + i.nombre.toLowerCase()" (click)="editar.emit(i)">
+                  <i class="bi bi-pencil" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-icon" title="Eliminar insumo" [attr.aria-label]="'Eliminar ' + i.nombre.toLowerCase()" (click)="eliminar.emit(i)">
+                  <i class="bi bi-trash" aria-hidden="true"></i>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6">
+                <div class="sin-registros">
+                  <i class="bi bi-inboxes" aria-hidden="true"></i>
+                  @if (insumos().length === 0) {
+                    <strong>No hay registros disponibles</strong>
+                    <small>Agrega el primer insumo para comenzar a llevar tu inventario.</small>
+                  } @else {
+                    <strong>Sin resultados</strong>
+                    <small>No se encontraron insumos para «{{ busqueda() }}».</small>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tabla-foot muted small">
+    <span>{{ contador() }}</span>
+
+    @if (totalPaginas() > 1) {
+      <nav class="paginador" aria-label="Paginación del almacén">
+        <button type="button" class="pagina-btn" [disabled]="paginaSegura() === 1" (click)="irA(paginaSegura() - 1)" aria-label="Anterior">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        @for (p of paginas(); track p) {
+          <button type="button" class="pagina-btn" [class.activa]="p === paginaSegura()" (click)="irA(p)">{{ p }}</button>
+        }
+        <button type="button" class="pagina-btn" [disabled]="paginaSegura() === totalPaginas()" (click)="irA(paginaSegura() + 1)" aria-label="Siguiente">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </nav>
+    }
+  </div>
+</section>

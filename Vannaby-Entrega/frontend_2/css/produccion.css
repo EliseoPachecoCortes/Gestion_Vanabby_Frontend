@@ -1,0 +1,11 @@
+/* ===== Producción ===== */
+.tabla-card { margin-bottom: 18px; }
+.prod-lista { margin: 0; padding-left: 16px; font-size: 13px; }
+.prod-lote { display: block; font-size: 11px; color: var(--muted); }
+.subtitulo { font-size: 13px; margin: 14px 0 6px; }
+.tabla-mini td, .tabla-mini th { padding: 6px 8px; font-size: 12px; }
+.ok-texto { color: #1f7a3a; font-weight: 600; }
+.falta-texto { color: #b3261e; font-weight: 600; }
+.receta-bloque h4 { font-size: 13px; margin: 12px 0 4px; }
+.receta-bloque ol, .receta-bloque ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }

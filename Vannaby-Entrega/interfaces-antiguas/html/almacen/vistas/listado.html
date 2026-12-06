@@ -1,0 +1,148 @@
+
+<section
+    id="vista-listado"
+    class="vista-almacen"
+    aria-labelledby="titulo-almacen"
+>
+    <header class="encabezado-pagina">
+        <h1 id="titulo-almacen">Almacén</h1>
+        <p>Control de insumos y existencias.</p>
+    </header>
+
+    <!-- Indicadores del almacén -->
+    <section class="indicadores-almacen" aria-label="Resumen del almacén">
+
+        <article class="tarjeta-indicador">
+            <span class="icono-indicador" aria-hidden="true">□</span>
+            <h2>Insumos totales</h2>
+            <strong id="total-insumos">0</strong>
+        </article>
+
+        <article class="tarjeta-indicador">
+            <span class="icono-indicador" aria-hidden="true">!</span>
+            <h2>Stock bajo</h2>
+            <strong id="total-stock-bajo">0</strong>
+        </article>
+
+        <article class="tarjeta-indicador">
+            <span class="icono-indicador" aria-hidden="true">◷</span>
+            <h2>Por caducar</h2>
+            <strong id="total-caducidad">0</strong>
+        </article>
+
+    </section>
+
+    <!-- Listado de insumos -->
+    <section class="seccion-listado" aria-labelledby="titulo-listado">
+
+        <header class="encabezado-listado">
+
+            <h2 id="titulo-listado">Lista de insumos almacenados</h2>
+
+            <form
+                id="formulario-busqueda"
+                role="search"
+            >
+                <label for="buscar-insumo" class="titulo-oculto">
+                    Buscar insumo
+                </label>
+
+                <input
+                    id="buscar-insumo"
+                    type="search"
+                    class="campo-busqueda"
+                    placeholder="Buscar insumo..."
+                >
+            </form>
+
+            <button
+                type="button"
+                class="boton-principal"
+                data-vista="agregar"
+            >
+                + Agregar insumo
+            </button>
+
+        </header>
+
+        <section class="contenedor-tabla" aria-label="Inventario de insumos">
+
+            <table class="tabla-insumos">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Insumo</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Existencia</th>
+                        <th scope="col">Unidad</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-insumos"></tbody>
+
+            </table>
+
+            <p id="sin-resultados" class="estado-vacio">
+                No hay insumos para mostrar.
+            </p>
+
+        </section>
+
+        <footer class="pie-listado">
+            <small id="contador-insumos">0 insumos</small>
+        </footer>
+
+    </section>
+
+    <!-- Plantilla reutilizable para cada insumo -->
+    <template id="plantilla-insumo">
+
+        <tr class="fila-insumo">
+
+            <th scope="row" class="celda-nombre"></th>
+
+            <td class="celda-categoria"></td>
+
+            <td class="celda-existencia"></td>
+
+            <td class="celda-unidad"></td>
+
+            <td>
+                <span class="etiqueta-estado"></span>
+            </td>
+
+            <td class="acciones-insumo">
+
+                <button
+                    type="button"
+                    data-vista="detalle"
+                    aria-label="Ver detalles del insumo"
+                >
+                    Ver
+                </button>
+
+                <button
+                    type="button"
+                    data-vista="editar"
+                    aria-label="Editar insumo"
+                >
+                    Editar
+                </button>
+
+                <button
+                    type="button"
+                    data-modal="eliminar-insumo"
+                    aria-label="Eliminar insumo"
+                >
+                    Eliminar
+                </button>
+
+            </td>
+
+        </tr>
+
+    </template>
+
+</section>

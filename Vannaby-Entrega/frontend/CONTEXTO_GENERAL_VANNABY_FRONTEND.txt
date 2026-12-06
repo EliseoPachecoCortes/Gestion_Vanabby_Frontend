@@ -1,0 +1,304 @@
+CONTEXTO GENERAL DEL FRONTEND — VANNABY
+======================================
+
+Fecha de referencia: 28 de noviembre de 2026.
+Rama: testDevelop.
+Commit de referencia: b21a55b.
+Repositorio: https://github.com/VicenteMartinezGuzman/ProyectoVanabbyFrontend
+
+K.I.S.S: Keep on simple stupid
+
+
+1. PROPÓSITO Y ALCANCE
+----------------------
+
+Este documento proporciona el contexto necesario para continuar el desarrollo
+del frontend de Vannaby. Está dirigido tanto a los integrantes del equipo
+como a los modelos de lenguaje que puedan asistirlos.
+
+Explica los antecedentes, las decisiones de desarrollo, la organización actual
+y las consideraciones que deben tenerse al modificar el proyecto. No sustituye
+la lectura del código ni constituye una especificación de los endpoints.
+
+El alcance del trabajo es el frontend Angular. La comunicación con el backend
+requiere conocer los contratos que proporcione el equipo responsable, pero no
+implica modificar su código, su arquitectura ni su base de datos. Si se detecta
+un problema que corresponde a otra área, se comunica al responsable de ella.
+
+
+2. ANTECEDENTES
+---------------
+
+Vannaby es un proyecto académico de gestión para una repostería dedicada a la
+elaboración de productos personalizados conforme al presupuesto del cliente.
+El proyecto se utiliza en dos materias con enfoques distintos: programación
+web y gestión de proyectos de software.
+
+Las primeras interfaces se desarrollaron como maquetas antes de contar con
+una definición definitiva de las estructuras de datos. Posteriormente se
+refactorizaron y adaptaron los formularios, modelos y operaciones a las
+estructuras acordadas por el equipo. Esto explica las diferencias respecto
+a los diseños iniciales.
+
+Por requisito académico, las interfaces se migraron a Angular. Se separaron
+la presentación, el comportamiento, las validaciones y las estructuras de
+datos aprovechando los mecanismos propios del framework.
+
+El desarrollo del frontend se dividió entre dos integrantes. Cada uno trabajó
+sobre una implementación Angular con su propia organización:
+
+  Primera implementación:
+    Clientes, Productos, Envíos y Pagos.
+
+  Segunda implementación:
+    Almacén, Compras, Pedidos, Monitoreo, Inicio y Login.
+
+El 27 de noviembre se decidió integrar ambas implementaciones en un único
+proyecto Angular. Esta fue la modificación estructural más importante del
+frontend. Las siguientes etapas se dedicaron a la generación de JSON, las
+validaciones, las respuestas HTTP y el cifrado de registros de diagnóstico.
+
+
+3. ORGANIZACIÓN ACTUAL
+-----------------------
+
+Angular se encuentra directamente en la raíz del repositorio, en testDevelop.
+No es necesario recuperar ni volver a integrar las implementaciones anteriores.
+
+Estructura resumida:
+
+  ProyectoVanabbyFrontend/
+  |-- angular.json
+  |-- package.json
+  |-- package-lock.json
+  |-- tsconfig*.json
+  |-- public/
+  |   |-- img/http/
+  |   `-- vendor/
+  `-- src/
+      |-- main.ts
+      |-- index.html
+      |-- styles.css
+      |-- styles/
+      |-- environments/environment.ts
+      `-- app/
+          |-- app.config.ts
+          |-- app.routes.ts
+          |-- clientes/
+          |-- productos/
+          |-- envios/
+          |-- pagos/
+          |-- pages/
+          |   |-- almacen/
+          |   |-- compras/
+          |   |-- pedidos/
+          |   |-- monitoreo/
+          |   |-- inicio/
+          |   |-- login/
+          |   `-- http/
+          |-- core/
+          |   |-- api/
+          |   |-- auth/
+          |   |-- mock/
+          |   |-- models/
+          |   `-- utils/
+          `-- shared/
+              `-- ui/
+
+Clientes, Productos, Envíos y Pagos conservan una organización independiente
+por módulo. Sus componentes, modelos y, cuando existen, servicios se
+encuentran dentro de sus respectivos directorios.
+
+Almacén, Compras, Pedidos y Monitoreo conservan una organización basada en
+páginas, servicios particulares e infraestructura compartida. Sus modelos
+se encuentran principalmente en core/models/. Monitoreo utiliza además un
+store para administrar sus vistas y su estado.
+
+Los archivos HTML representan las vistas; los CSS definen su presentación;
+los TypeScript contienen la lógica y coordinación de los componentes. Los
+formularios, modales y vistas secundarias se encuentran en components/ o
+views/. Las validaciones se separaron en archivos validaciones.ts por módulo,
+con utilidades comunes en core/utils/validaciones.ts.
+
+Esta coexistencia de dos organizaciones no es un error que deba corregirse
+por sí mismo. Se conservaron para no rehacer componentes, importaciones,
+servicios y estilos ya desarrollados. Pueden mejorarse cuando exista una
+necesidad concreta y se compruebe que el cambio no afecta otros módulos.
+
+
+4. DECISIONES QUE DEBEN COMPRENDERSE ANTES DE MODIFICAR EL CÓDIGO
+----------------------------------------------------------------
+
+4.1. Integración y estilos
+
+Se conservó un único enrutador y una única aplicación compilable. Los primeros
+cuatro módulos se cargan directamente; las páginas incorporadas utilizan
+loadComponent. No se necesita uniformar estos mecanismos para poder continuar.
+
+Los dos proyectos tenían estilos incompatibles, incluyendo selectores
+globales y clases con el mismo nombre pero propiedades diferentes. Se aisló
+la segunda implementación mediante la clase vanabby-integrated y el servicio
+core/integration-style.service.ts. Bootstrap se habilita únicamente en Login,
+Inicio y Almacén mediante BootstrapCssService.
+
+La delimitación de estilos evita que una interfaz altere otra. Si se modifica
+CSS compartido, Bootstrap o el mecanismo de integración, deben revisarse las
+pantallas afectadas. No es necesario rediseñarlas para corregir un formulario
+o conectar un endpoint.
+
+4.2. Comunicación y generación de datos
+
+Los ocho módulos cuentan con generación de datos de operación en JSON.
+Esto permite identificar la información que manejan, pero no demuestra que
+sus estructuras coincidan con los contratos definitivos ni que todas las
+operaciones estén conectadas.
+
+Clientes y Productos cuentan con servicios propios que utilizan HttpClient.
+Sus operaciones de alta y edición emplean FormData, aunque también generan
+una representación JSON de diagnóstico. Envíos y Pagos tienen componentes,
+modelos y generación de datos, pero su conexión HTTP sigue pendiente.
+
+Almacén, Compras, Pedidos y Monitoreo utilizan core/api/api.service.ts y sus
+servicios particulares. La configuración actual conserva usarMock: true,
+por lo que las operaciones que pasan por ApiService son simuladas. Una
+actualización visible en la interfaz no equivale a una operación persistida.
+
+Ambas formas de comunicación se conservaron durante la integración. Se
+pueden corregir o simplificar según los contratos que se reciban, sin que
+sea necesario sustituir toda la infraestructura HTTP de forma anticipada.
+
+Hay una inconsistencia concreta que revisar: la URL base de ApiService
+termina en /api, pero algunas rutas también comienzan con /api. Esto puede
+formar direcciones con /api/api al desactivar los mocks. La convención
+correcta debe establecerse con las rutas proporcionadas por el backend.
+
+4.3. Validaciones
+
+Se implementó una primera etapa de validaciones en los ocho módulos. Se
+utilizaron funciones compartidas y reglas particulares de cada interfaz, sin
+instalar dependencias adicionales. Las expresiones regulares y los límites
+actuales pueden necesitar ajustes.
+
+La tarea siguiente no consiste en volver a implementar todas las validaciones,
+sino en revisar las existentes, probar entradas válidas e inválidas y corregir
+las que no correspondan con los requisitos acordados.
+
+4.4. Respuestas HTTP
+
+Existe un interceptor registrado en app.config.ts y ubicado en
+core/api/http.interceptor.ts. Utiliza un único componente reutilizable en
+pages/http/ y la ruta /http/:codigo para presentar quince códigos HTTP de las
+familias 2xx, 4xx y 5xx. Sus recursos gráficos de Utane Uta son locales.
+
+Los errores 4xx y 5xx provocan navegación automática. Las pantallas de éxito
+2xx se activan expresamente mediante MOSTRAR_EXITO_HTTP. El código 0 no se
+convierte en un estado HTTP ficticio. Las operaciones simuladas no pasan por
+HttpClient y no producen respuestas HTTP reales.
+
+No es necesario crear un componente distinto para cada código. Queda por
+revisar cómo se comporta el interceptor al conectar las operaciones reales,
+especialmente ante errores recuperables o solicitudes simultáneas.
+
+4.5. Cifrado de registros
+
+En core/utils/cifrado.ts se implementaron Hatsune y Miku mediante Web Crypto
+API y AES-GCM. Hatsune cifra los datos y Miku permite recuperarlos mientras
+la clave temporal permanezca en memoria. registrarJsonCifrado es la utilidad
+que registra el contenido cifrado en consola.
+
+Se adaptaron los registros de diagnóstico de los ocho módulos y de ApiService.
+También se eliminó la impresión redundante de las notificaciones gráficas.
+
+Este mecanismo sólo corresponde a los registros de consola. Los datos que
+recibe HttpClient no se cifran mediante estas funciones. El contenido de las
+solicitudes continúa siendo visible en Network. No es una solución completa
+de seguridad ni requiere que el backend implemente Hatsune o Miku.
+
+Se descartó una tercera función de envío llamada Kasane Teto porque HttpClient
+ya cumple esa responsabilidad. No se requiere una abstracción adicional.
+
+
+5. ESTADO DEL PROYECTO Y TRABAJO PENDIENTE
+-----------------------------------------
+
+Se comprobó la compilación de Angular, la navegación de las interfaces, el
+funcionamiento de las pantallas HTTP con un servidor temporal de pruebas y el
+cifrado de registros mediante Node y en el navegador utilizando Almacén en
+modo simulado. Las validaciones tienen una implementación inicial, no una
+verificación funcional exhaustiva.
+
+Login y los mecanismos de autenticación y permisos son provisionales. Existen
+operaciones incompletas y catálogos simulados en distintos módulos. No debe
+confundirse una compilación correcta o una demostración visual con la
+finalización funcional del proyecto.
+
+La etapa siguiente corresponde principalmente a:
+
+  - Revisar el código de los módulos y sus validaciones, incluidas las regex.
+  - Obtener los contratos de los endpoints del equipo de backend.
+  - Adaptar o completar las llamadas HTTP del frontend conforme a esos
+    contratos y comprobar los datos enviados y recibidos.
+  - Sustituir progresivamente las simulaciones donde exista una operación
+    real disponible y comprobada.
+  - Revisar los flujos de registro, consulta, edición, eliminación y demás
+    operaciones particulares de las interfaces.
+  - Comprobar la actualización de las vistas y el tratamiento de errores.
+  - Identificar y comunicar al equipo correspondiente los problemas que no
+    puedan resolverse desde el frontend.
+
+Los pendientes concretos de cada módulo se encuentran en el código y en los
+Markdown existentes. Se deben revisar conforme a la tarea asignada, sin
+asumir que todos requieren intervención al mismo tiempo.
+
+
+6. CRITERIO DE DESARROLLO Y CONTINUIDAD
+--------------------------------------
+
+K.I.S.S: Keep on simple stupid.
+
+Se prioriza una solución sencilla, legible y suficiente para el problema.
+Aprovechar las funciones propias de Angular, TypeScript y el navegador antes
+de crear mecanismos adicionales que repitan responsabilidades existentes.
+
+El código puede mejorarse. La finalidad de conservar su organización no es
+impedir cambios, sino evitar que una mejora local introduzca problemas en
+otras interfaces o que una tarea concreta se convierta en una reescritura.
+Una propuesta de mejora debe responder a una necesidad identificable y ser
+proporcional a ella.
+
+Al trabajar con este repositorio, leer los archivos relacionados con la tarea,
+considerar sus dependencias y modificar lo necesario. Comprobar que el
+proyecto siga compilando y, cuando corresponda, probar la operación afectada.
+No dar por realizadas pruebas que no se han efectuado.
+
+Si la información requerida corresponde al backend y no se encuentra en el
+contrato disponible, solicitarla al equipo responsable. No inventar rutas,
+campos o respuestas ni modificar proyectos ajenos al frontend.
+
+Los Markdown anteriores se escribieron en distintas etapas. Por ello, una
+tarea identificada como pendiente en un documento antiguo puede haberse
+implementado posteriormente. Este TXT reúne el contexto al commit indicado;
+para determinar qué existe realmente debe consultarse el código vigente.
+
+Referencias de las etapas recientes en Git:
+
+  b4076e7  Reorganizar repositorio y conservar un unico proyecto Angular
+  c49e579  Completar generacion de JSON en los ocho modulos y documentar pendientes
+  5712f9d  Implementar validaciones en los ocho modulos y documentar pruebas pendientes
+  ef22585  Implementar pantallas e interceptor de respuestas HTTP
+  b21a55b  Implementar cifrado AES-GCM con Hatsune y Miku
+
+Para instalar y ejecutar el proyecto desde su raíz:
+
+  npm ci
+  npm start
+
+Para comprobar la compilación:
+
+  npm run build
+
+Consultar package.json y package-lock.json para las dependencias vigentes.
+
+Este documento describe el frontend, no el sistema completo. Su función es
+facilitar la continuidad del trabajo sin perder el contexto de las decisiones
+anteriores ni limitar las mejoras que estén técnicamente justificadas.

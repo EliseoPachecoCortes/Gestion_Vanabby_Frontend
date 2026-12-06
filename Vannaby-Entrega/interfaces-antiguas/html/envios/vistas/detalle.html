@@ -1,0 +1,102 @@
+<!-- Detalles del envío -->
+            <section
+                id="vista-detalle"
+                class="vista-envios"
+                aria-labelledby="titulo-detalle"
+                hidden
+            >
+
+                <header class="encabezado-pagina">
+
+                    <button type="button" class="boton-volver" data-ir="listado">
+                        ← Volver a envíos
+                    </button>
+
+                    <h1 id="titulo-detalle">Detalles del envío</h1>
+
+                    <p>Información de la entrega asignada.</p>
+
+                </header>
+
+                <article class="tarjeta-detalle">
+
+                    <header class="encabezado-tarjeta">
+
+                        <h2 id="detalle-pedido">Pedido</h2>
+
+                        <span id="detalle-estado" class="etiqueta-estado"></span>
+
+                    </header>
+
+                    <dl class="datos-detalle">
+
+                        <div>
+                            <dt>Pedido</dt>
+                            <dd id="detalle-id"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Cliente</dt>
+                            <dd id="detalle-cliente"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Dirección</dt>
+                            <dd id="detalle-direccion"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Teléfono</dt>
+                            <dd id="detalle-telefono"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Repartidor</dt>
+                            <dd id="detalle-repartidor"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Fecha de entrega</dt>
+                            <dd id="detalle-fecha"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Hora estimada</dt>
+                            <dd id="detalle-hora"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Estado</dt>
+                            <dd id="detalle-estado-texto"></dd>
+                        </div>
+
+                        <div class="detalle-observaciones">
+                            <dt>Observaciones</dt>
+                            <dd id="detalle-observaciones"></dd>
+                        </div>
+
+                    </dl>
+
+                    <footer class="pie-tarjeta">
+
+                        <button type="button" class="boton-secundario" data-ir="listado">
+                            Volver
+                        </button>
+
+                        <button
+                            type="button"
+                            class="boton-secundario"
+                            data-modal="actualizar-estado"
+                        >
+                            Actualizar estado
+                        </button>
+
+                        <button type="button" class="boton-principal" data-ir="editar">
+                            Editar envío
+                        </button>
+
+                    </footer>
+
+                </article>
+
+            </section>

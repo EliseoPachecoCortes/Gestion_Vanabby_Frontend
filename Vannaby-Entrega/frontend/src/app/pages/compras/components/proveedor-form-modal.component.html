@@ -1,0 +1,30 @@
+<vb-modal (cerrar)="cerrar.emit()">
+  <form class="modal" id="formProveedor" novalidate (ngSubmit)="guardar()">
+    <div class="modal__head"><span id="tituloProveedor">{{ proveedor() ? 'Editar Proveedor' : 'Agregar Nuevo Proveedor' }}</span><button type="button" (click)="cerrar.emit()">×</button></div>
+    <div class="modal__body">
+      <div class="form-grid">
+        <div class="field"><input name="nombre" placeholder="Nombre *" required [(ngModel)]="f.nombre" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['nombre'] }}</span></div>
+        <div class="field"><input name="telefono" placeholder="Teléfono *" inputmode="numeric" maxlength="10" required [(ngModel)]="f.telefono" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['telefono'] }}</span></div>
+        <div class="field"><input name="correo" type="email" placeholder="Correo *" required [(ngModel)]="f.correo" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['correo'] }}</span></div>
+        <div class="field"><input name="colonia" placeholder="Colonia *" required [(ngModel)]="f.colonia" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['colonia'] }}</span></div>
+        <div class="field"><input name="calle" placeholder="Calle *" required [(ngModel)]="f.calle" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['calle'] }}</span></div>
+        <div class="field"><input name="cp" placeholder="Código Postal *" inputmode="numeric" maxlength="5" required [(ngModel)]="f.cp" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['cp'] }}</span></div>
+        <div class="field"><input name="numExt" placeholder="Número Exterior *" required [(ngModel)]="f.numExt" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['numExt'] }}</span></div>
+        <div class="field"><input name="municipio" placeholder="Municipio *" required [(ngModel)]="f.municipio" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['municipio'] }}</span></div>
+        <div class="field"><input name="numInt" placeholder="Número Interior" [(ngModel)]="f.numInt" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['numInt'] }}</span></div>
+        <div class="field"><input name="estado" placeholder="Estado *" required [(ngModel)]="f.estado" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['estado'] }}</span></div>
+      </div>
+      <h3 class="center sub">Contacto y notas</h3>
+      <div class="field"><input name="contacto" placeholder="Nombre de contacto *" required [(ngModel)]="f.contacto" (ngModelChange)="revisarErrores()"><span class="error" role="alert">{{ errores()['contacto'] }}</span></div>
+      <div class="field"><textarea name="notas" rows="3" placeholder="Notas * (insumos que surte, horarios, condiciones...)" required maxlength="500" [(ngModel)]="f.notas" (ngModelChange)="revisarErrores()"></textarea><span class="error" role="alert">{{ errores()['notas'] }}</span></div>
+    </div>
+    @if (errores()['general']) {
+      <p class="error" role="alert">{{ errores()['general'] }}</p>
+    }
+
+    <div class="modal__foot">
+      <button type="button" class="btn btn-salmon" (click)="cerrar.emit()">Cancelar</button>
+      <button type="submit" class="btn btn-green">Guardar <i class="bi bi-check-lg" aria-hidden="true"></i></button>
+    </div>
+  </form>
+</vb-modal>

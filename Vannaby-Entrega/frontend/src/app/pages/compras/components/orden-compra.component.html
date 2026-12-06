@@ -1,0 +1,46 @@
+<aside class="card panel-orden">
+          <div class="panel-head">
+            <h2><i class="bi bi-receipt" aria-hidden="true"></i> Orden de Compra</h2>
+            <span class="badge badge-lilac" id="contadorOrden">{{ lineas().length }} insumo{{ lineas().length === 1 ? '' : 's' }}</span>
+          </div>
+          <div class="field">
+            <label for="selProveedor">Proveedor *:</label>
+            <select id="selProveedor" [ngModel]="proveedorSel()" (ngModelChange)="proveedorCambio.emit($event)">
+              <option value="">Selecciona un proveedor</option>
+              @for (p of proveedores(); track p.id) {
+                <option [value]="'' + p.id">{{ p.nombre }}</option>
+              }
+            </select>
+            @if (errores()['proveedor']) { <p class="error" role="alert">{{ errores()['proveedor'] }}</p> }
+          </div>
+          <div class="field">
+            <label for="fechaEsperada">Fecha esperada de entrega *:</label>
+            <input id="fechaEsperada" type="date" required [min]="hoyISO" [ngModel]="fechaEsperada()" (ngModelChange)="fechaCambio.emit($event)">
+            @if (errores()['fecha']) { <p class="error" role="alert">{{ errores()['fecha'] }}</p> }
+          </div>
+          <div class="orden-lista" id="listaOrden">
+            @for (l of lineas(); track l.ingredienteId) {
+              <div class="orden-item">
+                <div class="orden-item__top">
+                  <div class="insumo__icono"><i [class]="'bi ' + icono(l.insumo)"></i></div>
+                  <div><div class="insumo__nombre">{{ l.insumo.nombre }}</div><div class="insumo__sub">{{ l.insumo.costo * l.cantidad | moneda }} ({{ l.cantidad }} {{ l.insumo.unidad }})</div></div>
+                  <button class="btn-icon" title="Quitar" (click)="quitar.emit(l.ingredienteId)"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                </div>
+                <div class="orden-item__qty">
+                  <span>Cantidad</span>
+                  <div class="qty">
+                    <button class="mas" (click)="cambiar.emit({ id: l.ingredienteId, delta: 1 })">+</button>
+                    <input class="qty-input" type="number" min="0.0001" step="any" aria-label="Cantidad" [value]="l.cantidad" (change)="fijar.emit({ id: l.ingredienteId, cantidad: +$any($event.target).value })">
+                    <button class="menos" (click)="cambiar.emit({ id: l.ingredienteId, delta: -1 })">−</button>
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <p class="orden-vacio">Aún no agregas insumos a la orden.</p>
+            }
+          </div>
+          @if (errores()['lineas']) { <p class="error" style="color:#c0262d" role="alert">{{ errores()['lineas'] }}</p> }
+          <div class="orden-total"><span>Total Estimado:</span><strong id="totalOrden">{{ total() | moneda }}</strong></div>
+          <button class="btn btn-primary btn-block" id="btnRegistrarCompra" [disabled]="guardando()" (click)="registrar.emit()"><i class="bi bi-check-lg" aria-hidden="true"></i> Registrar Compra</button>
+          <p class="muted small center" id="resumenUnidades">{{ lineas().length }} renglón(es) · la compra queda Pendiente hasta recibir la mercancía</p>
+        </aside>

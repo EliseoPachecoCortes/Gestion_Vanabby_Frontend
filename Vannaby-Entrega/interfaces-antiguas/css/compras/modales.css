@@ -1,0 +1,238 @@
+
+/* Ventanas modales */
+
+.modal-compra {
+    box-sizing: border-box;
+    width: min(760px, calc(100% - 30px));
+    max-width: none;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background-color: #ffffff;
+    color: #302b38;
+    box-shadow: 0 12px 35px #00000026;
+}
+
+.modal-compra::backdrop {
+    background-color: #00000080;
+}
+
+.modal-amplio {
+    width: min(950px, calc(100% - 30px));
+}
+
+.modal-confirmacion {
+    width: min(460px, calc(100% - 30px));
+}
+
+.formulario-proveedor,
+.contenido-modal-proveedores,
+.contenido-confirmacion {
+    display: flex;
+    max-height: 90vh;
+    flex-direction: column;
+}
+
+/* Encabezado */
+
+.encabezado-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e8e3ed;
+}
+
+.encabezado-modal h2 {
+    margin: 0;
+    color: #49376b;
+    font-size: 19px;
+}
+
+.boton-cerrar-modal {
+    padding: 0 5px;
+    border: none;
+    background: transparent;
+    color: #77717e;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.boton-cerrar-modal:hover {
+    color: #302b38;
+}
+
+/* Contenido y formulario */
+
+.contenido-modal {
+    overflow-y: auto;
+    padding: 22px 24px;
+}
+
+.grupo-formulario {
+    min-width: 0;
+    margin: 0 0 18px;
+    padding: 16px;
+    border: 1px solid #e8e3ed;
+    border-radius: 10px;
+}
+
+.grupo-formulario legend {
+    padding: 0 8px;
+    color: #5c4785;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.campos-formulario {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.campos-formulario label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.campos-formulario .campo-formulario {
+    min-width: 0;
+}
+
+/* Listado de proveedores */
+
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-proveedores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabla-proveedores th,
+.tabla-proveedores td {
+    padding: 12px;
+    border-bottom: 1px solid #e8e3ed;
+    text-align: left;
+}
+
+.tabla-proveedores th {
+    background-color: #f3edf9;
+    color: #49376b;
+    font-weight: 700;
+}
+
+.acciones-proveedor {
+    white-space: nowrap;
+}
+
+.boton-editar,
+.boton-eliminar {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-editar {
+    background-color: #eee7f9;
+    color: #5a3c91;
+}
+
+.boton-eliminar {
+    background-color: #f8d9d7;
+    color: #a63b35;
+}
+
+.boton-editar:hover {
+    background-color: #ddd0f2;
+}
+
+.boton-eliminar:hover {
+    background-color: #f2c4c0;
+}
+
+/* Confirmación de eliminación */
+
+.modal-confirmacion .contenido-modal {
+    text-align: center;
+}
+
+.nombre-confirmacion {
+    margin: 16px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #f4f1f7;
+    font-weight: 700;
+}
+
+.advertencia-eliminacion {
+    color: #a63b35;
+    font-size: 13px;
+}
+
+/* Pie de los modales */
+
+.pie-modal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid #e8e3ed;
+}
+
+.pie-modal p {
+    margin: 0 auto 0 0;
+    color: #77717e;
+    font-size: 12px;
+}
+
+.boton-cancelar {
+    padding: 10px 16px;
+    border: 1px solid #dedbe3;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #4b4355;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.boton-cancelar:hover {
+    background-color: #f4f1f7;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 600px) {
+    .encabezado-modal,
+    .contenido-modal,
+    .pie-modal {
+        padding: 16px;
+    }
+
+    .campos-formulario {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .campos-formulario label:not(:first-child) {
+        margin-top: 8px;
+    }
+
+    .grupo-formulario {
+        padding: 12px;
+    }
+}

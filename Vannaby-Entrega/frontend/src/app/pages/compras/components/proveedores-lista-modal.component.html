@@ -1,0 +1,27 @@
+<vb-modal (cerrar)="cerrar.emit()">
+  <div class="modal modal--lg">
+    <div class="modal__head"><span style="margin:auto">Proveedores Registrados</span><button type="button" (click)="cerrar.emit()">×</button></div>
+    <div class="modal__body">
+      <div class="tabla-wrap zona-datos">
+      <table class="tabla">
+        <thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Contacto</th><th>Acciones</th></tr></thead>
+        <tbody id="tbodyProv">
+          @for (p of proveedores(); track p.id) {
+            <tr>
+              <td>{{ p.nombre }}</td>
+              <td>{{ p.correo }}</td>
+              <td>{{ p.telefono }}</td>
+              <td>{{ p.contacto || '—' }}</td>
+              <td>
+                <button class="btn-icon" title="Editar" (click)="editar.emit(p)"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+                <button class="btn-icon" title="Eliminar" (click)="eliminar.emit(p)"><i class="bi bi-trash" aria-hidden="true"></i></button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      </div>
+      <p class="muted small nota">{{ proveedores().length }} proveedores registrados</p>
+    </div>
+  </div>
+</vb-modal>

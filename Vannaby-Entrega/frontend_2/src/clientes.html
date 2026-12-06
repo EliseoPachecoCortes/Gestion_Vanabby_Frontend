@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes | Repostería Vanabby</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/clientes.css">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+
+    <aside class="menu-lateral position-fixed top-0 start-0 h-100 border-end">
+
+        <a href="./inicio.html" class="marca d-block text-center text-decoration-none py-4">
+            <strong>VANABBY</strong>
+            <small class="d-block">Repostería</small>
+        </a>
+
+        <nav class="px-2" aria-label="Navegación principal">
+            <a href="./inicio.html"
+               class="enlace-menu d-flex flex-column align-items-center gap-2 rounded-3 py-3">
+                <i class="bi bi-house-door fs-4" aria-hidden="true"></i>
+                <span>Inicio</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <header class="barra-superior bg-white border-bottom d-flex align-items-center justify-content-end gap-3 px-4">
+
+            <i class="bi bi-person-circle fs-1" aria-hidden="true"></i>
+
+            <div class="datos-usuario">
+                <strong class="d-block">P. M. Ramírez</strong>
+                <small class="text-secondary">Administrador</small>
+            </div>
+
+            <time id="fecha-actual" class="border-start ps-3 text-nowrap"></time>
+
+            <a href="./login.html" class="text-dark fs-4 ms-2" aria-label="Cerrar sesión">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </header>
+
+        <main class="container-fluid px-3 px-lg-4 py-3">
+
+            <!-- Presentación -->
+            <section class="bienvenida p-3 mb-3"
+                     aria-labelledby="titulo-bienvenida">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <div>
+                        <h1 id="titulo-bienvenida" class="fw-bold mb-1">
+                            ¡Hola, P. M. Ramírez!
+                            <span class="badge etiqueta-lila ms-2">Cartera de clientes</span>
+                        </h1>
+                        <p class="text-secondary small mb-0">
+                            Administración de clientes y expedientes de domicilio de Repostería Vanabby.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="btn boton-morado btn-sm px-3"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modal-nuevo-cliente">
+                        <i class="bi bi-person-plus me-1" aria-hidden="true"></i>
+                        Nuevo cliente
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Indicadores -->
+            <section aria-label="Resumen de clientes" class="mb-3">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <article class="card tarjeta-indicador h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+
+                                <span class="icono-indicador icono-morado">
+                                    <i class="bi bi-people-fill" aria-hidden="true"></i>
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <h2 class="indicador-titulo mb-1">Total de clientes</h2>
+                                    <p class="small text-secondary mb-0">Cartera global</p>
+                                </div>
+
+                                <strong class="fs-4" id="indicador-total">0</strong>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="card tarjeta-indicador h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+
+                                <span class="icono-indicador icono-verde">
+                                    <i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i>
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <h2 class="indicador-titulo mb-1">Página actual</h2>
+                                    <p class="small text-success mb-0" id="indicador-paginas-texto">de 1 página</p>
+                                </div>
+
+                                <strong class="fs-4" id="indicador-pagina">1</strong>
+
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="card tarjeta-indicador h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+
+                                <span class="icono-indicador icono-azul">
+                                    <i class="bi bi-list-ol" aria-hidden="true"></i>
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <h2 class="indicador-titulo mb-1">Registros por página</h2>
+                                    <p class="small text-primary mb-0">10, 30 o 100</p>
+                                </div>
+
+                                <strong class="fs-4" id="indicador-por-pagina">10</strong>
+
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Filtros -->
+            <section class="bg-white border rounded-3 p-2 mb-3"
+                     aria-label="Búsqueda y filtros">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                    <div class="input-group input-group-sm campo-busqueda">
+                        <span class="input-group-text bg-body-tertiary border-end-0">
+                            <i class="bi bi-search text-secondary" aria-hidden="true"></i>
+                        </span>
+
+                        <input id="buscar-cliente"
+                               type="search"
+                               class="form-control bg-body-tertiary border-start-0"
+                               placeholder="Buscar por nombre, teléfono o domicilio..."
+                               aria-label="Buscar cliente">
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+
+                        <label for="por-pagina" class="small text-secondary mb-0">
+                            Registros por página
+                        </label>
+
+                        <select id="por-pagina"
+                                class="form-select form-select-sm selector-por-pagina"
+                                aria-label="Registros por página">
+                            <option value="10" selected>10</option>
+                            <option value="30">30</option>
+                            <option value="100">100</option>
+                        </select>
+
+                        <span id="contador-clientes"
+                              class="badge bg-body-tertiary text-secondary border"
+                              aria-live="polite">
+                            Mostrando 0 de 0 clientes
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Cartera -->
+            <section class="card panel-cartera" aria-labelledby="titulo-cartera">
+
+                <header class="card-header bg-white d-flex justify-content-between align-items-center gap-2 py-3">
+
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-person-vcard icono-texto-morado" aria-hidden="true"></i>
+
+                        <div>
+                            <h2 id="titulo-cartera" class="fs-6 fw-semibold mb-0">
+                                Cartera activa
+                            </h2>
+                            <p class="texto-auxiliar text-secondary mb-0">
+                                Registros del sistema
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="badge bg-success-subtle text-success-emphasis">
+                        <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                        Vista de cartera
+                    </span>
+
+                </header>
+
+                <div class="table-responsive">
+
+                    <table class="table tabla-clientes align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Teléfono</th>
+                                <th scope="col">Domicilio</th>
+                                <th scope="col" class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-clientes" aria-live="polite"></tbody>
+
+                    </table>
+
+                    <template id="plantilla-fila-cliente">
+                        <tr class="fila-cliente">
+                            <td class="col-id"></td>
+                            <td class="fw-semibold col-nombre"></td>
+                            <td class="col-telefono"></td>
+                            <td class="col-domicilio"></td>
+                            <td>
+                                <div class="d-flex justify-content-end gap-1">
+                                    <button type="button" class="btn btn-light btn-sm boton-editar btn-solo-icono"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modal-editar-cliente">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                                    </button>
+
+                                    <button type="button" class="btn btn-light btn-sm boton-desactivar btn-solo-icono"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modal-eliminar-cliente">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+
+                    <p id="sin-clientes" class="text-center text-secondary py-5 mb-0" hidden>
+                        No se encontraron clientes.
+                    </p>
+
+                </div>
+
+                <footer class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+
+                    <p class="small text-secondary mb-0">
+                        <i class="bi bi-shield-check text-success me-1" aria-hidden="true"></i>
+                        Los clientes se consultan por páginas, sin cargar toda la cartera.
+                    </p>
+
+                    <nav id="paginador-clientes" aria-label="Paginación de clientes"></nav>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Nuevo cliente -->
+    <div class="modal fade"
+         id="modal-nuevo-cliente"
+         tabindex="-1"
+         aria-labelledby="titulo-nuevo-cliente"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+            <form id="formulario-nuevo-cliente" class="modal-content modal-vanabby" novalidate>
+
+                <header class="modal-header">
+
+                    <div>
+                        <h2 id="titulo-nuevo-cliente" class="modal-title fs-5 fw-bold">
+                            <i class="bi bi-person-plus icono-titulo me-2" aria-hidden="true"></i>
+                            Nuevo cliente
+                        </h2>
+
+                        <p class="small text-secondary mb-0 mt-1">
+                            Completa los datos personales y el domicilio del cliente.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Cerrar"
+                            data-tooltip="Cerrar el formulario sin guardar."
+                            title="Cerrar el formulario sin guardar."></button>
+
+                </header>
+
+                <div class="modal-body p-4">
+
+                    <section class="cliente-modal-bloque" aria-labelledby="titulo-datos-cliente">
+                        <h3 id="titulo-datos-cliente" class="titulo-panel mb-3">Datos personales</h3>
+                        <div class="cliente-modal-grid">
+                            <div>
+                                <label for="nuevo-nombre" class="form-label">Nombre <span class="req">*</span></label>
+                                <input id="nuevo-nombre" type="text" class="form-control" required maxlength="60" data-strict-input="true" autocomplete="given-name" placeholder="Ej. Ana">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-apellido-paterno" class="form-label">Apellido paterno <span class="req">*</span></label>
+                                <input id="nuevo-apellido-paterno" type="text" class="form-control" required maxlength="60" data-strict-input="true" autocomplete="family-name" placeholder="Ej. García">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-apellido-materno" class="form-label">Apellido materno</label>
+                                <input id="nuevo-apellido-materno" type="text" class="form-control" maxlength="60" data-strict-input="true" placeholder="Ej. Morales">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-telefono" class="form-label">Teléfono de contacto <span class="req">*</span></label>
+                                <input id="nuevo-telefono" name="telefono" type="tel" class="form-control" required inputmode="numeric" maxlength="10" data-strict-input="true" autocomplete="tel" placeholder="10 dígitos">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-fecha" class="form-label">Fecha de registro <span class="req">*</span></label>
+                                <input id="nuevo-fecha" type="date" class="form-control" required>
+                                <small class="error-msg"></small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="cliente-modal-bloque mt-4" aria-labelledby="titulo-domicilio-cliente">
+                        <h3 id="titulo-domicilio-cliente" class="titulo-panel mb-3">Domicilio del cliente</h3>
+                        <div class="cliente-modal-grid">
+                            <div>
+                                <label for="nuevo-cp" class="form-label">Código Postal (CP) <span class="req">*</span></label>
+                                <input id="nuevo-cp" name="cp" type="text" class="form-control" required inputmode="numeric" maxlength="5" data-strict-input="true" autocomplete="postal-code" placeholder="5 dígitos">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-numero" class="form-label">Número exterior <span class="req">*</span></label>
+                                <input id="nuevo-numero" name="numero" type="text" class="form-control" required inputmode="numeric" data-strict-input="true" placeholder="Número exterior">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-calle" class="form-label">Calle <span class="req">*</span></label>
+                                <input id="nuevo-calle" name="calle" type="text" class="form-control" required maxlength="150" autocomplete="address-line1" placeholder="Calle">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-colonia" class="form-label">Colonia <span class="req">*</span></label>
+                                <input id="nuevo-colonia" name="colonia" type="text" class="form-control" required list="nuevo-colonias" maxlength="100" placeholder="Colonia">
+                                <datalist id="nuevo-colonias"></datalist>
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-ciudad" class="form-label">Ciudad <span class="req">*</span></label>
+                                <input id="nuevo-ciudad" name="ciudad" type="text" class="form-control" required maxlength="80" data-strict-input="true" autocomplete="address-level2" placeholder="Ciudad">
+                                <small class="error-msg"></small>
+                            </div>
+                            <div>
+                                <label for="nuevo-estado-geo" class="form-label">Estado <span class="req">*</span></label>
+                                <input id="nuevo-estado-geo" name="estado_geo" type="text" class="form-control" required maxlength="80" data-strict-input="true" autocomplete="address-level1" placeholder="Estado">
+                                <small class="error-msg"></small>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button type="reset"
+                            class="btn btn-link text-secondary text-decoration-none me-auto"
+                            data-tooltip="Limpiar todos los campos del formulario."
+                            title="Limpiar todos los campos del formulario.">
+                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>
+                        Limpiar formulario
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal"
+                            data-tooltip="Cancelar y cerrar sin guardar el cliente."
+                            title="Cancelar y cerrar sin guardar el cliente.">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button type="button" id="guardar-cliente"
+                            class="btn btn-primary"
+                            data-tooltip="Guardar el cliente y su domicilio."
+                            title="Guardar el cliente y su domicilio.">
+                        <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                        Guardar cliente
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Editar cliente -->
+    <div class="modal fade"
+         id="modal-editar-cliente"
+         tabindex="-1"
+         aria-labelledby="titulo-editar-cliente"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+            <form id="formulario-editar-cliente" class="modal-content modal-vanabby">
+
+                <header class="modal-header">
+
+                    <div>
+                        <h2 id="titulo-editar-cliente" class="modal-title fs-5 fw-bold">
+                            Editar cliente
+                        </h2>
+
+                        <p class="text-secondary small mb-0 mt-1">
+                            Datos personales del cliente.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Cerrar"></button>
+
+                </header>
+
+                <div class="modal-body p-4">
+
+                    <div class="row g-3 mb-3">
+
+                        <div class="col-sm-6">
+                            <label for="editar-nombre" class="form-label">
+                                Nombre
+                            </label>
+                            <input id="editar-nombre" type="text" class="form-control" required maxlength="60">
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="editar-apellido-paterno" class="form-label">
+                                Apellido paterno
+                            </label>
+                            <input id="editar-apellido-paterno" type="text" class="form-control" required maxlength="60">
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="editar-apellido-materno" class="form-label">
+                                Apellido materno
+                            </label>
+                            <input id="editar-apellido-materno" type="text" class="form-control" maxlength="60">
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="editar-telefono" class="form-label">
+                                Teléfono de contacto
+                            </label>
+                            <input id="editar-telefono" type="tel" class="form-control" required>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="editar-fecha" class="form-label">
+                                Fecha de registro
+                            </label>
+                            <input id="editar-fecha" type="date" class="form-control">
+                        </div>
+
+                    </div>
+
+                    <section class="aviso-lila border rounded-3 p-3 mb-3"
+                             aria-labelledby="titulo-domicilio">
+
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+
+                            <h3 id="titulo-domicilio" class="fs-6 fw-semibold mb-0">
+                                Domicilio registrado
+                            </h3>
+                        </div>
+
+                        <p id="editar-domicilio"
+                           class="small text-secondary mb-0"></p>
+
+                    </section>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button type="button" id="guardar-cambios-cliente"
+                            class="btn boton-morado">
+                        <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                        Guardar cambios
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Confirmar eliminación -->
+    <div class="modal fade"
+         id="modal-eliminar-cliente"
+         tabindex="-1"
+         aria-labelledby="titulo-eliminar-cliente"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-eliminar">
+
+            <article class="modal-content modal-vanabby">
+
+                <header class="modal-header">
+
+                    <h2 id="titulo-eliminar-cliente" class="modal-title fs-6">
+                        <i class="bi bi-exclamation-triangle text-warning me-2"
+                           aria-hidden="true"></i>
+                        Confirmar eliminación
+                    </h2>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Cerrar"></button>
+
+                </header>
+
+                <div class="modal-body p-4">
+
+                    <span class="badge bg-warning-subtle text-warning-emphasis mb-3">
+                        ACCIÓN PERMANENTE
+                    </span>
+
+                    <h3 class="fs-5 fw-bold mb-3">
+                        ¿Eliminar «<span id="eliminar-nombre" class="texto-morado"></span>»?
+                    </h3>
+
+                    <section class="bg-body-tertiary border rounded-3 p-3 mb-3"
+                             aria-label="Advertencia">
+
+                        <p class="small fw-semibold mb-1">
+                            <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                            Esta acción no se puede deshacer.
+                        </p>
+
+                        <p class="small text-secondary mb-0">
+                            El cliente se eliminará junto con su domicilio registrado.
+                        </p>
+
+                    </section>
+
+                    <section class="aviso-lila rounded-3 p-3"
+                             aria-label="Cliente seleccionado">
+
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+
+                            <strong class="small">
+                                ID <span id="eliminar-id"></span>
+                                · <span id="eliminar-cliente"></span>
+                            </strong>
+
+                        </div>
+
+                        <p class="small mb-0">
+                            <i class="bi bi-telephone me-1" aria-hidden="true"></i>
+                            <span id="eliminar-telefono"></span>
+                        </p>
+
+                    </section>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button type="button" id="confirmar-eliminar-cliente"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal">
+                        <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                        Aceptar y desactivar
+                    </button>
+
+                </footer>
+
+            </article>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/cp-autocomplete.js"></script>
+    <script src="../js/clientes.js"></script>
+
+</body>
+
+</html>

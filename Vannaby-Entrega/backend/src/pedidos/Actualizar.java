@@ -1,0 +1,49 @@
+package pedidos;
+
+import database.Conexion;
+import java.sql.*;
+
+public class Actualizar {
+
+    public static Pedido actualizar(int id, DatosPedido datos)
+        throws SQLException {
+
+        datos.comprobar();
+
+        try (Connection c = Conexion.conectar()) {
+            c.setAutoCommit(false);
+
+            try {
+                try (PreparedStatement p = c.prepareStatement("""
+                    UPDATE vanabby.pedido
+                    SET cliente_id = ?, prioridad_id = ?,
+                        fecha_entrega_programada = ?
+                    WHERE pedido_id = ? AND estado_pedido_id NOT IN (6, 7)
+                    """)) {
+
+                    p.setInt(1, datos.clienteId());
+                    p.setInt(2, datos.prioridadId());
+                    p.setTimestamp(3, datos.fecha());
+                    p.setInt(4, id);
+
+                    if (p.executeUpdate() == 0)
+                        throw new IllegalStateException(
+                            "El pedido no puede actualizarse"
+                        );
+                }
+
+                var envio = pedidos.envios.Guardar.guardar(c, id, datos);
+                pedidos.ventas.Guardar.guardar(c, id, datos, envio);
+
+                Pedido resultado = Consultar.uno(c, id);
+                c.commit();
+
+                return resultado;
+
+            } catch (SQLException | RuntimeException e) {
+                c.rollback();
+                throw e;
+            }
+        }
+    }
+}

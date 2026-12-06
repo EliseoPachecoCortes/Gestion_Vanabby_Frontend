@@ -20,6 +20,8 @@
     { id: 3, nombre: "Red Velvet", precio: 480 },
     { id: 4, nombre: "Chocolate Cupcake", precio: 550 },
     { id: 5, nombre: "Fruit Tarte", precio: 600 },
+    { id: 6, nombre: "Cupcake de fresa", precio: 508 },
+    { id: 7, nombre: "Cupcake de limón y merengue", precio: 505 },
   ];
 
   const COSTO_ENVIO = 40;

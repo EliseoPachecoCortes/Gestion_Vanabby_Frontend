@@ -9,6 +9,7 @@
     const modal = $("modal-receta");
     const cuerpoIngredientes = $("receta-ingredientes");
     const listaPasos = $("receta-pasos");
+    const selectorPlantilla = $("receta-plantilla");
 
     let producto = "";
     let versionAbierta = 0;
@@ -57,6 +58,30 @@
             : "<li>Esta receta todavía no se ha guardado.</li>";
     }
 
+    function prepararSelectorPlantillas() {
+        selectorPlantilla.innerHTML = [
+            `<option value="">Selecciona una plantilla…</option>`,
+            ...Recetas.listarPlantillas().map((r) => `<option value="${escapar(r.nombre)}">${escapar(r.nombre)} · ${r.rendimiento} por tanda</option>`)
+        ].join("");
+    }
+
+    function aplicarPlantilla(nombre) {
+        const plantilla = Recetas.plantilla(nombre);
+
+        if (!plantilla) return;
+
+        $("receta-rendimiento").value = plantilla.rendimiento;
+        $("receta-tiempo").value = plantilla.tiempoMin;
+        cuerpoIngredientes.replaceChildren();
+        listaPasos.replaceChildren();
+        plantilla.ingredientes.forEach((i) => agregarIngrediente(i.insumo, i.cantidad));
+        plantilla.pasos.forEach((p) => agregarPaso(p));
+        Vanabby.toast(`Plantilla de ${plantilla.producto} cargada. Guarda la receta para conservar los cambios.`, "ok");
+    }
+
+    prepararSelectorPlantillas();
+    selectorPlantilla.addEventListener("change", () => aplicarPlantilla(selectorPlantilla.value));
+
     // Al abrir el editor se carga la receta del producto que se estaba viendo.
 
     modal.addEventListener("show.bs.modal", () => {
@@ -65,6 +90,7 @@
         const receta = Recetas.obtener(producto);
 
         versionAbierta = receta?.version ?? 0;
+        selectorPlantilla.value = "";
 
         $("titulo-modal-receta").textContent = `Receta: ${producto}`;
         $("receta-version").textContent = receta ? `Versión ${receta.version}` : "Receta nueva";

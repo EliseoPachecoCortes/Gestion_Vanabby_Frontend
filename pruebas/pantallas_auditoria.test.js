@@ -1,4 +1,7 @@
 const { abrir, ok, resumen, esperar } = require("./h");
+const fs = require("fs");
+const path = require("path");
+const RAIZ = path.join(__dirname, "..");
 const admin = { usuario: "admin", nombre: "Pablo Mata Ramírez", rol: "Administrador" };
 const paginas = ["login", "inicio", "productos", "clientes", "pedidos", "pagos", "envios", "almacen", "compras", "monitoreo", "produccion", "usuarios"];
 (async () => {
@@ -10,6 +13,33 @@ const paginas = ["login", "inicio", "productos", "clientes", "pedidos", "pagos",
       .filter((tabla) => !tabla.closest(".global-table-scroll, .table-responsive"));
     ok(tablasSinScroll.length === 0, `${pg}.html conserva scroll horizontal en sus tablas`, tablasSinScroll.length.toString());
   }
+  console.log("Fecha dinámica y responsividad global");
+  const inicioFecha = await abrir("inicio", { sesion: admin });
+  ok(!inicioFecha.w.document.querySelector(".fecha-actual")?.textContent.includes("13 Oct 2026"),
+    "Inicio ya no muestra la fecha fija 13 Oct 2026");
+  ok(inicioFecha.w.document.querySelector(".fecha-actual")?.textContent.trim() ===
+    inicioFecha.w.eval("Vanabby.fechaCorta(new Date())"),
+  "el encabezado de Inicio coincide con la fecha local real del navegador");
+  ok(inicioFecha.w.eval("typeof window.setInterval === 'function'"),
+    "el navegador conserva el temporizador periódico compartido");
+  const cabeceraDinamica = inicioFecha.w.document.createElement("header");
+  const fechaDinamica = inicioFecha.w.document.createElement("time");
+  fechaDinamica.className = "fecha-actual";
+  cabeceraDinamica.appendChild(fechaDinamica);
+  inicioFecha.w.document.body.appendChild(cabeceraDinamica);
+  await esperar();
+  ok(fechaDinamica.textContent === inicioFecha.w.eval("Vanabby.fechaCorta(new Date())"),
+    "la fecha también se inicializa al insertar un encabezado dinámico");
+  const htmlInicio = fs.readFileSync(path.join(RAIZ, "src", "inicio.html"), "utf8");
+  ok(htmlInicio.includes('<script src="../js/common.js"></script>') &&
+    htmlInicio.includes('<script src="../js/inicio.js"></script>') &&
+    fs.existsSync(path.join(RAIZ, "js", "common.js")) && fs.existsSync(path.join(RAIZ, "js", "inicio.js")),
+  "Inicio enlaza los scripts existentes que gestionan encabezado y vista");
+  const cssGlobal = fs.readFileSync(path.join(RAIZ, "css", "global.css"), "utf8");
+  const cssBase = fs.readFileSync(path.join(RAIZ, "css", "base.css"), "utf8");
+  ok(cssGlobal.includes("overflow-x: auto") && cssGlobal.includes("@media (max-width: 640px)") &&
+    cssGlobal.includes("100dvh") && cssBase.includes("repeat(auto-fit"),
+  "los estilos globales incluyen scroll de tablas, modales con altura dinámica y grids fluidos");
   console.log("Inicio: productos destacados desde el catálogo del servidor");
   const llamadasCatalogo = [];
   const inicio = await abrir("inicio", {

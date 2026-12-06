@@ -11,6 +11,23 @@
     const elementoNotificacion = $("notificacion-pedido");
     const productosPorId = new Map();
 
+    function pintarIdentidadSesion() {
+        const sesion = Vanabby.sesion.actual();
+
+        if (!sesion) return;
+
+        const nombreCorto = Vanabby.nombreCorto(sesion.nombre) || sesion.nombre;
+        const nombre = document.querySelector("[data-sesion-nombre]");
+        const rol = document.querySelector("[data-sesion-rol]");
+        const saludo = document.querySelector("[data-sesion-saludo]");
+
+        if (nombre) nombre.textContent = nombreCorto;
+        if (rol) rol.textContent = sesion.rol;
+        if (saludo) saludo.textContent = sesion.nombre;
+    }
+
+    pintarIdentidadSesion();
+
     // Bootstrap puede no cargar (sin red): la página debe seguir funcionando.
     const hayBootstrap = typeof bootstrap !== "undefined";
 

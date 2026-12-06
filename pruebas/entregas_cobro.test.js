@@ -134,6 +134,9 @@ const admin = { usuario: "admin", nombre: "Pablo Mata Ramírez", rol: "Administr
   "si falla Carto se activa el mapa de respaldo de Esri");
   await esperar(160);
   ok(llamadas.invalidaciones > 0, "al mostrar el formulario se recalcula el tamaño del mapa");
+  m.w.dispatchEvent(new m.w.Event("resize"));
+  await esperar(160);
+  ok(llamadas.invalidaciones > 1, "al redimensionar la pantalla Leaflet recalcula el tamaño del mapa");
   llamadas.clic({ latlng: { lat: 17.0601234567, lng: -96.7299999 } });
   ok(m.$("envio-lat").value === "17.060123" && m.$("envio-lng").value === "-96.73" && llamadas.marcas.length === 1 && llamadas.marcas[0].draggable === true, "un clic en el mapa llena latitud/longitud y coloca un marcador arrastrable");
   m.clic(m.$("quitar-ubicacion"));

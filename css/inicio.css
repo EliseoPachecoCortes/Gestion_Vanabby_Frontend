@@ -663,7 +663,7 @@ body {
     }
 
     .fecha-actual {
-        display: none;
+        display: block;
     }
 
     .cerrar-sesion {

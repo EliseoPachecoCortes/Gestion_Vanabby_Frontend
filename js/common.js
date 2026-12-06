@@ -92,9 +92,11 @@ const Vanabby = (() => {
     return Number.isNaN(fecha.getTime()) ? null : fecha;
   }
 
-  /* "13 Oct 2026" */
+  /* DD Mmm AAAA, usando la fecha local del navegador. */
   function fechaCorta(fecha = new Date()) {
-    return `${fecha.getDate()} ${MESES[fecha.getMonth()]} ${fecha.getFullYear()}`;
+    const mes = MESES[fecha.getMonth()] ?? "";
+    const mesMayuscula = mes ? `${mes.charAt(0).toUpperCase()}${mes.slice(1).toLowerCase()}` : "";
+    return `${dosDigitos(fecha.getDate())} ${mesMayuscula} ${fecha.getFullYear()}`;
   }
 
   function fechaCortaISO(iso, vacio = "—") {
@@ -576,20 +578,23 @@ const Vanabby = (() => {
 
   function pintarFechaActual() {
     const hoy = new Date();
+    const texto = fechaCorta(hoy);
+    const iso = fechaISO(hoy);
+    const actualizar = (elemento) => {
+      if (elemento.dateTime !== iso) elemento.dateTime = iso;
+      if (elemento.textContent !== texto) elemento.textContent = texto;
+    };
 
     /* Pantallas con estilos propios (compras, pedidos, monitoreo). */
     const corta = $("fechaActual");
-    if (corta) {
-      corta.dateTime = fechaISO(hoy);
-      corta.textContent = fechaCorta(hoy);
-    }
+    if (corta) actualizar(corta);
 
     /* Pantallas con Bootstrap. */
     const legible = $("fecha-actual");
-    if (legible) {
-      legible.dateTime = fechaISO(hoy);
-      legible.textContent = formatoFechaMx.format(hoy);
-    }
+    if (legible) actualizar(legible);
+
+    /* El Inicio usa esta clase en lugar del id usado por las demás vistas. */
+    document.querySelectorAll(".fecha-actual").forEach(actualizar);
   }
 
   function terminarSesion() {
@@ -599,6 +604,20 @@ const Vanabby = (() => {
 
   function init() {
     pintarFechaActual();
+    window.setInterval(pintarFechaActual, 60 * 1000);
+    if (typeof MutationObserver !== "undefined" && document.documentElement) {
+      const observadorFecha = new MutationObserver((mutaciones) => {
+        if (mutaciones.some((mutacion) =>
+          [...mutacion.addedNodes].some((nodo) =>
+            nodo.nodeType === Node.ELEMENT_NODE &&
+            (nodo.matches?.("time.fecha-actual, time#fecha-actual, time#fechaActual") ||
+              nodo.querySelector?.("time.fecha-actual, time#fecha-actual, time#fechaActual"))
+          ))) {
+          pintarFechaActual();
+        }
+      });
+      observadorFecha.observe(document.documentElement, { childList: true, subtree: true });
+    }
     pintarUsuario();
 
     /* El aviso de "sin acceso" se muestra en Inicio, que es a donde se redirige. */
@@ -642,7 +661,11 @@ const Vanabby = (() => {
   }
 
   exigirAcceso();
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 
   return {
     meses: MESES,

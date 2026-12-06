@@ -11,6 +11,8 @@ const Recetas = (() => {
     { id: 3, nombre: "Red Velvet", precio: 480 },
     { id: 4, nombre: "Chocolate Cupcake", precio: 550 },
     { id: 5, nombre: "Fruit Tarte", precio: 600 },
+    { id: 6, nombre: "Cupcake de fresa", precio: 508 },
+    { id: 7, nombre: "Cupcake de limón y merengue", precio: 505 },
   ];
 
   /* Los productos de la pantalla Productos tienen otro nombre en español; comparten receta. */
@@ -41,6 +43,16 @@ const Recetas = (() => {
       ingredientes: [["Harina de trigo", 0.3], ["Azúcar refinada", 0.25], ["Mantequilla sin sal", 0.15], ["Huevos", 3], ["Cacao en polvo", 0.08], ["Vainilla", 8]],
       pasos: ["Precalentar el horno a 180 °C y colocar los capacillos.", "Mezclar los ingredientes húmedos y luego los secos.", "Llenar los capacillos a dos tercios.", "Hornear 20 minutos y decorar al enfriar."],
     },
+    "Cupcake de fresa": {
+      rendimiento: 12, tiempoMin: 55,
+      ingredientes: [["Harina de trigo", 0.3], ["Azúcar refinada", 0.22], ["Mantequilla sin sal", 0.15], ["Huevos", 3], ["Fresas", 0.25], ["Queso crema", 0.15], ["Azúcar glass", 0.1], ["Vainilla", 8]],
+      pasos: ["Precalentar el horno a 180 °C y preparar 12 capacillos.", "Batir la mantequilla con el azúcar refinada hasta que quede cremosa.", "Agregar los huevos y la vainilla; incorporar harina y fresas picadas.", "Repartir la mezcla en los capacillos sin llenarlos por completo.", "Hornear 20 minutos y dejar enfriar.", "Batir el queso crema con el azúcar glass y decorar los cupcakes fríos."],
+    },
+    "Cupcake de limón y merengue": {
+      rendimiento: 12, tiempoMin: 65,
+      ingredientes: [["Harina de trigo", 0.3], ["Azúcar refinada", 0.22], ["Mantequilla sin sal", 0.15], ["Huevos", 4], ["Limones", 0.18], ["Azúcar glass", 0.16], ["Vainilla", 8]],
+      pasos: ["Precalentar el horno a 180 °C y preparar 12 capacillos.", "Batir la mantequilla con el azúcar refinada hasta que quede cremosa.", "Agregar 3 huevos, la vainilla y la ralladura de limón.", "Incorporar la harina y el jugo de limón; repartir en los capacillos.", "Hornear 20 minutos y dejar enfriar.", "Batir la clara del huevo restante con el azúcar glass hasta formar un merengue firme.", "Decorar los cupcakes y dorar ligeramente el merengue."],
+    },
     "Fruit Tarte": {
       rendimiento: 1, tiempoMin: 70,
       ingredientes: [["Harina de trigo", 0.3], ["Azúcar refinada", 0.15], ["Mantequilla sin sal", 0.2], ["Huevos", 3], ["Vainilla", 10]],
@@ -60,27 +72,44 @@ const Recetas = (() => {
 
   function cargar() {
     const guardadas = Vanabby.cargar("recetas", null, (v) => v && typeof v === "object" && !Array.isArray(v));
-    if (guardadas) {
-      recetas = guardadas;
-      return;
-    }
-    recetas = {};
+    recetas = guardadas ? { ...guardadas } : {};
     const hoy = Vanabby.fechaISO();
+    let huboCambios = !guardadas;
     for (const [nombre, r] of Object.entries(SEMILLA)) {
-      recetas[clave(nombre)] = {
+      const k = clave(nombre);
+      if (recetas[k]) continue;
+      recetas[k] = {
         producto: nombre, rendimiento: r.rendimiento, tiempoMin: r.tiempoMin,
         ingredientes: r.ingredientes.map(([insumo, cantidad]) => ({ insumo, cantidad })),
         pasos: [...r.pasos], version: 1,
         historial: [{ version: 1, fecha: hoy, usuario: "Sistema", cambio: "Receta inicial" }],
       };
+      huboCambios = true;
     }
-    guardar();
+    if (huboCambios) guardar();
   }
 
   const obtener = (nombre) => {
     const r = recetas[clave(nombre)];
     return r ? JSON.parse(JSON.stringify(r)) : null;
   };
+
+  function listarPlantillas() {
+    return Object.keys(SEMILLA).map((nombre) => ({ nombre, ...plantilla(nombre) }));
+  }
+
+  function plantilla(nombre) {
+    const entrada = Object.entries(SEMILLA).find(([nombreBase]) => clave(nombreBase) === clave(nombre));
+    if (!entrada) return null;
+    const [producto, r] = entrada;
+    return {
+      producto,
+      rendimiento: r.rendimiento,
+      tiempoMin: r.tiempoMin,
+      ingredientes: r.ingredientes.map(([insumo, cantidad]) => ({ insumo, cantidad })),
+      pasos: [...r.pasos],
+    };
+  }
 
   /* Devuelve un texto con el primer problema de la receta, o "" si es válida. */
   function validar({ rendimiento, tiempoMin, ingredientes, pasos }) {
@@ -139,5 +168,5 @@ const Recetas = (() => {
 
   cargar();
 
-  return { PRODUCTOS, MAX_PASOS, obtener, validar, guardarReceta, requerimientos, recargar: cargar };
+  return { PRODUCTOS, MAX_PASOS, obtener, listarPlantillas, plantilla, validar, guardarReceta, requerimientos, recargar: cargar };
 })();

@@ -161,7 +161,9 @@ tr.sensible td .acc { color: var(--red-text); font-weight: 700; }
 .valor b { display: block; font-size: 24px; }
 
 @media (max-width: 980px) {
-  .hub-grid, .two-col, .two-col.rev, .kpis, .kpis3 { grid-template-columns: 1fr; }
+  .hub-grid, .two-col, .two-col.rev, .kpis, .kpis3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  }
   .perfil__k { margin-left: 0; text-align: left; }
 }
 
@@ -189,3 +191,51 @@ tr.sensible td .acc { color: var(--red-text); font-weight: 700; }
 .kebab .btn-icon .bi { font-size: 16px; }
 .alerta .bi, .badge .bi, .link-back .bi { margin-right: 3px; }
 .t-step i .bi { font-size: 10px; }
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hub-grid,
+  .two-col,
+  .two-col.rev,
+  .kpis,
+  .kpis3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  }
+
+  .mini-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-grid,
+  .two-col,
+  .two-col.rev,
+  .kpis,
+  .kpis3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mini-stats,
+  .mini-stats.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tabs {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .tabs button {
+    flex: 1 1 7rem;
+  }
+
+  .timeline {
+    gap: .4rem;
+  }
+
+  .t-step {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

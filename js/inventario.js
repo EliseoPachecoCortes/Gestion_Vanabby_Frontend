@@ -12,6 +12,10 @@ const Inventario = (() => {
     { nombre: "Huevos", categoria: "Huevos", existencia: 36, unidad: "pzas", minimo: 12, dias: 25 },
     { nombre: "Cacao en polvo", categoria: "Chocolates", existencia: 3, unidad: "kg", minimo: 5, dias: 200 },
     { nombre: "Vainilla", categoria: "Esencias", existencia: 250, unidad: "ml", minimo: 100, dias: 300 },
+    { nombre: "Fresas", categoria: "Frutas", existencia: 3, unidad: "kg", minimo: 1, dias: 6 },
+    { nombre: "Queso crema", categoria: "Lácteos", existencia: 2, unidad: "kg", minimo: 0.5, dias: 14 },
+    { nombre: "Azúcar glass", categoria: "Endulzantes", existencia: 2, unidad: "kg", minimo: 0.5, dias: 180 },
+    { nombre: "Limones", categoria: "Frutas", existencia: 2, unidad: "kg", minimo: 1, dias: 14 },
   ];
 
   const DIAS_POR_CADUCAR = 30;
@@ -31,6 +35,9 @@ const Inventario = (() => {
     if (i && l) {
       insumos = i;
       lotes = l;
+      const nuevos = SEMILLA.filter((s) => !insumos.some((existente) => mismo(existente.nombre, s.nombre)));
+      nuevos.forEach(({ nombre, categoria, unidad, minimo }) => insumos.push({ nombre, categoria, unidad, minimo }));
+      if (nuevos.length) guardar();
       return;
     }
     const hoy = Vanabby.fechaISO();

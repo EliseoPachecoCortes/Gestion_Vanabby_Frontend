@@ -293,6 +293,16 @@
         ponerMarca("mapa-detalle", leerPunto(lat ?? "", lng ?? "").punto ?? null, false);
     }
 
+    let temporizadorMapa = null;
+    window.addEventListener("resize", () => {
+        clearTimeout(temporizadorMapa);
+        temporizadorMapa = setTimeout(() => {
+            Object.values(mapas).forEach((mapa) => {
+                mapa.mapa?.invalidateSize();
+            });
+        }, 150);
+    });
+
     ["envio-lat", "envio-lng"].forEach((id) => $(id).addEventListener("change", () => {
         const leido = leerPunto($("envio-lat").value, $("envio-lng").value);
 

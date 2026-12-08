@@ -1,0 +1,113 @@
+
+<dialog
+    id="eliminar-cliente"
+    class="modal-cliente modal-confirmacion"
+    aria-labelledby="titulo-eliminar-cliente"
+    aria-describedby="descripcion-eliminar-cliente"
+>
+    <article class="contenido-confirmacion">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-eliminar-cliente">
+                Confirmar desactivación
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="eliminar-cliente"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <span class="icono-advertencia" aria-hidden="true">
+                &#9888;
+            </span>
+
+            <h3 class="pregunta-confirmacion">
+                ¿Desactivar a
+                «<span id="eliminar-nombre"></span>»?
+            </h3>
+
+            <p id="descripcion-eliminar-cliente">
+                Confirma que deseas desactivar este cliente
+                de la cartera activa de Repostería Vanabby.
+            </p>
+
+            <!-- Información del cliente seleccionado -->
+            <section
+                class="resumen-eliminacion"
+                aria-labelledby="titulo-cliente-seleccionado"
+            >
+
+                <h4 id="titulo-cliente-seleccionado">
+                    Cliente seleccionado
+                </h4>
+
+                <dl class="datos-cliente">
+
+                    <dt>Identificador:</dt>
+                    <dd id="eliminar-id"></dd>
+
+                    <dt>Tipo de persona:</dt>
+                    <dd id="eliminar-tipo"></dd>
+
+                    <dt>RFC:</dt>
+                    <dd id="eliminar-rfc"></dd>
+
+                    <dt>Teléfono:</dt>
+                    <dd id="eliminar-telefono"></dd>
+
+                    <dt>Expediente:</dt>
+                    <dd id="eliminar-archivo"></dd>
+
+                </dl>
+
+            </section>
+
+            <p class="aviso-eliminacion">
+                La desactivación puede impedir que este cliente
+                realice nuevos pedidos. El tratamiento de sus
+                registros anteriores dependerá de las reglas
+                establecidas en el backend.
+            </p>
+
+            <p
+                id="mensaje-eliminar-cliente"
+                class="mensaje-operacion"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="eliminar-cliente"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="confirmar-eliminar-cliente"
+                class="boton-confirmar-eliminacion"
+            >
+                Desactivar cliente
+            </button>
+
+        </footer>
+
+    </article>
+
+</dialog>

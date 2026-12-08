@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos · Repostería Vanabby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/pedidos.css?v=3">
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="marca" href="./inicio.html" aria-label="Vanabby, página principal"><strong>VANABBY</strong><small>Repostería</small></a>
+    <nav aria-label="Navegación principal"><a class="side-btn" href="./inicio.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>Inicio</span></a></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__title"></div>
+      <div class="topbar__user">
+        <i class="bi bi-person-circle avatar-icon" aria-hidden="true"></i>
+        <div class="user-info"><strong>P. M. Ramírez</strong><small>Administrador</small></div>
+        <time class="topbar__date" id="fechaActual"></time>
+        <a class="btn-salir" href="./login.html" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="banner">
+        <div><h1>¡Hola Pablo Mata Ramirez!</h1><p>Panel de Control de Pedidos</p></div>
+        <button class="btn btn-green" id="btnRegistrarPedido"><i class="bi bi-person-plus" aria-hidden="true"></i> Registrar Pedido</button>
+      </section>
+
+      <section class="card tabla-card">
+        <div class="tabla-head">
+          <h2>Pedidos <span class="badge badge-lilac" id="contadorPedidos">0</span></h2>
+          <div class="tabla-head__tools">
+            <select id="filtroEstado" class="mini-select">
+              <option value="">Todos los estados</option>
+              <option>Pendiente</option><option>En preparación</option><option>En reparto</option><option>Entregado</option><option>Cancelado</option>
+            </select>
+            <span class="muted small">Todos tus pedidos, en un solo lugar</span>
+          </div>
+        </div>
+        <div class="global-table-scroll">
+          <table class="tabla">
+            <thead>
+              <tr><th>Pedido y Cliente</th><th>Fecha y Modalidad</th><th>Total</th><th>Estado</th><th>Prioridad</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tbodyPedidos"></tbody>
+          </table>
+        </div>
+        <div class="tabla-foot muted small"><span id="pieTabla"></span><span>Página 1 de 1</span></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Modal: registrar pedido -->
+<div class="modal-overlay" id="modalRegistrar" hidden>
+  <form class="modal modal--lg" id="formPedido" novalidate>
+    <div class="modal__head"><span style="margin:auto" id="tituloRegistro">Registrar Pedido</span><button type="button" data-close="modalRegistrar">×</button></div>
+    <div class="modal__body">
+      <h3 class="sec">Selección de Cliente</h3>
+      <div class="form-grid">
+        <div class="field buscador-wrap"><div class="buscador-control"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="buscarCliente" placeholder="Buscar cliente..."></div></div>
+        <div class="field"><select id="selCliente" name="cliente" required></select><span class="error" data-err="cliente"></span></div>
+      </div>
+
+      <h3 class="sec">Información del Cliente <span class="muted small"><i class='bi bi-lock' aria-hidden='true'></i> Solo lectura</span></h3>
+      <div class="form-grid">
+        <div class="field"><input id="cNombre" placeholder="Nombre completo" readonly></div>
+        <div class="field"><input id="cTelefono" placeholder="Teléfono" readonly></div>
+        <div class="field"><input id="cColonia" placeholder="Colonia" readonly></div>
+        <div class="field"><input id="cCalle" placeholder="Calle" readonly></div>
+        <div class="field"><input id="cExt" placeholder="Núm. exterior" readonly></div>
+        <div class="field"><input id="cInt" placeholder="Núm. interior" readonly></div>
+        <div class="field"><input id="cMunicipio" placeholder="Municipio" readonly></div>
+        <div class="field"><input id="cEstado" placeholder="Estado" readonly></div>
+        <div class="field"><input id="cCP" placeholder="Código postal" readonly></div>
+      </div>
+
+      <h3 class="sec">Entrega</h3>
+      <div class="entrega">
+        <div class="field"><select name="modalidad" id="selModalidad"><option value="">Modalidad</option><option>A domicilio</option><option>Recoger en tienda</option></select><span class="error" data-err="modalidad"></span></div>
+        <div class="field"><div class="input-group icono-campo"><input type="date" name="fecha" id="inpFecha" required><i class="bi bi-calendar3" aria-hidden="true"></i></div><span class="error" data-err="fecha"></span></div>
+        <div class="field"><div class="input-group icono-campo"><input type="time" name="hora" id="inpHora" required><i class="bi bi-clock" aria-hidden="true"></i></div><span class="error" data-err="hora"></span></div>
+        <div class="field"><select name="prioridad" id="selPrioridad"><option>Normal</option><option>Urgente</option><option>No urgente</option></select></div>
+      </div>
+
+      <h3 class="sec">Resumen del pedido <span class="muted small">Importe</span></h3>
+      <div class="agregar-prod">
+        <select id="selProducto"></select>
+        <input type="number" id="inpCantidad" min="1" value="1">
+        <button type="button" class="btn btn-outline" id="btnAgregarProducto"><i class="bi bi-plus-lg" aria-hidden="true"></i> Agregar</button>
+      </div>
+      <span class="error" data-err="items"></span>
+      <ul class="items" id="listaItems"></ul>
+       <div class="field">
+         <label for="inpExtras">Extras solicitados (opcional)</label>
+         <textarea id="inpExtras" name="extras" maxlength="300"
+                   rows="2" class="form-control"
+                   placeholder="Decoración, relleno o personalización adicional"></textarea>
+       </div>
+      <div class="linea-envio"><span>Subtotal:</span><span id="valSubtotal">$0.00</span></div>
+      <div class="linea-envio linea-descuento" id="lineaDescuento" hidden><span id="lblDescuento">Descuento:</span><span id="valDescuento">-$0.00</span></div>
+      <div class="linea-envio"><span id="lblEnvio">Envío:</span><span id="valEnvio">$0.00</span></div>
+      <div class="total-box"><strong>TOTAL MXN:</strong><strong id="valTotal">$0.00</strong></div>
+      <p class="muted small" id="textoPromos">Se aplican las ofertas y promociones vigentes.</p>
+
+      <h3 class="sec"><i class="bi bi-cash-coin" aria-hidden="true"></i> Anticipo <span class="muted small">Opcional · de 30% a 90% del total</span></h3>
+      <div class="form-grid">
+        <div class="field"><label for="inpAnticipo">Monto del anticipo (MXN)</label><input type="number" id="inpAnticipo" min="0" max="1000000" step="0.01" placeholder="0.00"><span class="error" data-err="anticipo"></span></div>
+        <div class="field"><label for="selMetodoAnticipo">Método de pago</label><select id="selMetodoAnticipo"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></div>
+      </div>
+      <p class="muted small" id="ayudaAnticipo"></p>
+    </div>
+    <div class="modal__foot">
+      <span class="muted small" style="align-self:center">Revisa los datos antes de guardar.</span>
+      <div>
+        <button type="button" class="btn btn-salmon" data-close="modalRegistrar"><i class='bi bi-x-lg' aria-hidden='true'></i> Cancelar</button>
+        <button type="submit" class="btn btn-green"><i class='bi bi-check-lg' aria-hidden='true'></i> Guardar</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Modal: cancelar pedido -->
+<div class="modal-overlay" id="modalCancelar" hidden>
+  <div class="modal modal--rel">
+    <button type="button" class="cerrar-x" data-close="modalCancelar" aria-label="Cerrar">×</button>
+    <div class="modal__body">
+      <div class="modal-icon alerta-roja"><i class='bi bi-exclamation-triangle' aria-hidden='true'></i></div>
+      <h3 id="tituloCancelar"></h3>
+      <p class="muted small" id="textoCancelar"></p>
+      <h4 class="sec">Motivo de cancelación</h4>
+      <div class="radios">
+        <label><input type="radio" name="motivo" value="Cliente solicitó cancelación" checked> Cliente solicitó cancelación</label>
+        <label><input type="radio" name="motivo" value="Falta de insumos"> Falta de insumos</label>
+        <label><input type="radio" name="motivo" value="Problema con la entrega"> Problema con la entrega</label>
+        <label><input type="radio" name="motivo" value="Otro"> Otro</label>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="comentarioCancel">Comentario adicional (opcional)</label>
+        <textarea id="comentarioCancel" rows="3" placeholder="Escribe el motivo o agrega más detalles..."></textarea>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn-light" data-close="modalCancelar"><i class='bi bi-arrow-left' aria-hidden='true'></i> Volver</button>
+      <button class="btn btn-salmon" id="btnConfirmarCancelar"><i class='bi bi-trash' aria-hidden='true'></i> Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: comprobante -->
+<div class="modal-overlay" id="modalComprobante" hidden>
+  <div class="modal">
+    <div class="modal__head"><span style="margin:auto" id="tituloComprobante"></span><button type="button" data-close="modalComprobante">×</button></div>
+    <div class="modal__body ticket" id="cuerpoComprobante"></div>
+    <div class="modal__foot end no-print modal__foot--apilado">
+      <button class="btn btn-salmon" data-close="modalComprobante"><i class='bi bi-x-lg' aria-hidden='true'></i> Cerrar</button>
+      <button class="btn btn-outline" id="btnDescargarTicket"><i class='bi bi-download' aria-hidden='true'></i> Descargar ticket</button>
+      <button class="btn btn-green" id="btnImprimir"><i class='bi bi-printer' aria-hidden='true'></i> Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: cobro del saldo al entregar -->
+<div class="modal-overlay" id="modalEntrega" hidden>
+  <div class="modal modal--rel">
+    <button type="button" class="cerrar-x" data-close="modalEntrega" aria-label="Cerrar">×</button>
+    <div class="modal__body">
+      <div class="modal-icon alerta-verde"><i class='bi bi-box-seam' aria-hidden='true'></i></div>
+      <h3 id="tituloEntrega">Entregar pedido</h3>
+      <p class="muted small" id="textoEntrega"></p>
+      <ul class="resumen-cobro" aria-label="Resumen del cobro">
+        <li><span>Total del pedido</span><strong id="entTotal">$0.00</strong></li>
+        <li><span>Anticipo y pagos previos</span><strong id="entPagado">$0.00</strong></li>
+        <li class="saldo"><span>Saldo por cobrar</span><strong id="entSaldo">$0.00</strong></li>
+      </ul>
+      <div class="field"><label for="selMetodoEntrega">Método de pago del saldo</label>
+        <select id="selMetodoEntrega"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></div>
+      <div id="entEfectivo" class="field">
+        <label for="entRecibido">Efectivo recibido (MXN)</label>
+        <input type="number" id="entRecibido" min="0" max="1000000" step="0.01">
+        <p class="aviso aviso--info" id="entCambio" role="status"></p>
+      </div>
+      <div id="entTransferencia" class="field" hidden>
+        <label for="entReferencia">Referencia de transferencia</label>
+        <input type="text" id="entReferencia" maxlength="80">
+        <label for="entTransferido">Monto transferido (MXN)</label>
+        <input type="number" id="entTransferido" min="0" max="1000000" step="0.01">
+      </div>
+      <p class="aviso aviso--error" id="entAviso" role="alert" hidden></p>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn-light" data-close="modalEntrega"><i class='bi bi-arrow-left' aria-hidden='true'></i> Volver</button>
+      <button type="button" class="btn btn-green" id="btnConfirmarEntrega"><i class='bi bi-check2-circle' aria-hidden='true'></i> Cobrar y entregar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/dinero.js"></script>
+<script src="../js/datos-demo.js"></script>
+<script src="../js/validaciones.js"></script>
+<script src="../js/cp-autocomplete.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/pedidos.js?v=3"></script>
+</body>
+</html>

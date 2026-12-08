@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+
+/backend/target/
+
+# Dependencias y archivos generados
+node_modules/
+.angular/
+dist/
+coverage/
+.cache/
+*.class
+*.log
+
+# Archivos locales ajenos al proyecto
+/.vscode/
+/claude-desktop-rpm.sh
+/SHA256SUMS

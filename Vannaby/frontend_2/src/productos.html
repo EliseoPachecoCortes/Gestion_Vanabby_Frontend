@@ -1,0 +1,1532 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos | Vanabby</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/productos.css">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+
+    <!-- Navegación lateral -->
+    <aside class="menu-lateral position-fixed top-0 start-0 h-100 border-end">
+
+        <a href="./inicio.html" class="marca d-block text-center text-decoration-none py-4">
+            <strong>VANABBY</strong>
+            <small class="d-block">Repostería</small>
+        </a>
+
+        <nav aria-label="Navegación principal" class="px-2">
+
+            <a href="./inicio.html" class="enlace-menu d-flex flex-column align-items-center gap-2 rounded-3 py-3">
+                <i class="bi bi-house-door fs-4" aria-hidden="true"></i>
+                <span>Inicio</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <!-- Barra superior -->
+        <header class="barra-superior bg-white border-bottom d-flex align-items-center justify-content-end gap-3 px-4">
+
+            <i class="bi bi-person-circle fs-1" aria-hidden="true"></i>
+
+            <div class="datos-usuario">
+                <strong class="d-block">P. M. Ramírez</strong>
+                <small class="text-secondary">Administrador</small>
+            </div>
+
+            <time id="fecha-actual" class="border-start ps-3 text-nowrap"></time>
+
+            <a href="./login.html" class="text-dark fs-4 ms-2" aria-label="Cerrar sesión">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </header>
+
+        <main class="container-fluid px-3 px-lg-4 py-3">
+
+            <!-- Bienvenida -->
+            <section class="bienvenida d-flex align-items-center justify-content-between gap-3 rounded-3 p-3 mb-3">
+
+                <div>
+                    <h1 class="fs-6 fw-bold mb-1">¡Hola Pablo Mata Ramírez!</h1>
+                    <p class="small mb-0">Panel de Control</p>
+                </div>
+
+                <span class="badge rounded-pill bg-white text-secondary">
+                    Turno Activo
+                </span>
+
+            </section>
+
+            <!-- Encabezado del módulo -->
+            <section aria-labelledby="titulo-productos">
+
+                <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                    <div>
+                        <h2 id="titulo-productos" class="fs-5 fw-bold mb-1">
+                            Gestión de Productos
+                        </h2>
+                        <p class="text-secondary small mb-0">
+                            Control de recetas preparadas, tiempos de horneado y despacho en tiempo real.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn boton-morado btn-sm px-3"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modal-registrar-producto"
+                    >
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                        Nuevo Producto
+                    </button>
+
+                </header>
+
+                <!-- Catálogo -->
+                <section aria-labelledby="titulo-catalogo">
+
+                    <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                        <div class="d-flex align-items-center gap-2">
+                            <h3 id="titulo-catalogo" class="fs-6 fw-semibold mb-0">
+                                Catálogo de Productos
+                            </h3>
+                            <span class="badge bg-success-subtle text-success-emphasis">
+                                En Vitrina
+                            </span>
+                        </div>
+
+                        <form class="d-flex flex-wrap align-items-center gap-2" role="search">
+
+                            <label for="filtro-estado" class="visually-hidden">
+                                Filtrar por disponibilidad
+                            </label>
+
+                            <select id="filtro-estado" class="form-select form-select-sm filtro">
+                                <option>Disponibilidad: Todos</option>
+                                <option>Disponible</option>
+                                <option>Terminado</option>
+                                <option>En horno</option>
+                                <option>En proceso</option>
+                            </select>
+
+                            <label for="filtro-categoria" class="visually-hidden">
+                                Filtrar por categoría
+                            </label>
+
+                            <select id="filtro-categoria" class="form-select form-select-sm filtro">
+                                <option>Tipo: Todos</option>
+                                <option>Pasteles</option>
+                                <option>Cupcakes</option>
+                                <option>Tartas y pays</option>
+                            </select>
+
+                            <label for="buscar-producto" class="visually-hidden">
+                                Buscar producto
+                            </label>
+
+                            <div class="input-group input-group-sm busqueda">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="bi bi-search text-secondary" aria-hidden="true"></i>
+                                </span>
+                                <input
+                                    id="buscar-producto"
+                                    type="search"
+                                    class="form-control border-start-0"
+                                    placeholder="Buscar por nombre..."
+                                >
+                            </div>
+
+                            <div id="grupo-inactivos" class="form-check form-switch mb-0 ms-1" hidden>
+                                <input id="ver-inactivos" class="form-check-input" type="checkbox" role="switch">
+                                <label for="ver-inactivos" class="form-check-label small">
+                                    Ver desactivados
+                                </label>
+                            </div>
+
+                            <button type="reset" class="btn btn-sm btn-light">
+                                <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar
+                            </button>
+
+                        </form>
+
+                    </header>
+
+                    <!-- Productos -->
+                    <ul
+                        id="lista-productos"
+                        class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 list-unstyled"
+                    >
+
+                        <!-- Pastel de terciopelo rojo -->
+                        <li
+                            class="col producto"
+                            data-nombre="Pastel de terciopelo rojo"
+                            data-categoria="Pasteles"
+                            data-estado="Disponible"
+                            data-precio="480"
+                            data-stock="8"
+                            data-formato="Pastel de 3 pisos"
+                            data-conservacion="2 °C a 4 °C"
+                            data-preparacion="60 min"
+                        >
+                            <article class="card tarjeta-producto h-100">
+
+                                <header class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-success-subtle text-success-emphasis">
+                                        ● Disponible
+                                    </span>
+                                    <small class="text-secondary">Listo en vitrina</small>
+                                </header>
+
+                                <img
+                                    src="../img/red-velvet.jpg"
+                                    class="card-img-top foto-producto"
+                                    alt="Pastel de terciopelo rojo"
+                                >
+
+                                <section class="card-body">
+                                    <h4 class="nombre-producto">Pastel de terciopelo rojo</h4>
+                                    <p class="descripcion-producto">
+                                        Pastel especial · 3 pisos · Queso crema
+                                    </p>
+
+                                    <dl class="d-flex justify-content-between border-top pt-2 mb-0">
+                                        <div>
+                                            <dt>PRECIO</dt>
+                                            <dd>$480.00 <small>MXN</small></dd>
+                                        </div>
+                                        <div class="text-end">
+                                            <dt>Stock</dt>
+                                            <dd>8 u.</dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <footer class="card-footer bg-white border-0 d-flex gap-1">
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm flex-fill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-detalle-producto"
+                                    >
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i> Detalle
+                                    </button>
+
+                                    <button type="button" class="btn btn-success-subtle btn-sm flex-fill" data-accion="listo">
+                                        <i class="bi bi-check-circle" aria-hidden="true"></i> Listo
+                                    </button>
+
+                                    <button type="button" class="btn btn-light btn-sm flex-fill" data-accion="envio">
+                                        <i class="bi bi-truck" aria-hidden="true"></i> Envío
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm btn-solo-icono"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-eliminar-producto"
+                                        aria-label="Desactivar pastel de terciopelo rojo"
+                                    >
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </footer>
+
+                            </article>
+                        </li>
+
+                        <!-- Cupcake de fresa -->
+                        <li
+                            class="col producto"
+                            data-nombre="Cupcake de fresa"
+                            data-categoria="Cupcakes"
+                            data-estado="Terminado"
+                            data-precio="508"
+                            data-stock="22"
+                            data-formato="Cupcake individual"
+                            data-conservacion="2 °C a 4 °C"
+                            data-preparacion="35 min"
+                        >
+                            <article class="card tarjeta-producto h-100">
+
+                                <header class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-success-subtle text-success-emphasis">
+                                        ● Terminado
+                                    </span>
+                                    <small class="text-secondary">Disponibilidad alta</small>
+                                </header>
+
+                                <img
+                                    src="../img/cupcake-fresa.jpg"
+                                    class="card-img-top foto-producto"
+                                    alt="Cupcake de fresa"
+                                >
+
+                                <section class="card-body">
+                                    <h4 class="nombre-producto">Cupcake de fresa</h4>
+                                    <p class="descripcion-producto">
+                                        Cupcake · Crema de fresa natural
+                                    </p>
+
+                                    <dl class="d-flex justify-content-between border-top pt-2 mb-0">
+                                        <div>
+                                            <dt>PRECIO</dt>
+                                            <dd>$508.00 <small>MXN</small></dd>
+                                        </div>
+                                        <div class="text-end">
+                                            <dt>Stock</dt>
+                                            <dd>22 u.</dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <footer class="card-footer bg-white border-0 d-flex gap-1">
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm flex-fill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-detalle-producto"
+                                    >
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i> Detalle
+                                    </button>
+
+                                    <button type="button" class="btn btn-success-subtle btn-sm flex-fill" data-accion="listo">
+                                        <i class="bi bi-check-circle" aria-hidden="true"></i> Listo
+                                    </button>
+
+                                    <button type="button" class="btn btn-light btn-sm flex-fill" data-accion="envio">
+                                        <i class="bi bi-truck" aria-hidden="true"></i> Envío
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm btn-solo-icono"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-eliminar-producto"
+                                        aria-label="Desactivar cupcake de fresa"
+                                    >
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </footer>
+
+                            </article>
+                        </li>
+
+                        <!-- Cupcake de chocolate -->
+                        <li
+                            class="col producto"
+                            data-nombre="Cupcake de chocolate"
+                            data-categoria="Cupcakes"
+                            data-estado="Terminado"
+                            data-precio="507"
+                            data-stock="28"
+                            data-formato="Cupcake individual"
+                            data-conservacion="Lugar fresco"
+                            data-preparacion="35 min"
+                        >
+                            <article class="card tarjeta-producto h-100">
+
+                                <header class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-success-subtle text-success-emphasis">
+                                        ● Terminado
+                                    </span>
+                                    <small class="text-secondary">Disponibilidad alta</small>
+                                </header>
+
+                                <img
+                                    src="../img/chocolate-cupcake.jpg"
+                                    class="card-img-top foto-producto"
+                                    alt="Cupcake de chocolate"
+                                >
+
+                                <section class="card-body">
+                                    <h4 class="nombre-producto">Cupcake de chocolate</h4>
+                                    <p class="descripcion-producto">
+                                        Cupcake · Ganache de chocolate y cacao
+                                    </p>
+
+                                    <dl class="d-flex justify-content-between border-top pt-2 mb-0">
+                                        <div>
+                                            <dt>PRECIO</dt>
+                                            <dd>$507.00 <small>MXN</small></dd>
+                                        </div>
+                                        <div class="text-end">
+                                            <dt>Stock</dt>
+                                            <dd>28 u.</dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <footer class="card-footer bg-white border-0 d-flex gap-1">
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm flex-fill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-detalle-producto"
+                                    >
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i> Detalle
+                                    </button>
+
+                                    <button type="button" class="btn btn-success-subtle btn-sm flex-fill" data-accion="listo">
+                                        <i class="bi bi-check-circle" aria-hidden="true"></i> Listo
+                                    </button>
+
+                                    <button type="button" class="btn btn-light btn-sm flex-fill" data-accion="envio">
+                                        <i class="bi bi-truck" aria-hidden="true"></i> Envío
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm btn-solo-icono"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-eliminar-producto"
+                                        aria-label="Desactivar cupcake de chocolate"
+                                    >
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </footer>
+
+                            </article>
+                        </li>
+
+                        <!-- Tarta de frutas -->
+                        <li
+                            class="col producto"
+                            data-nombre="Tarta de frutas mixtas"
+                            data-categoria="Tartas y pays"
+                            data-estado="En horno"
+                            data-precio="600"
+                            data-stock="6"
+                            data-formato="Tarta mediana"
+                            data-conservacion="2 °C a 4 °C"
+                            data-preparacion="50 min"
+                        >
+                            <article class="card tarjeta-producto h-100">
+
+                                <header class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-warning-subtle text-warning-emphasis">
+                                        ● En horno
+                                    </span>
+                                    <small class="text-secondary">Producción activa</small>
+                                </header>
+
+                                <img
+                                    src="../img/fruit-tarte.jpg"
+                                    class="card-img-top foto-producto"
+                                    alt="Tarta de frutas mixtas"
+                                >
+
+                                <section class="card-body">
+                                    <h4 class="nombre-producto">Tarta de frutas mixtas</h4>
+                                    <p class="descripcion-producto">
+                                        Tarta y pay · Frutas frescas de temporada
+                                    </p>
+
+                                    <dl class="d-flex justify-content-between border-top pt-2 mb-0">
+                                        <div>
+                                            <dt>PRECIO</dt>
+                                            <dd>$600.00 <small>MXN</small></dd>
+                                        </div>
+                                        <div class="text-end">
+                                            <dt>Stock</dt>
+                                            <dd>6 u.</dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <footer class="card-footer bg-white border-0 d-flex gap-1">
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm flex-fill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-detalle-producto"
+                                    >
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i> Detalle
+                                    </button>
+
+                                    <button type="button" class="btn btn-warning-subtle btn-sm flex-fill" data-accion="horno">
+                                        <i class="bi bi-fire" aria-hidden="true"></i> Horno
+                                    </button>
+
+                                    <button type="button" class="btn btn-light btn-sm flex-fill" data-accion="envio">
+                                        <i class="bi bi-truck" aria-hidden="true"></i> Envío
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm btn-solo-icono"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-eliminar-producto"
+                                        aria-label="Desactivar tarta de frutas mixtas"
+                                    >
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </footer>
+
+                            </article>
+                        </li>
+
+                        <!-- Cupcake de limón -->
+                        <li
+                            class="col producto"
+                            data-nombre="Cupcake de limón y merengue"
+                            data-categoria="Cupcakes"
+                            data-estado="En proceso"
+                            data-precio="505"
+                            data-stock="26"
+                            data-formato="Cupcake individual"
+                            data-conservacion="2 °C a 4 °C"
+                            data-preparacion="40 min"
+                        >
+                            <article class="card tarjeta-producto h-100">
+
+                                <header class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-danger-subtle text-danger-emphasis">
+                                        ● En proceso
+                                    </span>
+                                    <small class="text-secondary">Producción activa</small>
+                                </header>
+
+                                <img
+                                    src="../img/cupcake-limon.jpg"
+                                    class="card-img-top foto-producto"
+                                    alt="Cupcake de limón y merengue"
+                                >
+
+                                <section class="card-body">
+                                    <h4 class="nombre-producto">Cupcake de limón y merengue</h4>
+                                    <p class="descripcion-producto">
+                                        Cupcake · Merengue italiano tostado
+                                    </p>
+
+                                    <dl class="d-flex justify-content-between border-top pt-2 mb-0">
+                                        <div>
+                                            <dt>PRECIO</dt>
+                                            <dd>$505.00 <small>MXN</small></dd>
+                                        </div>
+                                        <div class="text-end">
+                                            <dt>Stock</dt>
+                                            <dd>26 u.</dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <footer class="card-footer bg-white border-0 d-flex gap-1">
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm flex-fill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-detalle-producto"
+                                    >
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i> Detalle
+                                    </button>
+
+                                    <button type="button" class="btn btn-danger-subtle btn-sm flex-fill" data-accion="estado">
+                                        <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Estado
+                                    </button>
+
+                                    <button type="button" class="btn btn-light btn-sm flex-fill" data-accion="envio">
+                                        <i class="bi bi-truck" aria-hidden="true"></i> Envío
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-light btn-sm btn-solo-icono"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modal-eliminar-producto"
+                                        aria-label="Desactivar cupcake de limón y merengue"
+                                    >
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </footer>
+
+                            </article>
+                        </li>
+
+                    </ul>
+
+                    <footer class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3">
+                        <div class="d-flex align-items-center flex-wrap gap-3">
+                            <p id="contador-productos" class="text-secondary small mb-0" aria-live="polite">
+                                Mostrando 5 de 5 productos
+                            </p>
+
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="por-pagina-productos" class="small text-secondary mb-0">
+                                    Por página
+                                </label>
+                                <select id="por-pagina-productos" class="form-select form-select-sm selector-por-pagina">
+                                    <option value="10" selected>10</option>
+                                    <option value="30">30</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <nav id="paginador-productos" aria-label="Paginación del catálogo"></nav>
+                    </footer>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Modal: Registrar producto -->
+    <div
+        class="modal fade"
+        id="modal-registrar-producto"
+        tabindex="-1"
+        aria-labelledby="titulo-registrar"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+            <form id="formulario-registrar" class="modal-content modal-vanabby">
+
+                <header class="modal-header">
+                    <div>
+                        <h2 id="titulo-registrar" class="modal-title fs-5 fw-bold">
+                            <i class="bi bi-cake2 icono-lila me-2" aria-hidden="true"></i>
+                            Registrar Producto
+                            <span class="badge etiqueta-lila ms-2">Nuevo ítem</span>
+                        </h2>
+                        <p class="text-secondary small mb-0 mt-1">
+                            Ingresa los datos esenciales de la receta, costeo y disponibilidad en vitrina.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+                </header>
+
+                <div class="modal-body p-4">
+
+                    <div class="row g-4">
+
+                        <section class="col-lg-7" aria-label="Información del producto">
+
+                            <label for="registrar-nombre" class="form-label">
+                                Nombre del producto *
+                            </label>
+                            <input
+                                id="registrar-nombre"
+                                type="text"
+                                class="form-control mb-3"
+                                placeholder="Ej. Tarta de moras y lavanda"
+                            >
+
+                            <div class="row g-3 mb-3">
+
+                                <div class="col-sm-6">
+                                    <label for="registrar-categoria" class="form-label">
+                                        Categoría
+                                    </label>
+                                    <select id="registrar-categoria" class="form-select">
+                                        <option>Tartas y pays</option>
+                                        <option>Pasteles</option>
+                                        <option>Cupcakes</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="registrar-cliente" class="form-label">
+                                        Cliente asignado
+                                    </label>
+                                    <select id="registrar-cliente" class="form-select">
+                                        <option>Venta general (vitrina)</option>
+                                        <option>Pedido especial</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="registrar-precio" class="form-label">
+                                        Precio base (MXN)
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input
+                                            id="registrar-precio"
+                                            type="number"
+                                            class="form-control"
+                                            value="450"
+                                            min="0"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="registrar-cantidad" class="form-label">
+                                        Cantidad a elaborar (stock)
+                                    </label>
+                                    <div class="input-group">
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-secondary boton-cantidad"
+                                            data-campo="registrar-cantidad"
+                                            data-ajuste="-1"
+                                            aria-label="Restar una unidad"
+                                        >−</button>
+
+                                        <input
+                                            id="registrar-cantidad"
+                                            type="number"
+                                            class="form-control text-center"
+                                            value="12"
+                                            min="1"
+                                        >
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-secondary boton-cantidad"
+                                            data-campo="registrar-cantidad"
+                                            data-ajuste="1"
+                                            aria-label="Sumar una unidad"
+                                        >+</button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <fieldset class="border-0 p-0 mb-3">
+                                <legend class="fs-6 fw-semibold mb-2">
+                                    Personalización y opciones
+                                </legend>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <label class="opcion-extra">
+                                        <input type="checkbox" class="form-check-input mt-0" checked>
+                                        Molde de 22 cm
+                                    </label>
+
+                                    <label class="opcion-extra">
+                                        <input type="checkbox" class="form-check-input mt-0" checked>
+                                        Fruta fresca
+                                    </label>
+
+                                    <label class="opcion-extra">
+                                        <input type="checkbox" class="form-check-input mt-0">
+                                        Doble crema
+                                    </label>
+
+                                </div>
+                            </fieldset>
+
+                            <div class="d-flex align-items-center gap-3 border rounded-3 p-3 bg-body-tertiary">
+
+                                <i class="bi bi-hourglass-split text-warning fs-5" aria-hidden="true"></i>
+
+                                <label for="registrar-produccion" class="flex-grow-1">
+                                    <strong class="d-block small">Requiere ciclo de producción</strong>
+                                    <small class="text-secondary">
+                                        Activar monitoreo de horneado y semáforo.
+                                    </small>
+                                </label>
+
+                                <div class="form-check form-switch">
+                                    <input
+                                        id="registrar-produccion"
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        role="switch"
+                                        checked
+                                    >
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <aside class="col-lg-5">
+
+                            <section class="panel-costos border rounded-4 p-3">
+
+                                <header class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="fs-6 fw-semibold mb-0">Resumen de costeo</h3>
+                                    <span class="badge bg-success-subtle text-success-emphasis">
+                                        Sugerido
+                                    </span>
+                                </header>
+
+                                <dl class="small mb-3">
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <dt class="fw-normal text-secondary">Precio base</dt>
+                                        <dd class="mb-0">$450.00</dd>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <dt class="fw-normal text-secondary">Extras e ingredientes</dt>
+                                        <dd class="mb-0">+$30.00</dd>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <dt class="fw-normal text-secondary">Margen estimado (25%)</dt>
+                                        <dd class="mb-0">+$120.00</dd>
+                                    </div>
+
+                                </dl>
+
+                                <hr>
+
+                                <div class="d-flex justify-content-between align-items-end gap-2 mb-3">
+                                    <div>
+                                        <small class="text-secondary d-block">PRECIO FINAL SUGERIDO</small>
+                                        <strong class="precio-destacado">$480.00</strong>
+                                        <small class="text-secondary">MXN</small>
+                                    </div>
+                                    <div class="text-end small">
+                                        <span class="text-success d-block">Utilidad neta</span>
+                                        <strong>$120.00 MXN</strong>
+                                    </div>
+                                </div>
+
+                                <p class="aviso-lila rounded-3 p-3 small mb-0">
+                                    <i class="bi bi-lightbulb me-1" aria-hidden="true"></i>
+                                    El producto se listará como En proceso hasta que culmine
+                                    el tiempo de horneado en cocina.
+                                </p>
+
+                            </section>
+
+                            <p class="alert alert-warning small mt-3 mb-0">
+                                <i class="bi bi-bell me-1" aria-hidden="true"></i>
+                                Notificación automática habilitada para el equipo
+                                de repostería al confirmar registro.
+                            </p>
+
+                        </aside>
+
+                    </div>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button
+                        type="reset"
+                        class="btn btn-link text-secondary text-decoration-none me-auto"
+                    >
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpiar formulario
+                    </button>
+
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button id="guardar-producto" type="button" class="btn boton-morado">
+                        <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                        Guardar producto
+                    </button>
+                </footer>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Modal: Detalle del producto -->
+    <div
+        class="modal fade"
+        id="modal-detalle-producto"
+        tabindex="-1"
+        aria-labelledby="titulo-detalle"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+            <article class="modal-content modal-vanabby">
+
+                <header class="modal-header">
+                    <div>
+                        <h2 id="titulo-detalle" class="modal-title fs-5 fw-bold">
+                            <i class="bi bi-cake2 icono-lila me-2" aria-hidden="true"></i>
+                            Detalle del producto
+                            <span id="detalle-etiqueta" class="badge etiqueta-lila ms-2"></span>
+                            <span id="detalle-estado" class="badge bg-warning-subtle text-warning-emphasis ms-1"></span>
+                        </h2>
+
+                        <p class="text-secondary small mb-0 mt-1">
+                            Especificaciones de receta, costeo y disponibilidad en vitrina.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+                </header>
+
+                <div class="modal-body p-4">
+
+                    <div class="row g-4">
+
+                        <!-- Receta -->
+                        <section class="col-lg-6" aria-labelledby="titulo-receta">
+
+                            <h3 id="titulo-receta" class="titulo-seccion mb-3">
+                                <i class="bi bi-journal-text me-1" aria-hidden="true"></i>
+                                Información técnica y receta
+                            </h3>
+
+                            <figure class="mb-3">
+                                <img
+                                    id="detalle-imagen"
+                                    src="../img/red-velvet.jpg"
+                                    alt=""
+                                    class="imagen-detalle rounded-3"
+                                >
+                                <figcaption id="detalle-nombre" class="fw-semibold mt-2"></figcaption>
+                            </figure>
+
+                            <dl class="row text-center g-2 bg-body-tertiary rounded-3 p-2 mb-3">
+
+                                <div class="col-4">
+                                    <dt class="texto-pequeno text-secondary">FORMATO</dt>
+                                    <dd id="detalle-formato" class="small fw-semibold mb-0"></dd>
+                                </div>
+
+                                <div class="col-4 border-start border-end">
+                                    <dt class="texto-pequeno text-secondary">CONSERVACIÓN</dt>
+                                    <dd id="detalle-conservacion" class="small fw-semibold mb-0"></dd>
+                                </div>
+
+                                <div class="col-4">
+                                    <dt class="texto-pequeno text-secondary">CADUCIDAD</dt>
+                                    <dd class="small fw-semibold mb-0">4 días</dd>
+                                </div>
+
+                            </dl>
+
+                            <section class="bg-body-tertiary rounded-3 p-3" aria-labelledby="titulo-ingredientes">
+
+                                <header class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 id="titulo-ingredientes" class="titulo-seccion mb-0">
+                                        <i class="bi bi-journal-bookmark me-1" aria-hidden="true"></i>
+                                        Ingredientes clave
+                                    </h4>
+
+                                    <small class="text-secondary">Porción base</small>
+                                </header>
+
+                                <dl class="row g-2 small mb-3">
+                                    <div class="col-6 d-flex justify-content-between gap-2">
+                                        <dt class="fw-normal">Harina de trigo</dt>
+                                        <dd class="fw-semibold mb-0">250 g</dd>
+                                    </div>
+
+                                    <div class="col-6 d-flex justify-content-between gap-2">
+                                        <dt class="fw-normal">Leche</dt>
+                                        <dd class="fw-semibold mb-0">180 ml</dd>
+                                    </div>
+
+                                    <div class="col-6 d-flex justify-content-between gap-2">
+                                        <dt class="fw-normal">Azúcar</dt>
+                                        <dd class="fw-semibold mb-0">140 g</dd>
+                                    </div>
+
+                                    <div class="col-6 d-flex justify-content-between gap-2">
+                                        <dt class="fw-normal">Crema</dt>
+                                        <dd class="fw-semibold mb-0">120 g</dd>
+                                    </div>
+                                </dl>
+
+                                <p class="small text-secondary mb-0">
+                                    Alérgenos:
+                                    <span class="badge bg-white text-secondary border">Lácteos</span>
+                                    <span class="badge bg-white text-secondary border">Gluten</span>
+                                </p>
+
+                            </section>
+
+                        </section>
+
+                        <!-- Costos y control -->
+                        <aside class="col-lg-6">
+
+                            <section class="panel-costos border rounded-4 p-3 mb-3">
+
+                                <header class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="titulo-seccion mb-0">Resumen de costeo</h3>
+                                    <span class="badge bg-success-subtle text-success-emphasis">
+                                        Margen incluido
+                                    </span>
+                                </header>
+
+                                <dl class="small mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <dt class="fw-normal text-secondary">Precio base de receta</dt>
+                                        <dd id="detalle-precio-base" class="mb-0"></dd>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <dt class="fw-normal text-secondary">Extras, envase e insumos</dt>
+                                        <dd class="mb-0">+$0.00 MXN</dd>
+                                    </div>
+                                </dl>
+
+                                <hr>
+
+                                <small class="text-secondary d-block">PRECIO DE VENTA SUGERIDO</small>
+                                <strong id="detalle-precio" class="precio-destacado"></strong>
+                                <small class="text-secondary">MXN</small>
+
+                            </section>
+
+                            <section class="bg-body-tertiary rounded-3 p-3 mb-3">
+
+                                <header class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="titulo-seccion mb-0">
+                                        <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+                                        Tiempos y control
+                                    </h3>
+                                    <small class="text-secondary">Área de repostería</small>
+                                </header>
+
+                                <div class="row g-2 text-center">
+
+                                    <div class="col-6">
+                                        <div class="bg-white rounded-3 p-2">
+                                            <small class="text-secondary d-block">Preparación</small>
+                                            <strong id="detalle-preparacion" class="small"></strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="bg-white rounded-3 p-2">
+                                            <small class="text-secondary d-block">Reposo o enfriado</small>
+                                            <strong class="small">180 min (3 h)</strong>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            <section class="d-flex align-items-center gap-3 bg-body-tertiary rounded-3 p-3">
+
+                                <strong id="detalle-stock" class="fs-4 texto-morado"></strong>
+
+                                <div class="flex-grow-1">
+                                    <h3 class="fs-6 fw-semibold mb-0">Unidades disponibles</h3>
+                                    <small class="text-secondary">Existencia registrada</small>
+                                </div>
+
+                                <span class="badge bg-success-subtle text-success-emphasis">
+                                    ● Stock disponible
+                                </span>
+
+                            </section>
+
+                        </aside>
+
+                    </div>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-link text-secondary text-decoration-none me-auto"
+                        data-bs-dismiss="modal"
+                    >
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cerrar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modal-receta"
+                    >
+                        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+                        Editar receta
+                    </button>
+
+                    <button id="detalle-mandar-envio" type="button" class="btn btn-outline-secondary">
+                        <i class="bi bi-truck me-1" aria-hidden="true"></i>
+                        Mandar a envío
+                    </button>
+
+                    <button id="detalle-actualizar-estado" type="button" class="btn boton-morado" data-bs-dismiss="modal">
+                        <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                        Actualizar estado
+                    </button>
+                </footer>
+
+            </article>
+
+        </div>
+    </div>
+
+
+    <!-- Modal: Editar producto -->
+    <div
+        class="modal fade"
+        id="modal-editar-producto"
+        tabindex="-1"
+        aria-labelledby="titulo-editar"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+            <form id="formulario-editar" class="modal-content modal-vanabby">
+
+                <header class="modal-header">
+                    <div>
+                        <h2 id="titulo-editar" class="modal-title fs-5 fw-bold">
+                            <i class="bi bi-pencil-square icono-lila me-2" aria-hidden="true"></i>
+                            Editar producto
+                            <span id="editar-etiqueta" class="badge etiqueta-lila ms-2"></span>
+                        </h2>
+
+                        <p class="text-secondary small mb-0 mt-1">
+                            Modifica los datos esenciales de la receta, costeo y disponibilidad en vitrina.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+                </header>
+
+                <div class="modal-body p-4">
+
+                    <div class="row g-4">
+
+                        <section class="col-lg-7" aria-labelledby="titulo-informacion-general">
+
+                            <h3 id="titulo-informacion-general" class="titulo-seccion mb-3">
+                                <i class="bi bi-card-list me-1" aria-hidden="true"></i>
+                                Información general
+                            </h3>
+
+                            <div class="d-flex align-items-center flex-wrap gap-3 border rounded-3 p-2 mb-3">
+
+                                <img
+                                    id="editar-imagen"
+                                    src="../img/red-velvet.jpg"
+                                    alt="Imagen del producto"
+                                    class="imagen-editar rounded-3"
+                                >
+
+                                <div>
+                                    <label for="editar-foto" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-camera me-1" aria-hidden="true"></i>
+                                        Cambiar foto
+                                    </label>
+                                    <input
+                                        type="file"
+                                        id="editar-foto"
+                                        class="visually-hidden"
+                                        accept="image/png,image/jpeg,image/webp"
+                                    >
+                                    <small class="d-block text-secondary mt-1">
+                                        JPG o PNG · Máximo 5 MB
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <label for="editar-nombre" class="form-label">
+                                Nombre del producto
+                            </label>
+                            <input id="editar-nombre" type="text" class="form-control mb-3">
+
+                            <div class="row g-3 mb-3">
+
+                                <div class="col-sm-6">
+                                    <label for="editar-categoria" class="form-label">
+                                        Categoría
+                                    </label>
+                                    <select id="editar-categoria" class="form-select">
+                                        <option>Pasteles</option>
+                                        <option>Cupcakes</option>
+                                        <option>Tartas y pays</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="editar-estado" class="form-label">
+                                        Estado de producción
+                                    </label>
+                                    <select id="editar-estado" class="form-select">
+                                        <option>Disponible</option>
+                                        <option>Terminado</option>
+                                        <option>En horno</option>
+                                        <option>En proceso</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="editar-precio" class="form-label">
+                                        Precio base (MXN)
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input
+                                            id="editar-precio"
+                                            type="number"
+                                            class="form-control"
+                                            min="0"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label for="editar-cantidad" class="form-label">
+                                        Cantidad / stock disponible
+                                    </label>
+                                    <div class="input-group">
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-secondary boton-cantidad"
+                                            data-campo="editar-cantidad"
+                                            data-ajuste="-1"
+                                            aria-label="Restar una unidad"
+                                        >−</button>
+
+                                        <input
+                                            id="editar-cantidad"
+                                            type="number"
+                                            class="form-control text-center"
+                                            min="0"
+                                        >
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-secondary boton-cantidad"
+                                            data-campo="editar-cantidad"
+                                            data-ajuste="1"
+                                            aria-label="Sumar una unidad"
+                                        >+</button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <label class="d-flex align-items-center gap-2 bg-body-tertiary rounded-3 p-3 mb-3">
+
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input mt-0"
+                                    checked
+                                >
+
+                                <span>
+                                    <strong class="d-block small">Requiere semáforo de producción</strong>
+                                    <small class="text-secondary">
+                                        Monitorear tiempos de refrigeración y disponibilidad activa.
+                                    </small>
+                                </span>
+
+                            </label>
+
+                            <fieldset class="border-0 p-0">
+
+                                <legend class="titulo-seccion mb-3">
+                                    <i class="bi bi-sliders me-1" aria-hidden="true"></i>
+                                    Personalización / extras
+                                </legend>
+
+                                <div class="row g-2">
+
+                                    <div class="col-sm-4">
+                                        <label class="opcion-extra opcion-editar w-100">
+                                            <span>
+                                                <strong class="d-block">Fruta fresca</strong>
+                                                <small class="text-secondary">Fruta seleccionada</small>
+                                            </span>
+                                            <input type="checkbox" class="form-check-input mt-0" checked>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-sm-4">
+                                        <label class="opcion-extra opcion-editar w-100">
+                                            <span>
+                                                <strong class="d-block">Relleno especial</strong>
+                                                <small class="text-secondary">Personalización</small>
+                                            </span>
+                                            <input type="checkbox" class="form-check-input mt-0" checked>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-sm-4">
+                                        <label class="opcion-extra opcion-editar w-100">
+                                            <span>
+                                                <strong class="d-block">Refrigerado</strong>
+                                                <small class="text-secondary">Cámara fría</small>
+                                            </span>
+                                            <input type="checkbox" class="form-check-input mt-0" checked>
+                                        </label>
+                                    </div>
+
+                                </div>
+
+                            </fieldset>
+
+                        </section>
+
+                        <aside class="col-lg-5">
+
+                            <section class="panel-costos border rounded-4 p-3">
+
+                                <h3 class="titulo-seccion mb-3">
+                                    <i class="bi bi-receipt me-1" aria-hidden="true"></i>
+                                    Resumen de costeo
+                                </h3>
+
+                                <dl class="small mb-3">
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <dt class="fw-normal text-secondary">Precio base de receta</dt>
+                                        <dd id="editar-resumen-base" class="mb-0"></dd>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <dt class="fw-normal text-secondary">Extras e insumos</dt>
+                                        <dd class="mb-0">+$0.00</dd>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <dt class="fw-normal text-secondary">Margen de repostería</dt>
+                                        <dd class="text-success mb-0">Incluido</dd>
+                                    </div>
+
+                                </dl>
+
+                                <hr>
+
+                                <small class="text-secondary d-block">
+                                    PRECIO FINAL SUGERIDO
+                                </small>
+
+                                <strong id="editar-resumen-total" class="precio-destacado"></strong>
+                                <small class="text-secondary">MXN</small>
+
+                                <p class="alert alert-success small mt-3 mb-0">
+                                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                                    Sincronizado con inventario y vitrina al guardar.
+                                </p>
+
+                            </section>
+
+                        </aside>
+
+                    </div>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-link text-danger text-decoration-none me-auto"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modal-eliminar-producto"
+                    >
+                        <i class="bi bi-eye-slash me-1" aria-hidden="true"></i>
+                        Desactivar producto
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button id="guardar-cambios-producto"
+                        type="button"
+                        class="btn boton-morado"
+                    >
+                        <i class="bi bi-floppy me-1" aria-hidden="true"></i>
+                        Guardar cambios
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Modal: Confirmar eliminación -->
+    <div
+        class="modal fade"
+        id="modal-eliminar-producto"
+        tabindex="-1"
+        aria-labelledby="titulo-eliminar"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered modal-sm modal-eliminar">
+
+            <section class="modal-content modal-vanabby">
+
+                <header class="modal-header">
+                    <h2 id="titulo-eliminar" class="modal-title fs-6">
+                        <i class="bi bi-exclamation-triangle text-danger me-2" aria-hidden="true"></i>
+                        Desactivar producto
+                    </h2>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+                </header>
+
+                <div class="modal-body text-center px-4 py-4">
+
+                    <span class="icono-eliminar">
+                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                    </span>
+
+                    <h3 class="fs-5 fw-bold mt-3">
+                        ¿Desactivar «<span id="eliminar-nombre"></span>»?
+                    </h3>
+
+                    <p class="text-secondary small mt-2">
+                        El producto dejará de verse en el catálogo y no se podrá
+                        vender ni agregar a pedidos nuevos.
+                    </p>
+
+                    <p class="alert alert-info small text-start mt-3 mb-0">
+                        <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                        No se borra: su historial de ventas y su receta se conservan
+                        y un administrador o gerente puede reactivarlo cuando quiera.
+                    </p>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        <i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar
+                    </button>
+
+                    <button id="confirmar-eliminar-producto"
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-dismiss="modal"
+                    >
+                        <i class="bi bi-eye-slash me-1" aria-hidden="true"></i>
+                        Desactivar producto
+                    </button>
+                </footer>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- MODAL: EDITAR RECETA (ingredientes, pasos y versiones) -->
+    <div class="modal fade" id="modal-receta" tabindex="-1" aria-labelledby="titulo-modal-receta" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <form id="formulario-receta" class="modal-content" novalidate>
+
+                <header class="modal-header">
+                    <h2 id="titulo-modal-receta" class="modal-title fs-5 fw-bold">Receta</h2>
+                    <span id="receta-version" class="badge etiqueta-lila ms-2"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+
+                <div class="modal-body">
+
+                    <div class="p-3 mb-3 rounded-3 bg-light">
+                        <label for="receta-plantilla" class="form-label fw-semibold">Cargar una receta base</label>
+                        <select id="receta-plantilla" class="form-select">
+                            <option value="">Selecciona una plantilla…</option>
+                        </select>
+                        <small class="form-text">Al seleccionarla se completan rendimiento, tiempo, ingredientes y pasos. Puedes ajustarlos antes de guardar.</small>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label for="receta-rendimiento" class="form-label">Rendimiento (unidades por tanda)</label>
+                            <input id="receta-rendimiento" type="number" min="1" step="1" class="form-control">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="receta-tiempo" class="form-label">Tiempo estimado (minutos)</label>
+                            <input id="receta-tiempo" type="number" min="1" step="1" class="form-control">
+                        </div>
+                    </div>
+
+                    <h3 class="fs-6 fw-bold">Ingredientes por tanda</h3>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead class="table-light">
+                                <tr><th scope="col">Insumo</th><th scope="col">Cantidad</th><th scope="col">Unidad</th><th scope="col"><span class="visually-hidden">Quitar</span></th></tr>
+                            </thead>
+                            <tbody id="receta-ingredientes"></tbody>
+                        </table>
+                    </div>
+                    <button id="receta-agregar-ingrediente" type="button" class="btn btn-outline-secondary btn-sm mb-4">
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar ingrediente
+                    </button>
+
+                    <h3 class="fs-6 fw-bold">Pasos de preparación</h3>
+                    <ol id="receta-pasos" class="list-unstyled d-grid gap-2 mb-2"></ol>
+                    <button id="receta-agregar-paso" type="button" class="btn btn-outline-secondary btn-sm mb-4">
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Agregar paso
+                    </button>
+
+                    <h3 class="fs-6 fw-bold">Historial de versiones</h3>
+                    <ul id="receta-historial" class="small text-secondary mb-0"></ul>
+
+                </div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar</button>
+                    <button id="receta-guardar" type="button" class="btn boton-morado"><i class="bi bi-check-lg" aria-hidden="true"></i> Guardar receta</button>
+                </footer>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/inventario.js"></script>
+    <script src="../js/recetas.js"></script>
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/cp-autocomplete.js"></script>
+    <script src="../js/productos.js"></script>
+    <script src="../js/receta-editor.js"></script>
+
+</body>
+</html>

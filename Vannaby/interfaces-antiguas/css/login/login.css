@@ -1,0 +1,208 @@
+
+/* Estructura general */
+
+.login-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background-color: #fef7ff;
+    color: #292929;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+/* Encabezado */
+
+.login-header {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-logo {
+    display: block;
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.login-title {
+    margin: 0 0 5px;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.login-subtitle {
+    margin: 0;
+    color: #888888;
+    font-size: 20px;
+}
+
+/* Formulario */
+
+.login-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 510px;
+    min-height: 340px;
+    padding: 40px 35px;
+    border-radius: 24px;
+    background-color: #ffffff;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.login-section-title,
+.login-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.login-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #292929;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.login-input:nth-of-type(2) {
+    margin-top: 48px;
+}
+
+.login-input::placeholder {
+    color: #b8b8b8;
+    opacity: 1;
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: #6750a4;
+    box-shadow: 0 0 0 3px rgba(103, 80, 164, 0.16);
+}
+
+/* Recuperación de contraseña */
+
+.login-recovery-link {
+    align-self: flex-start;
+    margin-top: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #3d3d3d;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.login-recovery-link:hover {
+    color: #6750a4;
+}
+
+.login-recovery-link:focus-visible {
+    outline: 2px solid #6750a4;
+    outline-offset: 4px;
+}
+
+/* Botón de ingreso */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 145px;
+    height: 43px;
+    margin: 38px auto 0;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: #6750a4;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #59428f;
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #59428f;
+    outline-offset: 3px;
+}
+
+/* Pie de página */
+
+.login-footer {
+    padding: 12px 16px;
+    color: #888888;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 576px) {
+
+    .login-page {
+        padding: 24px 16px;
+    }
+
+    .login-logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .login-subtitle {
+        font-size: 17px;
+    }
+
+    .login-card {
+        padding: 35px 24px;
+    }
+
+    .login-input,
+    .login-recovery-link {
+        font-size: 15px;
+    }
+
+    .login-footer {
+        font-size: 12px;
+    }
+}

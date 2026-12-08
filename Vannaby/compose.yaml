@@ -1,0 +1,42 @@
+services:
+  database:
+    image: localhost/vannaby-database:entrega
+    environment:
+      POSTGRES_DB: vannabyDB
+      POSTGRES_USER: vannaby
+      POSTGRES_PASSWORD: vannaby_demo_2026
+      TZ: America/Mexico_City
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "vannaby", "-d", "vannabyDB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    image: localhost/vannaby-backend:entrega
+    environment:
+      DB_URL: jdbc:postgresql://database:5432/vannabyDB?currentSchema=vanabby
+      DB_USER: vannaby
+      DB_PASSWORD: vannaby_demo_2026
+      HTTP_BIND: 0.0.0.0
+      TZ: America/Mexico_City
+    ports:
+      - "127.0.0.1:8083:8083"
+    volumes:
+      - productos_data:/app/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    image: localhost/vannaby-frontend:entrega
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  productos_data:

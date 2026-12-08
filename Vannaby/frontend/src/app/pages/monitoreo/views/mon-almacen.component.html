@@ -1,0 +1,61 @@
+<section class="view" id="v-almacen">
+  <div class="row-between"><button class="link-back" (click)="mon.ir('v-hub')">← Volver al Hub Principal</button><span class="muted small">Inventario sincronizado</span></div>
+  <div class="tabs">
+    <button [class.active]="mon.periodoAlm() === 'hoy'" (click)="mon.setPeriodo('almacen', 'hoy')">Hoy</button>
+    <button [class.active]="mon.periodoAlm() === 'semana'" (click)="mon.setPeriodo('almacen', 'semana')">Semana</button>
+    <button [class.active]="mon.periodoAlm() === 'mes'" (click)="mon.setPeriodo('almacen', 'mes')">Mes</button>
+    <button [class.active]="mon.periodoAlm() === 'custom'" (click)="mon.setPeriodo('almacen', 'custom')">Personalizado</button>
+  </div>
+  <div class="kpis kpis3">
+    <div class="card kpi"><div><small class="muted">Top Producto</small><div class="big">{{ mon.topProducto() }}</div><small class="muted" id="topUds">{{ mon.topUds() }}</small></div><span class="ico"><i class='bi bi-cake2' aria-hidden='true'></i></span></div>
+    <div class="card kpi"><div><small class="muted">Insumo Crítico</small><div class="big">{{ mon.insumoCriticoNombre() }}</div><small class="muted">{{ mon.insumoCriticoTexto() }}</small></div><span class="ico"><i class='bi bi-flower1' aria-hidden='true'></i></span></div>
+    <div class="card kpi"><div><small class="muted">Proyección de Caducidad</small><div class="big">{{ mon.proximoCaducarNombre() }}</div><small class="muted">{{ mon.proximoCaducarTexto() }}</small></div><span class="ico"><i class='bi bi-hourglass-split' aria-hidden='true'></i></span></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="row-between"><h3>Rendimiento y Nivel de Inventario</h3>
+        <select class="mini-select" id="filtroCat" [ngModel]="mon.filtroCat()" (ngModelChange)="mon.filtrarCategoria($event)"><option value="">Todas las categorías</option><option>Pasteles</option><option>Individual</option><option>Tartas</option></select></div>
+      <div class="tabs inner" id="tabsRanking">
+        <button [class.active]="mon.modoRanking() === 'mas'" (click)="mon.modoRankingCambio('mas')">Más vendidos</button>
+        <button [class.active]="mon.modoRanking() === 'menos'" (click)="mon.modoRankingCambio('menos')">Menos vendidos</button>
+      </div>
+      <div class="tabla-wrap zona-datos">
+        <table class="tabla"><thead><tr><th>Producto</th><th>Categoría</th><th>Ventas del día</th><th>Nivel de stock</th><th>Analítica</th></tr></thead>
+        <tbody id="tbodyRanking">
+          @for (r of mon.rankingLista(); track r.nombre) {
+          <tr>
+            <td><div class="prod-cell"><span class="thumb">{{ r.icono }}</span>{{ r.nombre }}</div></td>
+            <td class="muted">{{ r.cat }}</td>
+            <td><b>{{ r.ventas }} uds.</b></td>
+            <td>
+              @if (r.stock === 0) {
+                <span class="badge badge-red">• Agotado</span>
+              } @else {
+                <div class="stock-bar"><div class="bar"><i [style.width.%]="r.stock"></i></div><small>{{ r.stock }}%</small></div>
+              }
+            </td>
+            <td><button class="link" (click)="mon.ir('v-consumo')">Ver Analítica →</button></td>
+          </tr>
+          }
+        </tbody></table>
+      </div>
+      <div class="tip">Planifica tu producción con datos del día.<br><small>{{ mon.topProducto() }} lidera las ventas del período · Repón los insumos críticos antes del siguiente turno.</small></div>
+    </div>
+    <div class="card">
+      <h3>Materia Prima Crítica</h3>
+      <div id="materiaCritica" class="zona-datos pad-sm">
+        @for (m of mon.materiaCritica(); track m[0]) {
+        <div class="mp-row"><div class="row-between"><span>{{ m[0] }}</span><b class="red">{{ m[1] }}%</b></div><div class="bar"><i [style.width.%]="m[1]"></i></div></div>
+        }
+      </div>
+      <h4 class="mt">Por caducar</h4>
+      <div id="porCaducar" class="zona-datos pad-sm">
+        @for (c of mon.porCaducar(); track c[0]) {
+        <div class="cad-row"><div><b>{{ c[0] }}</b><br><small class="muted">{{ c[1] }}</small></div><span class="badge badge-orange">• {{ c[2] }}</span></div>
+        }
+      </div>
+      <div class="tip lilac">Análisis de consumo disponible<br><small>Revisa la proyección de insumos y el histórico de consumo en el módulo de Analítica de Consumo.</small>
+        <button class="btn btn-outline mt" (click)="mon.ir('v-consumo')">Ver analítica de Harina →</button></div>
+    </div>
+  </div>
+</section>

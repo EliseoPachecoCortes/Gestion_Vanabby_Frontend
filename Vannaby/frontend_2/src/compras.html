@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compras · Repostería Vanabby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/compras.css">
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="marca" href="./inicio.html" aria-label="Vanabby, página principal"><strong>VANABBY</strong><small>Repostería</small></a>
+    <nav aria-label="Navegación principal"><a class="side-btn" href="./inicio.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>Inicio</span></a></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__title"></div>
+      <div class="topbar__user">
+        <i class="bi bi-person-circle avatar-icon" aria-hidden="true"></i>
+        <div class="user-info"><strong>P. M. Ramírez</strong><small>Administrador</small></div>
+        <time class="topbar__date" id="fechaActual"></time>
+        <a class="btn-salir" href="./login.html" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="banner">
+        <div><h1>¡Hola Pablo Mata Ramirez!</h1><p>Panel de Control de Compras</p></div>
+        <div class="banner__actions">
+          <button class="btn btn-green" id="btnNuevoProveedor"><i class='bi bi-person-plus' aria-hidden='true'></i> Registrar Proveedor</button>
+          <button class="btn btn-green" id="btnVerProveedores"><i class="bi bi-people" aria-hidden="true"></i> Ver Proveedores</button>
+        </div>
+      </section>
+
+      <div class="compras-grid">
+        <!-- Almacén de insumos -->
+        <section class="card panel-insumos">
+          <div class="panel-head">
+            <h2><i class='bi bi-box-seam' aria-hidden='true'></i> Almacén de Insumos</h2>
+            <span class="muted small" id="contadorInsumos"></span>
+          </div>
+          <div class="buscador-wrap"><div class="buscador-control"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="buscarInsumo" class="buscador" placeholder="Buscar insumo o Ingrediente..."></div></div>
+          <div class="insumos-grid" id="listaInsumos"></div>
+          <p class="muted small nota"><i class='bi bi-info-circle' aria-hidden='true'></i> Agrega los insumos que necesites a tu orden de compra.</p>
+        </section>
+
+        <!-- Orden de compra -->
+        <aside class="card panel-orden">
+          <div class="panel-head">
+            <h2><i class='bi bi-receipt' aria-hidden='true'></i> Orden de Compra</h2>
+            <span class="badge badge-lilac" id="contadorOrden">0 insumos</span>
+          </div>
+          <div class="field">
+            <label for="selProveedor">Proveedor:</label>
+            <select id="selProveedor"></select>
+          </div>
+          <div class="orden-lista" id="listaOrden"></div>
+          <div class="orden-total"><span>Total Estimado:</span><strong id="totalOrden">$0.00</strong></div>
+          <button class="btn btn-primary btn-block" id="btnRegistrarCompra"><i class='bi bi-check-lg' aria-hidden='true'></i> Registrar Compra</button>
+          <p class="muted small center" id="resumenUnidades">Subtotal por unidad · 0 unidades en esta compra</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal: agregar / editar proveedor -->
+<div class="modal-overlay" id="modalProveedor" hidden>
+  <form class="modal" id="formProveedor" novalidate>
+    <div class="modal__head"><span id="tituloProveedor">Agregar Nuevo Proveedor</span><button type="button" data-close="modalProveedor">×</button></div>
+    <div class="modal__body">
+      <div class="form-grid">
+        <div class="field"><input name="nombre" placeholder="Nombre" required><span class="error" data-err="nombre"></span></div>
+        <div class="field"><input name="telefono" placeholder="Teléfono" inputmode="numeric" required><span class="error" data-err="telefono"></span></div>
+        <div class="field"><input name="correo" type="email" placeholder="Correo" required><span class="error" data-err="correo"></span></div>
+        <div class="field"><input name="colonia" placeholder="Colonia"></div>
+        <div class="field"><input name="calle" placeholder="Calle"></div>
+        <div class="field"><input name="cp" placeholder="Código Postal" inputmode="numeric" autocomplete="postal-code"></div>
+        <div class="field"><input name="numExt" placeholder="Número Exterior"></div>
+        <div class="field"><input name="municipio" placeholder="Municipio"></div>
+        <div class="field"><input name="numInt" placeholder="Número Interior"></div>
+        <div class="field"><input name="estado" placeholder="Estado"></div>
+      </div>
+      <h3 class="center sub">Insumos Relacionados</h3>
+      <div class="field combo">
+        <div class="input-group combo-control">
+          <input name="categoria" id="inpCategoria" list="listaCategorias" placeholder="Seleccionar Categoría" autocomplete="off" required>
+          <datalist id="listaCategorias"><option value="Repostería"><option value="General"><option value="Harinas"><option value="Insumos"><option value="Lácteos"></datalist>
+          <span class="combo__ico" aria-hidden="true"><i class="bi bi-search"></i> <i class="bi bi-chevron-down"></i></span>
+        </div>
+        <span class="error" data-err="categoria"></span>
+      </div>
+      <div class="field combo">
+        <div class="input-group combo-control">
+          <input name="insumo" id="inpInsumoProv" list="listaInsumosProv" placeholder="Seleccionar de Insumos" autocomplete="off">
+          <datalist id="listaInsumosProv"></datalist>
+          <span class="combo__ico" aria-hidden="true"><i class="bi bi-search"></i> <i class="bi bi-chevron-down"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn-salmon" data-close="modalProveedor"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar</button>
+      <button type="submit" class="btn btn-green">Guardar <i class='bi bi-check-lg' aria-hidden='true'></i></button>
+    </div>
+  </form>
+</div>
+
+<!-- Modal: proveedores registrados -->
+<div class="modal-overlay" id="modalListaProv" hidden>
+  <div class="modal modal--lg">
+    <div class="modal__head"><span style="margin:auto">Proveedores Registrados</span><button type="button" data-close="modalListaProv">×</button></div>
+    <div class="modal__body">
+      <div class="global-table-scroll">
+        <table class="tabla">
+          <thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Categoría</th><th>Acciones</th></tr></thead>
+          <tbody id="tbodyProv"></tbody>
+        </table>
+      </div>
+      <p class="muted small nota" id="totalProv"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: eliminar proveedor -->
+<div class="modal-overlay" id="modalEliminarProv" hidden>
+  <div class="modal">
+    <div class="modal__body">
+      <div class="modal-icon"><i class='bi bi-trash' aria-hidden='true'></i></div>
+      <h3>Eliminar Proveedor</h3>
+      <p class="muted small">¿Estás seguro de que deseas eliminar este proveedor?</p>
+      <p class="chip-nombre" id="nombreEliminar"></p>
+      <p class="muted small">Esta acción no se puede deshacer.</p>
+    </div>
+    <div class="modal__foot end">
+      <button class="btn btn-light" data-close="modalEliminarProv"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar</button>
+      <button class="btn btn-salmon" id="btnConfirmarEliminar"><i class="bi bi-trash" aria-hidden="true"></i> Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/common.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/validaciones.js"></script>
+<script src="../js/cp-autocomplete.js"></script>
+<script src="../js/compras.js"></script>
+</body>
+</html>

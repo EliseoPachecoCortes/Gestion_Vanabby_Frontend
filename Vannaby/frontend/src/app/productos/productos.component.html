@@ -1,0 +1,108 @@
+<aside class="barra-lateral" aria-label="Barra lateral">
+  <a href="/inicio" class="marca"><strong>VANABBY</strong><small>Repostería</small></a>
+  <nav class="navegacion-principal" aria-label="Navegación principal">
+    <a href="/inicio" class="enlace-inicio">
+      <span class="icono-navegacion" aria-hidden="true">⌂</span><span>Inicio</span>
+    </a>
+  </nav>
+</aside>
+
+<div class="estructura-principal">
+  <header class="barra-superior">
+    <section class="perfil-usuario" aria-label="Sesión actual">
+      <span class="icono-perfil" aria-hidden="true">◉</span>
+      <p class="datos-usuario"><strong>{{ auth.usuario()?.nombre }}</strong><small>{{ auth.rolEtiqueta() }}</small></p>
+    </section>
+    <time class="fecha-actual" [attr.datetime]="fechaIso">{{ fechaTexto }}</time>
+    <button type="button" class="cerrar-sesion" (click)="auth.cerrarSesion()" aria-label="Cerrar sesión" title="Cerrar sesión">
+      <span aria-hidden="true">⇥</span>
+    </button>
+  </header>
+
+  <main class="contenido-principal">
+    <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+      <h1 id="titulo-bienvenida">Panel de Control</h1>
+      <p>Administración del catálogo de productos</p>
+    </section>
+
+    <section class="seccion-productos" aria-labelledby="titulo-productos">
+      <header class="encabezado-productos">
+        <section class="informacion-modulo" aria-labelledby="titulo-productos">
+          <h2 id="titulo-productos">Gestión de Productos</h2>
+          <p>Administración de productos, categorías, precios y existencias.</p>
+        </section>
+        <button type="button" class="boton-principal" (click)="abrirRegistro()">+ Nuevo Producto</button>
+      </header>
+
+      <section class="seccion-catalogo" aria-labelledby="titulo-catalogo">
+        <header class="encabezado-catalogo">
+          <h3 id="titulo-catalogo">Catálogo de Productos</h3>
+          <form class="formulario-filtros" role="search" (submit)="$event.preventDefault()">
+            <label for="filtro-categoria" class="titulo-oculto">Filtrar por categoría</label>
+            <select id="filtro-categoria" name="categoria_id" class="campo-filtro"
+              [value]="categoriaSeleccionada()" (change)="actualizarCategoria($event)">
+              <option value="">Todas las categorías</option>
+              @for (categoria of categorias(); track categoria.categoria_id) {
+                <option [value]="categoria.categoria_id">{{ categoria.nombre_categoria }}</option>
+              }
+            </select>
+
+            <label for="buscar-producto" class="titulo-oculto">Buscar producto</label>
+            <input type="search" id="buscar-producto" name="busqueda" class="campo-busqueda"
+              placeholder="Buscar por SKU, nombre o descripción..." [value]="busqueda()"
+              (input)="actualizarBusqueda($event)">
+            <button type="button" class="boton-secundario" (click)="limpiarFiltros()">Limpiar</button>
+          </form>
+        </header>
+
+        <ul class="lista-productos" aria-label="Productos registrados">
+          @for (producto of productosVisibles(); track producto.producto_id) {
+            <li class="producto">
+              <article class="tarjeta-producto">
+                <header class="encabezado-tarjeta">
+                  <span class="categoria-producto">{{ categoria(producto) }}</span>
+                  <small class="sku-producto">SKU: {{ texto(producto.sku) }}</small>
+                </header>
+                @if (producto.imagen) {
+                  <img class="foto-producto" [src]="producto.imagen" [alt]="producto.nombre || 'Producto'" loading="lazy">
+                }
+                <section class="informacion-producto">
+                  <h4 class="nombre-producto">{{ texto(producto.nombre) }}</h4>
+                  <p class="descripcion-producto">{{ producto.descripcion || '' }}</p>
+                  <dl class="datos-comerciales">
+                    <div class="dato-precio"><dt>Precio</dt><dd>{{ moneda(producto.precio) }}</dd></div>
+                    <div class="dato-stock"><dt>Stock disponible</dt><dd>{{ stock(producto, 'stock_disponible') }}</dd></div>
+                    <div class="dato-stock-minimo"><dt>Stock mínimo</dt><dd>{{ stock(producto, 'stock_minimo') }}</dd></div>
+                  </dl>
+                </section>
+                <footer class="acciones-producto">
+                  <button type="button" class="boton-detalle" (click)="abrirDetalle(producto)">Detalle</button>
+                  <button type="button" class="boton-eliminar" (click)="abrirEliminacion(producto)">Eliminar</button>
+                </footer>
+              </article>
+            </li>
+          }
+        </ul>
+
+        @if (productosFiltrados().length === 0) {
+          <p class="estado-productos" role="status">{{ estadoTexto() }}</p>
+        }
+
+        <footer class="pie-catalogo">
+          <p aria-live="polite">Mostrando {{ productosVisibles().length }} de {{ productosFiltrados().length }} productos</p>
+          <nav class="paginacion" aria-label="Paginación de productos">
+            <button type="button" class="boton-paginacion" [disabled]="paginaActual() <= 1"
+              (click)="paginaAnterior()">Anterior</button>
+            <span id="pagina-actual">{{ paginaActual() }}</span>
+            <button type="button" class="boton-paginacion" [disabled]="paginaActual() >= totalPaginas()"
+              (click)="paginaSiguiente()">Siguiente</button>
+          </nav>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie-pagina"><small>Repostería Vanabby - Sistema de Gestión</small></footer>
+</div>
+
+<app-producto-modals [categorias]="categorias()" (actualizado)="operacionCompletada()" />

@@ -1,0 +1,54 @@
+<section class="view" id="v-clientes">
+  <div class="row-between"><button class="link-back" (click)="mon.ir('v-hub')">← Volver al Hub Principal</button><span class="muted small">Relación con clientes · Últimos 7 días</span></div>
+  <div class="tabs">
+    <button [class.active]="mon.periodoClientes() === 'hoy'" (click)="mon.setPeriodo('clientes', 'hoy')">Hoy</button>
+    <button [class.active]="mon.periodoClientes() === 'semana'" (click)="mon.setPeriodo('clientes', 'semana')">Semana</button>
+    <button [class.active]="mon.periodoClientes() === 'mes'" (click)="mon.setPeriodo('clientes', 'mes')">Mes</button>
+    <button [class.active]="mon.periodoClientes() === 'custom'" (click)="mon.setPeriodo('clientes', 'custom')">Personalizado</button>
+  </div>
+  <div class="two-col rev">
+    <div class="card">
+      <h3>Resumen de Clientes</h3>
+      <div class="mini-stats three"><div><b>18</b><small>Recurrentes</small></div><div><b>10</b><small>Nuevos</small></div><div><b>28</b><small>Total</small></div></div>
+      <div class="bar"><i style="width:64.2%"></i></div>
+      <p class="badge badge-lilac mt"><i class='bi bi-arrow-repeat' aria-hidden='true'></i> 64.2% tasa de retorno</p>
+      <p class="chip-activos"><span class="badge badge-lilac">• Clientes activos</span> <span class="muted small">64.2% retorno · 35.8% nuevo</span></p>
+    </div>
+    <div class="card">
+      <div class="row-between"><h3>Análisis de Sentimiento y Reseñas Recientes</h3><b class="rating">★ 5.0</b></div>
+      <div class="sent small"><span class="g">● Positivo 94%</span><span class="o">● Neutro 4%</span><span class="r">● Negativo 2%</span></div>
+      <div id="listaResenas" class="zona-datos pad-sm">
+        @for (r of mon.resenas(); track r.nombre) {
+        <div class="resena"><div class="avatar-sm">{{ r.ini }}</div>
+          <div><b>{{ r.nombre }}</b> <span class="stars">★★★★★</span> <small class="muted">{{ r.tiempo }}</small><br><span class="small">{{ r.texto }}</span></div></div>
+        }
+      </div>
+      <button class="link-back" (click)="mon.ir('v-cliente-detalle')">Ver Perfil de Cliente →</button>
+    </div>
+  </div>
+  <div class="two-col rev">
+    <div class="card"><div class="row-between"><h3>Ventas por Período</h3><span class="muted small">Semana <i class='bi bi-chevron-down' aria-hidden='true'></i></span></div>
+      <p class="muted small" id="ventasTotal">{{ mon.ventasTotal() }}</p>
+      <div class="bars zona-datos pad-sm" id="chartVentas">
+        @for (c of mon.ventas().cols; track $index) {
+        <div class="col" [class.hoy]="c.hoy" [title]="c.etiqueta + ': ' + mon.moneda(c.valor)">
+          <span>{{ c.k }}</span><i [style.height.%]="c.alto"></i><span>{{ c.etiqueta }}</span></div>
+        }
+      </div>
+      <div class="row-between small mt"><span id="ventasHoy">{{ mon.ventasHoy() }}</span><span class="ok-dot">▲ 8.3% vs ayer</span></div></div>
+    <div class="card"><h3>Horas y Días de Mayor Demanda</h3><p class="muted small">Patrón semanal · últimas 4 semanas</p>
+      <div id="heatmap" class="zona-datos pad-sm">
+        <div class="heat"><span></span>
+          @for (h of mon.horas; track h) { <span style="text-align:center">{{ h }}</span> }
+          @for (fila of mon.demanda(); track $index; let i = $index) {
+            <span>{{ mon.dias[i] }}</span>
+            @for (n of fila; track $index; let j = $index) {
+              <div class="c" [style.background]="mon.coloresCalor[n]" [title]="mon.dias[i] + ' ' + mon.horas[j] + ': nivel ' + n + '/4'"></div>
+            }
+          }
+        </div>
+        <div class="heat-leyenda">Menor @for (c of mon.coloresCalor; track c) { <i [style.background]="c"></i> } Mayor</div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,514 @@
+
+/* Estructura de los modales */
+
+.modal-pedidos {
+    box-sizing: border-box;
+    width: min(600px, calc(100% - 32px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: none;
+    border-radius: 14px;
+    background-color: #ffffff;
+    color: #242424;
+    font-family: inherit;
+    box-shadow: 0 12px 40px #00000030;
+}
+
+.modal-pedidos-amplio {
+    width: min(880px, calc(100% - 32px));
+}
+
+.modal-pedidos::backdrop {
+    background-color: #00000080;
+}
+
+.modal-pedidos form {
+    margin: 0;
+}
+
+/* Encabezado y pie */
+
+.encabezado-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.encabezado-modal h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.boton-cerrar-modal {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #777777;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.boton-cerrar-modal:hover {
+    background-color: #f0ebfa;
+    color: #6750a4;
+}
+
+.contenido-modal {
+    padding: 24px;
+}
+
+.pie-modal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid #eeeeee;
+}
+
+/* Botones */
+
+.boton-secundario,
+.boton-guardar,
+.boton-agregar-producto,
+.boton-confirmar-cancelacion,
+.boton-imprimir {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-secundario {
+    background-color: #eeeeee;
+    color: #444444;
+}
+
+.boton-secundario:hover {
+    background-color: #dddddd;
+}
+
+.boton-guardar,
+.boton-agregar-producto,
+.boton-imprimir {
+    background-color: #287a50;
+    color: #ffffff;
+}
+
+.boton-guardar:hover,
+.boton-agregar-producto:hover,
+.boton-imprimir:hover {
+    background-color: #206640;
+}
+
+.boton-confirmar-cancelacion {
+    background-color: #c74444;
+    color: #ffffff;
+}
+
+.boton-confirmar-cancelacion:hover {
+    background-color: #a82f2f;
+}
+
+.modal-pedidos button:focus-visible {
+    outline: 2px solid #6750a4;
+    outline-offset: 3px;
+}
+
+/* Grupos de formulario */
+
+.grupo-formulario {
+    min-width: 0;
+    margin: 0 0 22px;
+    padding: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.grupo-formulario:last-child {
+    margin-bottom: 0;
+}
+
+.grupo-formulario legend {
+    padding: 0 8px;
+    color: #333333;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.campos-formulario {
+    display: grid;
+    gap: 10px;
+}
+
+.campos-formulario label,
+.cuadricula-formulario label,
+.agregar-productos label,
+.campo-comentario {
+    color: #555555;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cuadricula-formulario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cuadricula-formulario label,
+.campo-comentario {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-formulario {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #333333;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.campo-formulario:focus-visible {
+    border-color: #6750a4;
+    outline: 2px solid #6750a4;
+    outline-offset: 1px;
+}
+
+.campo-formulario[readonly] {
+    background-color: #f5f5f5;
+    color: #777777;
+    cursor: default;
+}
+
+textarea.campo-formulario {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* Productos del pedido */
+
+.agregar-productos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px auto;
+    grid-template-areas:
+        "etiqueta-producto etiqueta-cantidad ."
+        "producto cantidad agregar";
+    align-items: end;
+    gap: 8px;
+}
+
+.agregar-productos label[for="seleccionar-producto"] {
+    grid-area: etiqueta-producto;
+}
+
+.agregar-productos label[for="cantidad-producto"] {
+    grid-area: etiqueta-cantidad;
+}
+
+#seleccionar-producto {
+    grid-area: producto;
+}
+
+#cantidad-producto {
+    grid-area: cantidad;
+}
+
+.boton-agregar-producto {
+    grid-area: agregar;
+    min-height: 40px;
+}
+
+.lista-productos-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-productos-pedido li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.mensaje-sin-productos {
+    margin: 16px 0;
+    color: #888888;
+    font-size: 13px;
+    text-align: center;
+}
+
+.resumen-importes,
+.resumen-comprobante {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.resumen-importes p,
+.resumen-comprobante p {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.resumen-importes output,
+.resumen-comprobante output {
+    font-weight: 600;
+}
+
+.total-pedido,
+.total-comprobante {
+    padding: 14px;
+    border-radius: 8px;
+    background-color: #e3f4ea;
+    color: #246c43;
+    font-size: 15px !important;
+    font-weight: 700;
+}
+
+/* Cancelar pedido */
+
+.contenido-confirmacion .contenido-modal {
+    text-align: center;
+}
+
+.icono-advertencia {
+    display: block;
+    margin-bottom: 14px;
+    color: #c74444;
+    font-size: 42px;
+}
+
+.pedido-confirmacion {
+    color: #6750a4;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.contenido-confirmacion .grupo-formulario {
+    margin-top: 22px;
+    text-align: left;
+}
+
+.opciones-cancelacion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opciones-cancelacion label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.opciones-cancelacion input {
+    accent-color: #6750a4;
+}
+
+.campo-comentario {
+    text-align: left;
+}
+
+.advertencia-cancelacion {
+    margin: 20px 0 0;
+    color: #a32e2e;
+    font-size: 12px;
+}
+
+/* Comprobante */
+
+.encabezado-comprobante {
+    padding-bottom: 18px;
+    border-bottom: 1px dashed #cccccc;
+    text-align: center;
+}
+
+.encabezado-comprobante h3 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.encabezado-comprobante p {
+    margin: 6px 0;
+    font-size: 12px;
+}
+
+.seccion-comprobante {
+    padding: 18px 0;
+    border-bottom: 1px dashed #cccccc;
+}
+
+.seccion-comprobante h4 {
+    margin: 0 0 14px;
+    font-size: 14px;
+}
+
+.datos-comprobante {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 9px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.datos-comprobante dt {
+    font-weight: 700;
+}
+
+.datos-comprobante dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.contenedor-tabla-comprobante {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-comprobante {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tabla-comprobante th,
+.tabla-comprobante td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+}
+
+.tabla-comprobante th:last-child,
+.tabla-comprobante td:last-child {
+    text-align: right;
+}
+
+.resumen-comprobante {
+    margin-top: 20px;
+}
+
+/* Pantallas medianas */
+
+@media (max-width: 760px) {
+
+    .cuadricula-formulario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 520px) {
+
+    .encabezado-modal,
+    .contenido-modal,
+    .pie-modal {
+        padding: 16px;
+    }
+
+    .encabezado-modal h2 {
+        font-size: 17px;
+    }
+
+    .cuadricula-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .agregar-productos {
+        grid-template-columns: minmax(0, 1fr) 90px;
+        grid-template-areas:
+            "etiqueta-producto etiqueta-cantidad"
+            "producto cantidad"
+            "agregar agregar";
+    }
+
+    .pie-modal {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .pie-modal button {
+        width: 100%;
+    }
+
+}
+
+/* Impresión del comprobante */
+
+@media print {
+
+    body > .barra-lateral,
+    body > .estructura-principal {
+        display: none !important;
+    }
+
+    #contenedor-modales > dialog:not(#comprobante-pedido) {
+        display: none !important;
+    }
+
+    #comprobante-pedido[open] {
+        position: static;
+        display: block;
+        width: 100%;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    #comprobante-pedido .encabezado-modal,
+    #comprobante-pedido .pie-modal {
+        display: none;
+    }
+
+    #comprobante-pedido .contenido-modal {
+        padding: 0;
+    }
+
+    #comprobante-pedido .total-comprobante {
+        background-color: transparent;
+        color: #000000;
+    }
+
+}

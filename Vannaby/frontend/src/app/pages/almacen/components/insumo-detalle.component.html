@@ -1,0 +1,26 @@
+<button type="button" class="link-back" (click)="volver.emit()">
+  <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a almacén
+</button>
+
+<article class="card formulario-contenedor" id="vista-detalle">
+  <div class="card-body p-4 zona-datos-almacen">
+    <div class="insumo-head">
+      <h2 style="margin:0">{{ insumo().nombre }}</h2>
+      <span [class]="'badge ' + estilosEstado[insumo().estado]">{{ insumo().estado }}</span>
+    </div>
+
+    <dl>
+      <div><dt>Nombre</dt><dd>{{ insumo().nombre }}</dd></div>
+      <div><dt>Categoría</dt><dd>{{ insumo().categoria }}</dd></div>
+      <div><dt>Existencia actual</dt><dd>{{ insumo().existencia }} {{ insumo().unidad }}</dd></div>
+      <div><dt>Stock mínimo</dt><dd>{{ insumo().minimo }} {{ insumo().unidad }}</dd></div>
+      <div><dt>Fecha de caducidad</dt><dd>{{ formatearFecha(insumo().caducidad) }}</dd></div>
+      <div><dt>Costo por unidad</dt><dd>{{ insumo().costo | moneda }} / {{ insumo().unidad }}</dd></div>
+    </dl>
+
+    <div class="form-foot">
+      <button type="button" class="btn btn-light" (click)="volver.emit()">Volver</button>
+      <button type="button" class="btn btn-primary" (click)="editar.emit()">Editar insumo</button>
+    </div>
+  </div>
+</article>

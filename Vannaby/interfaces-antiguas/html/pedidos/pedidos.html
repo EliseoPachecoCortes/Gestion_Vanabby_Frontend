@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedidos | Repostería Vanabby</title>
+
+    <link rel="stylesheet" href="../../css/compartido/estructura.css">
+    <link rel="stylesheet" href="../../css/pedidos/pedidos.css">
+    <link rel="stylesheet" href="../../css/pedidos/modales.css">
+</head>
+
+<body class="pagina-sistema">
+
+    <aside class="barra-lateral" aria-label="Barra lateral">
+
+        <a href="../inicio/inicio.html" class="marca">
+            <strong>VANABBY</strong>
+            <small>Repostería</small>
+        </a>
+
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+            <a href="../inicio/inicio.html" class="enlace-inicio">
+                <span class="icono-navegacion" aria-hidden="true">⌂</span>
+                <span>Inicio</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <header class="barra-superior">
+
+            <section class="perfil-usuario" aria-label="Sesión actual">
+
+                <span class="icono-perfil" aria-hidden="true">◉</span>
+
+                <p class="datos-usuario">
+                    <strong id="nombre-usuario-actual">Usuario</strong>
+                    <small id="rol-usuario-actual">Sin identificar</small>
+                </p>
+
+            </section>
+
+            <time id="fecha-actual" class="fecha-actual"></time>
+
+            <button
+                type="button"
+                id="cerrar-sesion"
+                class="cerrar-sesion"
+                aria-label="Cerrar sesión"
+            >
+                <span aria-hidden="true">⇥</span>
+            </button>
+
+        </header>
+
+        <main class="contenido-principal">
+
+            <!-- Encabezado del módulo -->
+            <section class="encabezado-pedidos" aria-labelledby="titulo-pedidos">
+
+                <header>
+                    <h1 id="titulo-pedidos">Panel de Control de Pedidos</h1>
+                    <p>Administración de pedidos de la repostería</p>
+                </header>
+
+                <button
+                    type="button"
+                    id="boton-registrar-pedido"
+                    class="boton-registrar-pedido"
+                >
+                    <span aria-hidden="true">＋</span>
+                    Registrar pedido
+                </button>
+
+            </section>
+
+            <!-- Listado de pedidos -->
+            <section class="seccion-pedidos" aria-labelledby="titulo-listado">
+
+                <header class="encabezado-listado">
+
+                    <h2 id="titulo-listado">
+                        Pedidos
+                        <span id="contador-pedidos" class="contador-pedidos">0</span>
+                    </h2>
+
+                    <label class="filtro-pedidos" for="filtro-estado">
+                        <span class="titulo-oculto">Filtrar pedidos por estado</span>
+
+                        <select id="filtro-estado" name="estado">
+                            <option value="">Todos los estados</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En preparación">En preparación</option>
+                            <option value="En reparto">En reparto</option>
+                            <option value="Entregado">Entregado</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </label>
+
+                </header>
+
+                <div class="contenedor-tabla">
+
+                    <table class="tabla-pedidos">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Pedido y cliente</th>
+                                <th scope="col">Fecha y modalidad</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Prioridad</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cuerpo-tabla-pedidos">
+                            <tr>
+                                <td colspan="6" class="mensaje-tabla-vacia">
+                                    No hay pedidos disponibles.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <footer class="pie-tabla">
+                    <p id="informacion-pedidos" aria-live="polite">
+                        Mostrando 0 pedidos
+                    </p>
+                </footer>
+
+            </section>
+
+        </main>
+
+        <footer class="pie-pagina">
+            <small>Repostería Vanabby - Sistema de Gestión</small>
+        </footer>
+
+    </div>
+
+    <!-- Modales independientes -->
+    <div id="contenedor-modales"></div>
+
+    <script src="../../js/compartido/estructura.js" defer></script>
+    <script src="../../js/pedidos/pedidos.js" defer></script>
+
+</body>
+
+</html>

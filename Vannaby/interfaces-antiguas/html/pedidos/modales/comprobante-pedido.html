@@ -1,0 +1,161 @@
+
+<dialog
+    id="comprobante-pedido"
+    class="modal-pedidos"
+    aria-labelledby="titulo-comprobante-pedido"
+>
+    <article class="contenido-comprobante">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-comprobante-pedido">
+                Comprobante de pedido
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="comprobante-pedido"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <!-- Identificación del comprobante -->
+            <header class="encabezado-comprobante">
+
+                <h3>VANABBY</h3>
+                <p>Repostería</p>
+
+                <p>
+                    Pedido:
+                    <strong id="comprobante-identificador">—</strong>
+                </p>
+
+                <p>
+                    Fecha:
+                    <span id="comprobante-fecha">—</span>
+                </p>
+
+                <p>
+                    Hora:
+                    <span id="comprobante-hora">—</span>
+                </p>
+
+            </header>
+
+            <!-- Datos del cliente -->
+            <section
+                class="seccion-comprobante"
+                aria-labelledby="titulo-datos-cliente"
+            >
+
+                <h4 id="titulo-datos-cliente">
+                    Información del cliente
+                </h4>
+
+                <dl class="datos-comprobante">
+
+                    <dt>Cliente:</dt>
+                    <dd id="comprobante-cliente">—</dd>
+
+                    <dt>Teléfono:</dt>
+                    <dd id="comprobante-telefono">—</dd>
+
+                    <dt>Dirección:</dt>
+                    <dd id="comprobante-direccion">—</dd>
+
+                    <dt>Modalidad:</dt>
+                    <dd id="comprobante-modalidad">—</dd>
+
+                </dl>
+
+            </section>
+
+            <!-- Productos del pedido -->
+            <section
+                class="seccion-comprobante"
+                aria-labelledby="titulo-productos-comprobante"
+            >
+
+                <h4 id="titulo-productos-comprobante">
+                    Productos del pedido
+                </h4>
+
+                <div class="contenedor-tabla-comprobante">
+
+                    <table class="tabla-comprobante">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Descripción</th>
+                                <th scope="col">Importe</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productos-comprobante">
+                            <tr>
+                                <td colspan="3" class="mensaje-tabla-vacia">
+                                    No hay productos disponibles.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Importes del pedido -->
+            <section
+                class="resumen-comprobante"
+                aria-label="Importes del pedido"
+            >
+
+                <p>
+                    <span>Subtotal:</span>
+                    <output id="comprobante-subtotal">—</output>
+                </p>
+
+                <p>
+                    <span>Envío:</span>
+                    <output id="comprobante-envio">—</output>
+                </p>
+
+                <p class="total-comprobante">
+                    <strong>Total MXN:</strong>
+                    <output id="comprobante-total">—</output>
+                </p>
+
+            </section>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-secundario"
+                data-cerrar-modal="comprobante-pedido"
+            >
+                Cerrar
+            </button>
+
+            <button
+                type="button"
+                id="imprimir-comprobante"
+                class="boton-imprimir"
+            >
+                Imprimir comprobante
+            </button>
+
+        </footer>
+
+    </article>
+</dialog>

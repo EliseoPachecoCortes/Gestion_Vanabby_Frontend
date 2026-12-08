@@ -1,0 +1,203 @@
+<dialog
+  #formularioDialogo
+  class="modal-producto"
+  [attr.aria-labelledby]="modoEdicion() ? 'titulo-editar-producto' : 'titulo-registrar-producto'"
+  (close)="cerrarFormulario()"
+>
+  <form class="formulario-producto" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <header class="encabezado-modal">
+      <h2 [id]="modoEdicion() ? 'titulo-editar-producto' : 'titulo-registrar-producto'">
+        {{ modoEdicion() ? 'Editar Producto' : 'Registrar Producto' }}
+      </h2>
+      <button type="button" class="boton-cerrar-modal" aria-label="Cerrar ventana" (click)="cerrarFormulario()">
+        &times;
+      </button>
+    </header>
+
+    <section class="contenido-modal" aria-label="Datos del producto">
+      <fieldset class="grupo-formulario">
+        <legend>Información general</legend>
+        <section class="campos-formulario">
+          <label for="producto-sku">SKU</label>
+          <input id="producto-sku" name="sku" type="text" class="campo-formulario" maxlength="30"
+            formControlName="sku" required>
+
+          <label for="producto-nombre">Nombre del producto</label>
+          <input id="producto-nombre" name="nombre" type="text" class="campo-formulario" maxlength="150"
+            formControlName="nombre" required>
+
+          <label for="producto-descripcion">Descripción</label>
+          <textarea id="producto-descripcion" name="descripcion" class="campo-formulario" rows="4"
+            maxlength="500" formControlName="descripcion" required></textarea>
+
+          <label for="producto-categoria">Categoría</label>
+          <select id="producto-categoria" name="categoria_id" class="campo-formulario" formControlName="categoria_id" required>
+            <option value="">Selecciona una categoría</option>
+            @for (categoria of categorias(); track categoria.categoria_id) {
+              <option [value]="categoria.categoria_id">{{ categoria.nombre_categoria }}</option>
+            }
+          </select>
+
+          <label for="producto-precio">Precio base (MXN)</label>
+          <input id="producto-precio" name="precio" type="text" inputmode="decimal" class="campo-formulario"
+            placeholder="0.00" formControlName="precio" required>
+
+          <label for="producto-tiempo-preparacion">Tiempo de preparación (minutos)</label>
+          <input id="producto-tiempo-preparacion" name="tiempo_preparacion_min" type="text"
+            class="campo-formulario" inputmode="numeric" placeholder="0" formControlName="tiempo_preparacion_min" required>
+        </section>
+      </fieldset>
+
+      <fieldset class="grupo-formulario">
+        <legend>{{ modoEdicion() ? 'Inventario del producto' : 'Inventario inicial' }}</legend>
+        <section class="campos-formulario">
+          <label for="producto-cantidad">Stock disponible</label>
+          <input id="producto-cantidad" name="stock_disponible" type="text" class="campo-formulario"
+            inputmode="numeric" formControlName="stock_disponible" required>
+
+          <label for="producto-stock-minimo">Stock mínimo</label>
+          <input id="producto-stock-minimo" name="stock_minimo" type="text" class="campo-formulario"
+            inputmode="numeric" formControlName="stock_minimo" required>
+        </section>
+      </fieldset>
+
+      <fieldset class="grupo-formulario">
+        <legend>Imagen del producto</legend>
+
+        <figure class="figura-edicion" [hidden]="!modoEdicion() || !imagenActual()">
+          <img class="imagen-editar" [src]="imagenActual()" [alt]="'Imagen actual de ' + (producto()?.nombre || 'producto')">
+          <figcaption>Imagen actual</figcaption>
+        </figure>
+
+        <label for="registrar-imagen" [hidden]="modoEdicion()">Seleccionar imagen</label>
+        <input #imagenRegistro id="registrar-imagen" name="imagen-registro" type="file" class="campo-formulario"
+          accept="image/png,image/jpeg,image/webp" [hidden]="modoEdicion()"
+          [disabled]="enviando()" (change)="seleccionarImagen($event, false)">
+
+        <label for="editar-foto" [hidden]="!modoEdicion()">Cambiar imagen</label>
+        <input #imagenEdicion id="editar-foto" name="imagen-edicion" type="file" class="campo-formulario"
+          accept="image/png,image/jpeg,image/webp" [hidden]="!modoEdicion()"
+          [disabled]="enviando()" (change)="seleccionarImagen($event, true)">
+        <small class="ayuda-formulario" [hidden]="!modoEdicion()">
+          Si no seleccionas otra imagen, se conservará la actual.
+        </small>
+      </fieldset>
+
+      @if (mensajeFormulario()) {
+        <p class="mensaje-operacion" role="alert">{{ mensajeFormulario() }}</p>
+      }
+    </section>
+
+    <footer class="pie-modal">
+      @if (modoEdicion()) {
+        <button type="button" class="boton-eliminar" (click)="eliminarDesdeEdicion()">Eliminar producto</button>
+      } @else {
+        <button type="button" class="boton-limpiar" (click)="limpiarFormulario()">Limpiar formulario</button>
+      }
+      <button type="button" class="boton-cancelar" (click)="cerrarFormulario()">Cancelar</button>
+      <button type="submit" class="boton-principal" [disabled]="enviando()">
+        {{ modoEdicion() ? 'Guardar cambios' : 'Guardar producto' }}
+      </button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog #detalleDialogo class="modal-producto" aria-labelledby="titulo-detalle-producto">
+  @if (producto(); as productoSeleccionado) {
+    <article class="contenido-detalle">
+      <header class="encabezado-modal">
+        <h2 id="titulo-detalle-producto">Detalle del Producto</h2>
+        <button type="button" class="boton-cerrar-modal" aria-label="Cerrar ventana" (click)="cerrarDetalle()">
+          &times;
+        </button>
+      </header>
+
+      <section class="contenido-modal">
+        <section class="resumen-producto" aria-labelledby="detalle-nombre">
+          <figure class="figura-producto">
+            @if (productoSeleccionado.imagen) {
+              <img class="imagen-detalle" [src]="productoSeleccionado.imagen"
+                [alt]="'Imagen de ' + (productoSeleccionado.nombre || 'producto')">
+            }
+            <figcaption>
+              <h3 id="detalle-nombre">{{ texto(productoSeleccionado.nombre) }}</h3>
+              <span>{{ categoria(productoSeleccionado) }}</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="seccion-detalle" aria-labelledby="titulo-informacion-general">
+          <h3 id="titulo-informacion-general">Información general</h3>
+          <dl class="lista-detalles">
+            <dt>ID del producto:</dt><dd>{{ productoSeleccionado.producto_id }}</dd>
+            <dt>SKU:</dt><dd>{{ texto(productoSeleccionado.sku) }}</dd>
+            <dt>Descripción:</dt><dd>{{ texto(productoSeleccionado.descripcion) }}</dd>
+            <dt>Tiempo de preparación:</dt>
+            <dd>{{ productoSeleccionado.tiempo_preparacion_min == null
+              ? 'No especificado' : productoSeleccionado.tiempo_preparacion_min + ' minutos' }}</dd>
+            <dt>Fecha de registro:</dt>
+            <dd><time [attr.datetime]="productoSeleccionado.creado_en || null">{{ texto(productoSeleccionado.creado_en) }}</time></dd>
+          </dl>
+        </section>
+
+        <section class="seccion-detalle" aria-labelledby="titulo-informacion-comercial">
+          <h3 id="titulo-informacion-comercial">Información comercial</h3>
+          <dl class="lista-detalles">
+            <dt>Precio (MXN):</dt><dd class="precio-destacado">{{ moneda(productoSeleccionado.precio) }}</dd>
+          </dl>
+        </section>
+
+        <section class="seccion-detalle" aria-labelledby="titulo-inventario-producto">
+          <h3 id="titulo-inventario-producto">Inventario del producto</h3>
+          <dl class="lista-detalles">
+            <dt>Stock disponible:</dt><dd>{{ texto(inventario(productoSeleccionado, 'stock_disponible')) }}</dd>
+            <dt>Stock mínimo:</dt><dd>{{ texto(inventario(productoSeleccionado, 'stock_minimo')) }}</dd>
+            <dt>Última actualización:</dt>
+            <dd><time [attr.datetime]="inventario(productoSeleccionado, 'actualizado_en') || null">
+              {{ texto(inventario(productoSeleccionado, 'actualizado_en')) }}
+            </time></dd>
+          </dl>
+        </section>
+      </section>
+
+      <footer class="pie-modal">
+        <button type="button" class="boton-cancelar" (click)="cerrarDetalle()">Cerrar</button>
+        <button type="button" class="boton-secundario" (click)="editarDesdeDetalle()">Editar producto</button>
+      </footer>
+    </article>
+  }
+</dialog>
+
+<dialog
+  #eliminarDialogo
+  class="modal-producto modal-confirmacion"
+  aria-labelledby="titulo-eliminar-producto"
+  aria-describedby="descripcion-eliminar-producto"
+>
+  @if (producto(); as productoSeleccionado) {
+    <section class="contenido-confirmacion">
+      <header class="encabezado-modal">
+        <h2 id="titulo-eliminar-producto">Confirmar eliminación</h2>
+        <button type="button" class="boton-cerrar-modal" aria-label="Cerrar ventana" (click)="cerrarEliminacion()">
+          &times;
+        </button>
+      </header>
+      <section class="contenido-modal">
+        <span class="icono-eliminar" aria-hidden="true">&#9888;</span>
+        <h3 class="pregunta-confirmacion">¿Eliminar «{{ texto(productoSeleccionado.nombre) }}»?</h3>
+        <p id="descripcion-eliminar-producto">Confirma que deseas retirar este producto del catálogo de Vanabby.</p>
+        <p class="aviso-eliminacion">
+          Esta operación puede afectar la disponibilidad del producto para ventas y pedidos.
+        </p>
+        @if (mensajeEliminacion()) {
+          <p class="mensaje-operacion" role="status" aria-live="polite">{{ mensajeEliminacion() }}</p>
+        }
+      </section>
+      <footer class="pie-modal">
+        <button type="button" class="boton-cancelar" (click)="cerrarEliminacion()">Cancelar</button>
+        <button type="button" class="boton-confirmar-eliminacion" [disabled]="eliminando()"
+          (click)="confirmarEliminacion()">Eliminar producto</button>
+      </footer>
+    </section>
+  }
+</dialog>

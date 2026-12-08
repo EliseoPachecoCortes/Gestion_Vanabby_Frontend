@@ -1,0 +1,88 @@
+
+<section
+    id="vista-detalle"
+    class="vista-almacen"
+    aria-labelledby="titulo-detalle"
+    hidden
+>
+    <header class="encabezado-pagina">
+
+        <button
+            type="button"
+            class="boton-volver"
+            data-vista="listado"
+        >
+            ← Volver a almacén
+        </button>
+
+        <h1 id="titulo-detalle">Detalles del insumo</h1>
+
+        <p>Información del producto almacenado.</p>
+
+    </header>
+
+    <article class="tarjeta-detalle">
+
+        <header class="encabezado-tarjeta">
+
+            <h2 id="detalle-nombre">Nombre del insumo</h2>
+
+            <span
+                id="detalle-estado"
+                class="etiqueta-estado"
+            ></span>
+
+        </header>
+
+        <dl class="datos-detalle">
+
+            <div>
+                <dt>Nombre</dt>
+                <dd id="detalle-nombre-campo">—</dd>
+            </div>
+
+            <div>
+                <dt>Categoría</dt>
+                <dd id="detalle-categoria">—</dd>
+            </div>
+
+            <div>
+                <dt>Existencia actual</dt>
+                <dd id="detalle-existencia">—</dd>
+            </div>
+
+            <div>
+                <dt>Stock mínimo</dt>
+                <dd id="detalle-minimo">—</dd>
+            </div>
+
+            <div>
+                <dt>Fecha de caducidad</dt>
+                <dd id="detalle-caducidad">—</dd>
+            </div>
+
+        </dl>
+
+        <footer class="pie-tarjeta">
+
+            <button
+                type="button"
+                class="boton-secundario"
+                data-vista="listado"
+            >
+                Volver
+            </button>
+
+            <button
+                type="button"
+                class="boton-principal"
+                data-vista="editar"
+            >
+                Editar insumo
+            </button>
+
+        </footer>
+
+    </article>
+
+</section>

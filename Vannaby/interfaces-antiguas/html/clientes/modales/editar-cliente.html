@@ -1,0 +1,341 @@
+
+<dialog
+    id="editar-cliente"
+    class="modal-cliente"
+    aria-labelledby="titulo-editar-cliente"
+>
+    <form
+        id="formulario-editar-cliente"
+        class="formulario-cliente"
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="hidden"
+            id="editar-id"
+            name="id"
+        >
+
+        <input
+            type="hidden"
+            id="editar-tipo"
+            name="tipo"
+        >
+
+        <header class="encabezado-modal">
+
+            <section class="titulo-modal">
+
+                <h2 id="titulo-editar-cliente">
+                    Editar cliente
+                </h2>
+
+                <p>
+                    Modificación de datos personales, fiscales
+                    y comprobante de domicilio.
+                </p>
+
+            </section>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="editar-cliente"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal" aria-label="Datos del cliente">
+
+            <!-- Identificación -->
+            <section
+                class="seccion-formulario"
+                aria-labelledby="titulo-identificacion-cliente"
+            >
+
+                <h3 id="titulo-identificacion-cliente">
+                    Identificación del cliente
+                </h3>
+
+                <dl class="datos-cliente">
+
+                    <dt>ID:</dt>
+                    <dd id="editar-identificador"></dd>
+
+                    <dt>Tipo de persona:</dt>
+                    <dd id="editar-tipo-descripcion"></dd>
+
+                    <dt>Fecha de registro:</dt>
+                    <dd>
+                        <time id="editar-fecha-registro"></time>
+                    </dd>
+
+                </dl>
+
+            </section>
+
+            <!-- Información general -->
+            <section
+                class="seccion-formulario"
+                aria-labelledby="titulo-informacion-cliente"
+            >
+
+                <h3 id="titulo-informacion-cliente">
+                    Información general
+                </h3>
+
+                <!-- Persona física -->
+                <fieldset
+                    id="editar-campos-pf"
+                    class="grupo-formulario"
+                    disabled
+                    hidden
+                >
+
+                    <legend>Datos de persona física</legend>
+
+                    <section class="campos-formulario">
+
+                        <label for="editar-nombre">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editar-nombre"
+                            name="nombre"
+                            class="campo-formulario"
+                            maxlength="80"
+                            required
+                        >
+
+                        <label for="editar-apellido-paterno">
+                            Apellido paterno
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editar-apellido-paterno"
+                            name="apellido_paterno"
+                            class="campo-formulario"
+                            maxlength="80"
+                            required
+                        >
+
+                        <label for="editar-apellido-materno">
+                            Apellido materno
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editar-apellido-materno"
+                            name="apellido_materno"
+                            class="campo-formulario"
+                            maxlength="80"
+                        >
+
+                        <label for="editar-nombre-comercial">
+                            Nombre comercial
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editar-nombre-comercial"
+                            name="nombre_comercial"
+                            class="campo-formulario"
+                            maxlength="120"
+                        >
+
+                    </section>
+
+                </fieldset>
+
+                <!-- Persona moral -->
+                <fieldset
+                    id="editar-campos-pm"
+                    class="grupo-formulario"
+                    disabled
+                    hidden
+                >
+
+                    <legend>Datos de persona moral</legend>
+
+                    <section class="campos-formulario">
+
+                        <label for="editar-razon-social">
+                            Razón social
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editar-razon-social"
+                            name="razon_social"
+                            class="campo-formulario"
+                            maxlength="180"
+                            required
+                        >
+
+                    </section>
+
+                </fieldset>
+
+                <!-- Datos fiscales y contacto -->
+                <fieldset class="grupo-formulario">
+
+                    <legend>Información fiscal y contacto</legend>
+
+                    <section class="campos-formulario">
+
+                        <label for="editar-rfc">
+                            RFC
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editar-rfc"
+                            name="rfc"
+                            class="campo-formulario"
+                            minlength="12"
+                            maxlength="13"
+                            pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}"
+                            autocapitalize="characters"
+                            required
+                        >
+
+                        <label for="editar-telefono">
+                            Teléfono de contacto
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="editar-telefono"
+                            name="telefono"
+                            class="campo-formulario"
+                            inputmode="numeric"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+
+                    </section>
+
+                </fieldset>
+
+            </section>
+
+            <!-- Domicilio -->
+            <section
+                class="seccion-formulario"
+                aria-labelledby="titulo-domicilio-cliente"
+            >
+
+                <h3 id="titulo-domicilio-cliente">
+                    Domicilio registrado
+                </h3>
+
+                <p
+                    id="editar-domicilio"
+                    class="domicilio-registrado"
+                ></p>
+
+            </section>
+
+            <!-- Comprobante -->
+            <section
+                class="seccion-formulario"
+                aria-labelledby="titulo-comprobante-cliente"
+            >
+
+                <h3 id="titulo-comprobante-cliente">
+                    Comprobante de domicilio
+                </h3>
+
+                <fieldset class="grupo-formulario">
+
+                    <legend>Expediente actual</legend>
+
+                    <p id="editar-archivo-actual" class="nombre-archivo">
+                        Sin comprobante registrado
+                    </p>
+
+                    <a
+                        id="editar-enlace-pdf"
+                        class="enlace-documento"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden
+                    >
+                        Ver comprobante actual
+                    </a>
+
+                </fieldset>
+
+                <fieldset class="grupo-formulario">
+
+                    <legend>Sustituir comprobante</legend>
+
+                    <label for="editar-pdf" class="zona-archivo">
+                        Seleccionar nuevo PDF
+                    </label>
+
+                    <input
+                        type="file"
+                        id="editar-pdf"
+                        name="comprobante_domicilio"
+                        class="campo-archivo"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <p
+                        id="editar-nombre-archivo"
+                        class="nombre-archivo"
+                        aria-live="polite"
+                    >
+                        Ningún archivo seleccionado
+                    </p>
+
+                    <p class="ayuda-formulario">
+                        Si no seleccionas otro documento,
+                        se conservará el comprobante actual.
+                    </p>
+
+                </fieldset>
+
+            </section>
+
+            <p
+                id="mensaje-editar-cliente"
+                class="mensaje-operacion"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="editar-cliente"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                id="guardar-cambios-cliente"
+                class="boton-principal"
+            >
+                Guardar cambios
+            </button>
+
+        </footer>
+
+    </form>
+</dialog>

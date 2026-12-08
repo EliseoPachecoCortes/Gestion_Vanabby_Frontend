@@ -1,0 +1,405 @@
+
+/* Contenido principal */
+
+.contenido-principal {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px 32px 50px;
+}
+
+.bienvenida {
+    padding: 20px 24px;
+    border-radius: 12px;
+    background-color: #eee7f9;
+}
+
+.bienvenida h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.bienvenida p {
+    margin: 0;
+    color: #655b70;
+    font-size: 14px;
+}
+
+/* Encabezado de Compras */
+
+.seccion-compras {
+    margin-top: 26px;
+}
+
+.encabezado-compras {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.encabezado-compras h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.acciones-proveedores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.boton-principal,
+.boton-secundario {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-principal {
+    border: 1px solid #673ab7;
+    background-color: #673ab7;
+    color: #ffffff;
+}
+
+.boton-principal:hover:not(:disabled) {
+    background-color: #552d9f;
+}
+
+.boton-secundario {
+    border: 1px solid #dedbe3;
+    background-color: #ffffff;
+    color: #4b4355;
+}
+
+.boton-secundario:hover {
+    background-color: #eee7f9;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Paneles */
+
+.compras-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.panel-insumos,
+.panel-orden {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 14px;
+}
+
+.panel-insumos {
+    border-color: #d6e3f5;
+    background-color: #eaf1fb;
+}
+
+.panel-orden {
+    border-color: #f3d5dc;
+    background-color: #fbeaee;
+}
+
+.encabezado-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.encabezado-panel h3 {
+    margin: 0;
+    color: #302b38;
+    font-size: 17px;
+}
+
+.encabezado-panel span {
+    color: #77717e;
+    font-size: 12px;
+}
+
+/* Buscador y campos */
+
+.campo-busqueda,
+.campo-formulario {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #dedbe3;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #302b38;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.campo-busqueda {
+    margin-bottom: 16px;
+}
+
+.campo-busqueda:focus,
+.campo-formulario:focus {
+    outline: 2px solid #673ab7;
+    outline-offset: 1px;
+}
+
+.panel-orden label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Lista de insumos */
+
+.lista-insumos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tarjeta-insumo {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e3e1e9;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.tarjeta-insumo header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nombre-insumo {
+    margin: 0;
+    font-size: 14px;
+}
+
+.stock-insumo {
+    color: #21865a;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.precio-insumo {
+    margin: 0;
+    color: #77717e;
+    font-size: 13px;
+}
+
+.boton-agregar {
+    align-self: flex-end;
+    margin-top: auto;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #d9f2e3;
+    color: #21865a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-agregar:hover {
+    background-color: #c4ead3;
+}
+
+/* Orden de compra */
+
+.lista-orden {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tarjeta-orden {
+    padding: 14px;
+    border: 1px solid #e8dfe4;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.tarjeta-orden header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tarjeta-orden h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.boton-quitar {
+    border: none;
+    background: transparent;
+    color: #b45c48;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.subtotal-insumo {
+    margin: 10px 0;
+    color: #77717e;
+    font-size: 13px;
+}
+
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.controles-cantidad button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background-color: #eee7f9;
+    color: #673ab7;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cantidad-insumo {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Resumen */
+
+.resumen-orden {
+    margin: 20px 0;
+    padding-top: 16px;
+    border-top: 1px solid #e8d4dc;
+}
+
+.resumen-orden p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.resumen-orden strong {
+    color: #673ab7;
+    font-size: 22px;
+}
+
+.resumen-orden small {
+    color: #77717e;
+}
+
+#registrar-compra {
+    width: 100%;
+}
+
+/* Mensajes y pie */
+
+.estado-vacio {
+    margin: 16px 0;
+    padding: 20px 12px;
+    color: #77717e;
+    font-size: 13px;
+    text-align: center;
+}
+
+.estado-vacio[hidden],
+.mensaje-operacion[hidden] {
+    display: none;
+}
+
+.pie-panel {
+    margin-top: 18px;
+    border-top: 1px solid #d6e3f5;
+}
+
+.pie-panel p {
+    margin: 14px 0 0;
+    color: #77717e;
+    font-size: 12px;
+}
+
+.mensaje-operacion {
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #65518e;
+    font-size: 13px;
+}
+
+.titulo-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Diseño responsivo */
+
+@media (max-width: 1050px) {
+    .compras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .contenido-principal {
+        padding: 18px 14px 35px;
+    }
+
+    .encabezado-compras {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lista-insumos {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-insumos,
+    .panel-orden {
+        padding: 15px;
+    }
+
+    .acciones-proveedores {
+        width: 100%;
+    }
+
+    .acciones-proveedores button {
+        flex: 1;
+    }
+}

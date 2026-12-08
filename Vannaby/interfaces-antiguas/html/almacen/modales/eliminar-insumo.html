@@ -1,0 +1,66 @@
+
+<dialog
+    id="eliminar-insumo"
+    class="modal-almacen"
+    aria-labelledby="titulo-eliminar-insumo"
+    aria-describedby="descripcion-eliminar-insumo"
+>
+    <article class="contenido-confirmacion">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-eliminar-insumo">
+                Eliminar insumo
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="eliminar-insumo"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <p id="descripcion-eliminar-insumo">
+                ¿Estás seguro de que deseas eliminar este insumo?
+            </p>
+
+            <p
+                id="eliminar-nombre"
+                class="nombre-confirmacion"
+            ></p>
+
+            <p class="advertencia-eliminacion">
+                Esta acción no se puede deshacer.
+            </p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-secundario"
+                data-cerrar-modal="eliminar-insumo"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="confirmar-eliminar-insumo"
+                class="boton-eliminar"
+            >
+                Eliminar
+            </button>
+
+        </footer>
+
+    </article>
+</dialog>
+

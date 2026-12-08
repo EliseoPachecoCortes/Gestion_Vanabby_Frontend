@@ -1,0 +1,195 @@
+@if (modalActivo(); as modal) {
+  <section class="modal-pagos" role="dialog" aria-modal="true" [attr.aria-labelledby]="'titulo-' + modal">
+    @switch (modal) {
+      @case ('exportar') {
+        <div class="contenido-modal">
+          <header class="encabezado-modal">
+            <h2 id="titulo-exportar">Exportar reporte</h2>
+            <button type="button" class="cerrar-modal" aria-label="Cerrar" (click)="cerrar()">&times;</button>
+          </header>
+          <form [formGroup]="formularioExportacion" (ngSubmit)="exportar()">
+            <div class="cuerpo-modal">
+              <p>Elige el periodo, formato y datos de tu reporte.</p>
+              <fieldset class="grupo-formulario">
+                <legend>Periodo del reporte</legend>
+                <div class="campos-fecha">
+                  <div class="campo-formulario">
+                    <label for="exportar-desde">Desde</label>
+                    <input id="exportar-desde" name="fecha_desde" type="date" formControlName="fecha_desde" required>
+                  </div>
+                  <div class="campo-formulario">
+                    <label for="exportar-hasta">Hasta</label>
+                    <input id="exportar-hasta" name="fecha_hasta" type="date" formControlName="fecha_hasta" required>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="grupo-formulario">
+                <legend>Formato</legend>
+                <div class="opciones-formato">
+                  <label><input type="radio" name="formato_exportacion" value="pdf"
+                    formControlName="formato_exportacion"> PDF</label>
+                  <label><input type="radio" name="formato_exportacion" value="xlsx"
+                    formControlName="formato_exportacion"> Excel (XLSX)</label>
+                  <label><input type="radio" name="formato_exportacion" value="csv"
+                    formControlName="formato_exportacion"> CSV</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="grupo-formulario">
+                <legend>Datos a incluir</legend>
+                <div class="opciones-exportacion">
+                  <label><input type="checkbox" name="datos" value="cliente" formControlName="cliente">
+                    Información del cliente</label>
+                  <label><input type="checkbox" name="datos" value="estado_venta" formControlName="estado_venta">
+                    Estado de la venta</label>
+                  <label><input type="checkbox" name="datos" value="pedido" formControlName="pedido">
+                    Detalles del pedido</label>
+                  <label><input type="checkbox" name="datos" value="monto" formControlName="monto">
+                    Monto de transacción</label>
+                  <label><input type="checkbox" name="datos" value="fecha" formControlName="fecha">
+                    Fecha y hora</label>
+                  <label><input type="checkbox" name="datos" value="indicadores" formControlName="indicadores">
+                    Resumen de indicadores</label>
+                  <label><input type="checkbox" name="datos" value="metodo_pago" formControlName="metodo_pago">
+                    Método de pago</label>
+                </div>
+              </fieldset>
+              @if (mensajeExportacion()) {
+                <p class="mensaje-operacion" role="status">{{ mensajeExportacion() }}</p>
+              }
+            </div>
+            <footer class="pie-modal">
+              <button type="button" class="boton-secundario" (click)="cerrar()">Cancelar</button>
+              <button type="submit" class="boton-principal">Exportar</button>
+            </footer>
+          </form>
+        </div>
+      }
+
+      @case ('factura') {
+        <article class="contenido-modal">
+          <header class="encabezado-modal">
+            <h2 id="titulo-factura">Descargar Factura CFDI</h2>
+            <button type="button" class="cerrar-modal" aria-label="Cerrar" (click)="cerrar()">&times;</button>
+          </header>
+          <div class="cuerpo-modal">
+            <p>Consulta la información de facturación y descarga los documentos disponibles.</p>
+            <section class="informacion-factura" aria-label="Datos fiscales">
+              <dl class="detalle-factura">
+                <div><dt>RFC</dt><dd>—</dd></div>
+                <div><dt>Nombre o razón social</dt><dd>—</dd></div>
+                <div><dt>Folio fiscal (UUID)</dt><dd>—</dd></div>
+              </dl>
+            </section>
+            <section class="descargas-factura" aria-label="Documentos">
+              <button type="button" class="tarjeta-descarga" disabled>
+                <strong>Descargar PDF</strong><small>Documento de factura</small>
+              </button>
+              <button type="button" class="tarjeta-descarga" disabled>
+                <strong>Descargar XML</strong><small>Comprobante fiscal</small>
+              </button>
+            </section>
+            <p class="mensaje-operacion" role="status">No hay documentos fiscales disponibles.</p>
+          </div>
+          <footer class="pie-modal">
+            <button type="button" class="boton-secundario" (click)="cerrar()">Cerrar</button>
+            <button type="button" class="boton-principal" (click)="cerrar()">Hecho</button>
+          </footer>
+        </article>
+      }
+
+      @case ('reporte') {
+        <article class="contenido-modal">
+          <header class="encabezado-modal">
+            <h2 id="titulo-reporte">Reporte Z — Corte de Caja</h2>
+            <button type="button" class="cerrar-modal" aria-label="Cerrar" (click)="cerrar()">&times;</button>
+          </header>
+          <div class="cuerpo-modal">
+            <div class="fondo-ticket">
+              <article class="ticket ticket-reporte" aria-label="Reporte de corte de caja">
+                <header class="encabezado-ticket"><h3>VANABBY</h3><p>Repostería</p>
+                  <strong>REPORTE Z — CORTE DE CAJA</strong></header>
+                <hr>
+                <dl class="datos-ticket">
+                  <div><dt>Fecha</dt><dd>—</dd></div><div><dt>Hora</dt><dd>—</dd></div>
+                  <div><dt>Cajero</dt><dd>—</dd></div><div><dt>Turno</dt><dd>—</dd></div>
+                </dl>
+                <hr>
+                <section class="seccion-ticket"><h4>=== FONDO DE CAJA ===</h4><p class="importe-ticket">—</p></section>
+                <hr>
+                <section class="seccion-ticket"><h4>=== RESUMEN DE VENTAS ===</h4><dl class="lista-resumen"></dl></section>
+                <hr>
+                <dl class="lista-resumen resumen-ticket">
+                  <div class="total-ticket"><dt>Total recibido</dt><dd>—</dd></div>
+                  <div><dt>Efectivo esperado</dt><dd>—</dd></div>
+                  <div><dt>Efectivo contado</dt><dd>—</dd></div>
+                  <div><dt>Diferencia</dt><dd>—</dd></div>
+                </dl>
+              </article>
+            </div>
+          </div>
+          <footer class="pie-modal">
+            <button type="button" class="boton-secundario" (click)="cerrar()">Cerrar</button>
+            <button type="button" class="boton-principal" (click)="generarReporte()">Imprimir ticket Z</button>
+          </footer>
+        </article>
+      }
+
+      @case ('ticket') {
+        <article class="contenido-modal contenido-modal-amplio">
+          <header class="encabezado-modal">
+            <h2 id="titulo-ticket">Vista previa e impresión del ticket</h2>
+            <button type="button" class="cerrar-modal" aria-label="Cerrar" (click)="cerrar()">&times;</button>
+          </header>
+          <div class="cuerpo-modal">
+            <div class="distribucion-ticket">
+              <section class="configuracion-ticket" aria-labelledby="titulo-configuracion-ticket">
+                <h3 id="titulo-configuracion-ticket">Configuración</h3>
+                <div class="campo-formulario"><label for="impresora">Impresora</label>
+                  <select #impresora id="impresora"><option value="termica">Impresora térmica</option>
+                    <option value="estandar">Impresora estándar</option></select></div>
+                <div class="campo-formulario"><label for="copias">Copias</label>
+                  <input #copias id="copias" type="text" inputmode="numeric" value="1"></div>
+                <div class="campo-formulario"><label for="papel">Papel</label>
+                  <select id="papel" [value]="papel()" (change)="actualizarPapel($event)">
+                    <option value="58">Térmico 58 mm</option><option value="80">Térmico 80 mm</option>
+                  </select></div>
+                <label class="opcion-ajuste"><input #ajustarAncho type="checkbox" checked> Ajustar al ancho</label>
+              </section>
+
+              @if (mensajeTicket()) {
+                <p class="mensaje-operacion" role="alert">{{ mensajeTicket() }}</p>
+              }
+
+              <section class="vista-previa-ticket" aria-labelledby="titulo-vista-ticket">
+                <h3 id="titulo-vista-ticket">Vista previa · {{ papel() }} mm</h3>
+                <div class="fondo-ticket">
+                  <article class="ticket" [class.ticket-ancho-80]="papel() === '80'" aria-label="Comprobante de pago">
+                    <header class="encabezado-ticket"><h4>VANABBY</h4><p>Repostería</p>
+                      <strong>TICKET DE VENTA</strong><p>—</p></header>
+                    <dl class="datos-ticket">
+                      <div><dt>Fecha</dt><dd>—</dd></div><div><dt>Venta</dt><dd>—</dd></div>
+                      <div><dt>Cliente</dt><dd>—</dd></div>
+                    </dl>
+                    <hr><h5>Productos</h5><dl class="lista-resumen"></dl><hr>
+                    <dl class="lista-resumen resumen-ticket">
+                      <div><dt>Subtotal</dt><dd>—</dd></div><div><dt>IVA</dt><dd>—</dd></div>
+                      <div class="total-ticket"><dt>Total de la venta</dt><dd>—</dd></div>
+                      <div><dt>Monto pagado</dt><dd>—</dd></div><div><dt>Método de pago</dt><dd>—</dd></div>
+                    </dl>
+                    <footer class="pie-ticket"><p>¡Gracias por tu compra!</p></footer>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+          <footer class="pie-modal">
+            <button type="button" class="boton-secundario" (click)="cerrar()">Cancelar</button>
+            <button type="button" class="boton-principal" (click)="generarTicket(impresora.value, copias.value, ajustarAncho.checked)">Imprimir ahora</button>
+          </footer>
+        </article>
+      }
+    }
+  </section>
+}

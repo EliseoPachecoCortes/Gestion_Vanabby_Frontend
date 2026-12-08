@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    <title>Envíos | Repostería Vanabby</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../css/envios.css">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+
+    <!-- Navegación lateral -->
+    <aside class="menu-lateral position-fixed top-0 start-0 h-100 border-end">
+
+        <a href="./inicio.html" class="marca d-block text-center text-decoration-none py-4">
+            <strong>VANABBY</strong>
+            <small class="d-block">Repostería</small>
+        </a>
+
+        <nav class="px-2" aria-label="Navegación principal">
+            <a href="./inicio.html"
+               class="enlace-menu d-flex flex-column align-items-center gap-2 rounded-3 py-3">
+                <i class="bi bi-house-door fs-4" aria-hidden="true"></i>
+                <span>Inicio</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <!-- Barra superior -->
+        <header class="barra-superior bg-white border-bottom d-flex align-items-center justify-content-end gap-3 px-4">
+
+            <i class="bi bi-person-circle fs-1" aria-hidden="true"></i>
+
+            <div class="datos-usuario">
+                <strong class="d-block">P. M. Ramírez</strong>
+                <small class="text-secondary">Administrador</small>
+            </div>
+
+            <time id="fecha-actual" class="border-start ps-3 text-nowrap"></time>
+
+            <a href="./login.html" class="text-dark fs-4 ms-2" aria-label="Cerrar sesión">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </header>
+
+        <main class="container-fluid px-3 px-lg-4 py-4">
+
+            <!-- LISTADO DE ENVÍOS -->
+            <section id="vista-listado" class="vista-envios"
+                     aria-labelledby="titulo-envios">
+
+                <header class="mb-3">
+                    <h1 id="titulo-envios" class="fs-4 fw-bold mb-1">
+                        Envíos
+                    </h1>
+                    <p class="small text-secondary mb-0">
+                        Gestión de entregas y repartidores.
+                    </p>
+                </header>
+
+                <!-- Indicadores -->
+                <section class="row g-3 mb-3" aria-label="Resumen de envíos">
+
+                    <div class="col-md-4">
+                        <article class="card tarjeta-panel h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icono-indicador">
+                                    <i class="bi bi-box-seam" aria-hidden="true"></i>
+                                </span>
+
+                                <div>
+                                    <h2 class="small text-secondary fw-normal mb-1">
+                                        Pendientes
+                                    </h2>
+                                    <strong class="fs-4">—</strong>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="card tarjeta-panel h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icono-indicador">
+                                    <i class="bi bi-truck" aria-hidden="true"></i>
+                                </span>
+
+                                <div>
+                                    <h2 class="small text-secondary fw-normal mb-1">
+                                        En camino
+                                    </h2>
+                                    <strong class="fs-4">—</strong>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="card tarjeta-panel h-100">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="icono-indicador">
+                                    <i class="bi bi-check-circle" aria-hidden="true"></i>
+                                </span>
+
+                                <div>
+                                    <h2 class="small text-secondary fw-normal mb-1">
+                                        Entregados
+                                    </h2>
+                                    <strong class="fs-4">—</strong>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                </section>
+
+                <!-- Búsqueda y registro -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                    <div class="input-group input-group-sm campo-busqueda">
+
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-secondary" aria-hidden="true"></i>
+                        </span>
+
+                        <input id="buscar-envio"
+                               type="search"
+                               class="form-control border-start-0"
+                               placeholder="Buscar por pedido o cliente..."
+                               aria-label="Buscar envío">
+
+                    </div>
+
+                    <button type="button"
+                            class="btn boton-morado btn-sm px-3"
+                            data-ir="registrar">
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                        Registrar envío
+                    </button>
+
+                </div>
+
+                <!-- Tabla -->
+                <section class="card tarjeta-panel overflow-hidden"
+                         aria-labelledby="titulo-listado">
+
+                    <h2 id="titulo-listado" class="visually-hidden">
+                        Listado de envíos
+                    </h2>
+
+                    <div class="table-responsive">
+
+                        <table class="table tabla-envios align-middle mb-0">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Pedido</th>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Dirección</th>
+                                    <th scope="col">Repartidor</th>
+                                    <th scope="col">Fecha de entrega</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabla-envios">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="sin-envios" class="text-center text-secondary py-4 mb-0" hidden>
+                        No se encontraron envíos.
+                    </p>
+
+                    <footer class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+
+                        <small id="contador-envios" class="text-secondary">
+                            Cargando envíos...
+                        </small>
+
+                        <nav aria-label="Paginación de envíos">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled">
+                                    <span class="page-link">‹</span>
+                                </li>
+                                <li class="page-item active" aria-current="page">
+                                    <span class="page-link">1</span>
+                                </li>
+                                <li class="page-item disabled">
+                                    <span class="page-link">2</span>
+                                </li>
+                                <li class="page-item disabled">
+                                    <span class="page-link">3</span>
+                                </li>
+                                <li class="page-item disabled">
+                                    <span class="page-link">…</span>
+                                </li>
+                                <li class="page-item disabled">
+                                    <span class="page-link">8</span>
+                                </li>
+                                <li class="page-item disabled">
+                                    <span class="page-link">›</span>
+                                </li>
+                            </ul>
+                        </nav>
+
+                    </footer>
+
+                </section>
+
+            </section>
+
+
+            <!-- DETALLE DEL ENVÍO -->
+            <section id="vista-detalle" class="vista-envios d-none"
+                     aria-labelledby="titulo-detalle">
+
+                <header class="mb-4">
+
+                    <button type="button" class="btn btn-link boton-volver p-0 mb-2"
+                            data-ir="listado">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        Volver a envíos
+                    </button>
+
+                    <h1 id="titulo-detalle" class="fs-4 fw-bold mb-1">
+                        Detalles del envío
+                    </h1>
+
+                    <p class="small text-secondary mb-0">
+                        Información de la entrega asignada.
+                    </p>
+
+                </header>
+
+                <article class="card tarjeta-panel formulario-contenedor mx-auto">
+
+                    <header class="card-header bg-white d-flex justify-content-between align-items-center gap-2 p-3">
+
+                        <h2 id="detalle-pedido" class="fs-6 fw-bold mb-0">
+                            Pedido #PED-1048
+                        </h2>
+
+                        <span id="detalle-estado" class="badge estado-pendiente">
+                            Pendiente
+                        </span>
+
+                    </header>
+
+                    <div class="card-body p-4">
+
+                        <dl class="row g-4 mb-0">
+
+                            <div class="col-sm-6">
+                                <dt>Pedido</dt>
+                                <dd id="detalle-id"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Cliente</dt>
+                                <dd id="detalle-cliente"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Dirección</dt>
+                                <dd id="detalle-direccion"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Teléfono</dt>
+                                <dd id="detalle-telefono"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Repartidor</dt>
+                                <dd id="detalle-repartidor"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Fecha de entrega</dt>
+                                <dd id="detalle-fecha"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Hora estimada</dt>
+                                <dd id="detalle-hora"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Estado</dt>
+                                <dd id="detalle-estado-texto"></dd>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <dt>Pago</dt>
+                                <dd id="detalle-saldo"></dd>
+                            </div>
+
+                            <div class="col-12 border-top pt-3">
+                                <dt>Observaciones</dt>
+                                <dd id="detalle-observaciones" class="mb-0"></dd>
+                            </div>
+
+                            <div class="col-12">
+                                <dt>Ubicación de entrega</dt>
+                                <dd class="mb-0">
+                                    <div id="mapa-detalle" class="mapa-entrega" role="img" aria-label="Mapa con la ubicación de entrega"></div>
+                                    <small id="detalle-coordenadas" class="text-secondary"></small>
+                                </dd>
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                    <footer class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 p-3">
+
+                        <button type="button" class="btn btn-outline-secondary"
+                                data-ir="listado">
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                            Volver
+                        </button>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="button" class="btn btn-outline-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modal-estado-envio">
+                                <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>
+                                Actualizar estado
+                            </button>
+
+                            <button type="button" class="btn boton-morado"
+                                    data-ir="editar">
+                                <i class="bi bi-pencil me-1" aria-hidden="true"></i>
+                                Editar envío
+                            </button>
+
+                        </div>
+
+                    </footer>
+
+                </article>
+
+            </section>
+
+
+            <!-- REGISTRO Y EDICIÓN DE ENVÍOS -->
+            <section id="vista-formulario" class="vista-envios d-none"
+                     aria-labelledby="titulo-formulario">
+
+                <header class="mb-4">
+
+                    <button type="button" class="btn btn-link boton-volver p-0 mb-2"
+                            data-ir="listado">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        Volver a envíos
+                    </button>
+
+                    <h1 id="titulo-formulario" class="fs-4 fw-bold mb-1">
+                        Registrar envío
+                    </h1>
+
+                    <p id="descripcion-formulario" class="small text-secondary mb-0">
+                        Asignar una entrega a partir de un pedido existente.
+                    </p>
+
+                </header>
+
+                <form id="formulario-envio" class="card tarjeta-panel formulario-contenedor mx-auto">
+
+                    <header class="card-header bg-white p-3">
+                        <h2 id="titulo-datos-envio" class="fs-6 fw-bold mb-0">
+                            Información del envío
+                        </h2>
+                    </header>
+
+                    <div class="card-body p-4">
+
+                        <div class="row g-3">
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-pedido" class="form-label">
+                                    Pedido
+                                </label>
+
+                                <select id="envio-pedido" class="form-select" required>
+                                    <option value="PED-1048">#PED-1048</option>
+                                    <option value="PED-1047">#PED-1047</option>
+                                    <option value="PED-1046">#PED-1046</option>
+                                    <option value="PED-1045">#PED-1045</option>
+                                    <option value="PED-1044">#PED-1044</option>
+                                    <option value="PED-1043">#PED-1043</option>
+                                </select>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-cliente" class="form-label">
+                                    Cliente
+                                </label>
+
+                                <div class="input-group">
+                                    <input id="envio-cliente" type="text"
+                                           class="form-control"
+                                           value="María González" readonly>
+                                    <span class="input-group-text">
+                                        <i class="bi bi-lock" aria-hidden="true"></i>
+                                    </span>
+                                </div>
+
+                                <small class="text-secondary">
+                                    Cliente vinculado al pedido seleccionado.
+                                </small>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-direccion" class="form-label">
+                                    Dirección de entrega
+                                </label>
+
+                                <input id="envio-direccion" type="text"
+                                       class="form-control"
+                                       required
+                                       placeholder="Calle, número y colonia">
+
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="envio-cp" class="form-label">Código Postal</label>
+                                <input id="envio-cp" name="cp" type="text" class="form-control" inputmode="numeric" autocomplete="postal-code" placeholder="5 dígitos">
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="envio-colonia" class="form-label">Colonia</label>
+                                <input id="envio-colonia" name="colonia" type="text" class="form-control" placeholder="Colonia">
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="envio-ciudad" class="form-label">Ciudad</label>
+                                <input id="envio-ciudad" name="ciudad" type="text" class="form-control" placeholder="Ciudad o municipio">
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="envio-estado" class="form-label">Estado</label>
+                                <input id="envio-estado" name="estado_geo" type="text" class="form-control" placeholder="Estado">
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-telefono" class="form-label">
+                                    Teléfono
+                                </label>
+
+                                <input id="envio-telefono" type="tel"
+                                       class="form-control"
+                                       placeholder="951 000 0000">
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-fecha" class="form-label">
+                                    Fecha de entrega
+                                </label>
+
+                                <input id="envio-fecha" type="date"
+                                       class="form-control" required>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-hora" class="form-label">
+                                    Hora estimada
+                                </label>
+
+                                <input id="envio-hora" type="time"
+                                       class="form-control" required>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-repartidor" class="form-label">
+                                    <i class="bi bi-person-badge me-1" aria-hidden="true"></i>
+                                    Repartidor responsable
+                                </label>
+
+                                <select id="envio-repartidor" class="form-select" required>
+                                    <option value="">Selecciona al repartidor</option>
+                                    <option value="Laura Ramírez">Laura Ramírez</option>
+                                    <option value="José Ramírez">José Ramírez</option>
+                                    <option value="María López">María López</option>
+                                </select>
+
+                                <small id="ayuda-repartidor" class="text-secondary">
+                                    Quien lleva el pedido responde por la entrega y por el cobro del saldo.
+                                </small>
+
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="envio-costo" class="form-label">
+                                    Costo de envío *
+                                </label>
+                                <input id="envio-costo" type="number"
+                                       class="form-control" min="0"
+                                       step="0.01" required>
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <label for="envio-observaciones" class="form-label">
+                                    Observaciones (opcional)
+                                </label>
+
+                                <textarea id="envio-observaciones"
+                                          class="form-control"
+                                          rows="2"
+                                          placeholder="Indicaciones para la entrega"></textarea>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <span class="form-label d-block">
+                                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>
+                                    Ubicación de entrega en el mapa
+                                </span>
+
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <button id="buscar-en-mapa" type="button" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-search me-1" aria-hidden="true"></i>
+                                        Buscar la dirección
+                                    </button>
+                                    <button id="quitar-ubicacion" type="button" class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                                        Quitar ubicación
+                                    </button>
+                                </div>
+
+                                <small id="aviso-mapa-direccion" class="d-block mb-2" role="status" aria-live="polite" hidden></small>
+
+                                <div id="mapa-formulario" class="mapa-entrega" role="application"
+                                     aria-label="Mapa: haz clic para marcar el lugar de entrega"></div>
+
+                                <div class="row g-2 mt-1">
+                                    <div class="col-6">
+                                        <label for="envio-lat" class="form-label small mb-1">Latitud</label>
+                                        <input id="envio-lat" type="number" step="0.000001" min="-90" max="90" class="form-control form-control-sm" placeholder="17.073100">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="envio-lng" class="form-label small mb-1">Longitud</label>
+                                        <input id="envio-lng" type="number" step="0.000001" min="-180" max="180" class="form-control form-control-sm" placeholder="-96.718900">
+                                    </div>
+                                </div>
+
+                                <small class="text-secondary">Haz clic en el mapa para marcar el punto exacto; puedes arrastrar el marcador.</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <footer class="card-footer bg-white d-flex justify-content-end gap-2 p-3">
+
+                        <button type="button" class="btn btn-outline-secondary"
+                                data-ir="listado">
+                            <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
+                            Cancelar
+                        </button>
+
+                        <button id="guardar-formulario" type="button"
+                                class="btn boton-morado"
+                                data-ir="listado">
+                            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                            <span id="texto-guardar-formulario">Registrar envío</span>
+                        </button>
+
+                    </footer>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MODAL: ACTUALIZAR ESTADO -->
+    <div class="modal fade"
+         id="modal-estado-envio"
+         tabindex="-1"
+         aria-labelledby="titulo-estado-envio"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <form id="formulario-estado" class="modal-content modal-vanabby">
+
+                <header class="modal-header border-0 pb-0">
+
+                    <div>
+                        <span class="icono-indicador mb-3">
+                            <i class="bi bi-truck" aria-hidden="true"></i>
+                        </span>
+
+                        <h2 id="titulo-estado-envio" class="modal-title fs-5 fw-bold">
+                            Actualizar estado del envío
+                        </h2>
+                    </div>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+
+                </header>
+
+                <div class="modal-body px-4">
+
+                    <section class="bg-body-tertiary rounded-3 p-3 mb-3"
+                             aria-label="Envío seleccionado">
+
+                        <dl class="small mb-0">
+
+                            <div class="mb-2">
+                                <dt class="d-inline fw-normal text-secondary">
+                                    Pedido:
+                                </dt>
+                                <dd id="estado-pedido" class="d-inline fw-semibold mb-0">
+                                    #PED-1048
+                                </dd>
+                            </div>
+
+                            <div class="mb-2">
+                                <dt class="d-inline fw-normal text-secondary">
+                                    Cliente:
+                                </dt>
+                                <dd id="estado-cliente" class="d-inline mb-0">
+                                    María González
+                                </dd>
+                            </div>
+
+                            <div>
+                                <dt class="d-inline fw-normal text-secondary">
+                                    Estado actual:
+                                </dt>
+                                <dd class="d-inline mb-0">
+                                    <span id="estado-actual"
+                                          class="badge estado-pendiente">
+                                        Pendiente
+                                    </span>
+                                </dd>
+                            </div>
+
+                        </dl>
+
+                    </section>
+
+                    <label for="nuevo-estado" class="form-label">
+                        Nuevo estado
+                    </label>
+
+                    <select id="nuevo-estado" class="form-select mb-2">
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En camino">En camino</option>
+                        <option value="Entregado" selected>Entregado</option>
+                    </select>
+
+                    <p class="small text-secondary mb-3">
+                        Puedes agregar una observación sobre la entrega.
+                    </p>
+
+                    <label for="notas-estado" class="form-label">
+                        Notas finales (opcional)
+                    </label>
+
+                    <textarea id="notas-estado" class="form-control"
+                              rows="3" placeholder="Notas de la entrega"></textarea>
+
+                    <section id="cobro-entrega" class="cobro-entrega mt-3 d-none" aria-label="Cobro del saldo al entregar">
+
+                        <h3 class="fs-6 fw-bold mb-2">
+                            <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                            Cobro del saldo al entregar
+                        </h3>
+
+                        <dl class="lista-cobro small mb-3">
+                            <div><dt>Total del pedido</dt><dd id="cobro-total">$0.00</dd></div>
+                            <div><dt>Anticipo y pagos previos</dt><dd id="cobro-pagado">$0.00</dd></div>
+                            <div class="fw-bold"><dt>Saldo por cobrar</dt><dd id="cobro-saldo">$0.00</dd></div>
+                        </dl>
+
+                        <label for="cobro-metodo" class="form-label">Método de pago del saldo</label>
+                        <select id="cobro-metodo" class="form-select mb-2">
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Transferencia">Transferencia</option>
+                        </select>
+
+                        <div id="cobro-efectivo">
+                            <label for="cobro-recibido" class="form-label">Efectivo recibido</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input id="cobro-recibido" type="number" class="form-control" min="0" max="1000000" step="0.01">
+                            </div>
+                            <p id="cobro-cambio" class="aviso-cobro aviso-cobro--info mt-2 mb-0" role="status"></p>
+                        </div>
+
+                        <div id="cobro-transferencia" class="d-none">
+                            <label for="cobro-referencia" class="form-label">Referencia de transferencia</label>
+                            <input id="cobro-referencia" type="text" class="form-control mb-2" maxlength="80">
+                            <label for="cobro-transferido" class="form-label">Monto transferido</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input id="cobro-transferido" type="number" class="form-control" min="0" max="1000000" step="0.01">
+                            </div>
+                        </div>
+
+                        <p id="cobro-aviso" class="aviso-cobro aviso-cobro--error mt-2 mb-0" role="alert" hidden></p>
+
+                    </section>
+
+                </div>
+
+                <footer class="modal-footer">
+
+                    <button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
+                        Cancelar
+                    </button>
+
+                    <button type="button" id="guardar-estado" class="btn boton-morado">
+                        <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                        Guardar estado
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/dinero.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/cp-autocomplete.js"></script>
+    <script src="../js/envios.js"></script>
+
+</body>
+</html>

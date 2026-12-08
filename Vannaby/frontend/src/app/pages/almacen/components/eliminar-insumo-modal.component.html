@@ -1,0 +1,42 @@
+<div class="modal fade" #modalEliminar
+     id="modal-eliminar-insumo"
+     tabindex="-1"
+     aria-labelledby="titulo-eliminar"
+     aria-hidden="true"
+     (hidden.bs.modal)="oculto.emit()">
+    <div class="modal-dialog modal-dialog-centered modal-eliminar">
+        <article class="modal-content modal-vanabby">
+
+            <div class="modal-body p-4">
+                <span class="icono-eliminar mb-3">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                </span>
+                <h2 id="titulo-eliminar" class="fs-5 fw-bold mb-2">Eliminar insumo</h2>
+                <p class="text-secondary small mb-3">¿Estás seguro de que deseas eliminar este insumo?</p>
+                @if (insumo(); as i) {
+                <div id="eliminar-nombre" class="bg-body-tertiary rounded-3 p-3 mb-3">
+                    <p class="fw-semibold mb-2"><i [class]="'bi ' + icono(i) + ' me-1'" aria-hidden="true"></i>{{ i.nombre }} <span class="text-secondary small">· ID {{ i.id }}</span></p>
+                    <div class="d-flex flex-wrap gap-2 small text-secondary mb-2">
+                        <span><i class="bi bi-tag" aria-hidden="true"></i> Categoría: {{ i.categoria }}</span>
+                        <span><i class="bi bi-box-seam" aria-hidden="true"></i> Existencia: {{ i.existencia }} {{ i.unidad }}</span>
+                        <span><i class="bi bi-exclamation-diamond" aria-hidden="true"></i> Mínimo: {{ i.minimo }} {{ i.unidad }}</span>
+                        <span><i class="bi bi-cash-coin" aria-hidden="true"></i> Costo: {{ i.costo | moneda }}</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> Caducidad: {{ i.caducidad || 'Sin fecha registrada' }}</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 small">
+                        <span [class]="'badge ' + estilosEstado[i.estado]">{{ i.estado }}</span>
+                        @if (i.caducado) { <span class="badge bg-danger">Caducado</span> }
+                        @else if (i.porCaducar) { <span class="badge bg-warning text-dark">Por caducar</span> }
+                    </div>
+                </div>
+                }
+                <p class="text-secondary small mb-0">Esta acción no se puede deshacer.</p>
+            </div>
+
+            <footer class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" (click)="confirmar.emit()">Eliminar</button>
+            </footer>
+        </article>
+    </div>
+</div>

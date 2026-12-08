@@ -1,0 +1,170 @@
+
+<dialog
+    id="registrar-producto"
+    class="modal-producto"
+    aria-labelledby="titulo-registrar-producto"
+>
+    <form
+        id="formulario-registrar-producto"
+        class="formulario-producto"
+        method="post"
+    >
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-registrar-producto">
+                Registrar Producto
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="registrar-producto"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal" aria-label="Datos del producto">
+
+            <fieldset class="grupo-formulario">
+
+                <legend>Información general</legend>
+
+                <section class="campos-formulario">
+
+                    <label for="registrar-nombre">
+                        Nombre del producto
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registrar-nombre"
+                        name="nombre"
+                        class="campo-formulario"
+                        placeholder="Nombre del producto"
+                        maxlength="120"
+                        required
+                    >
+
+                    <label for="registrar-categoria">
+                        Categoría
+                    </label>
+
+                    <select
+                        id="registrar-categoria"
+                        name="categoria"
+                        class="campo-formulario"
+                        required
+                    >
+                        <option value="">
+                            Selecciona una categoría
+                        </option>
+                    </select>
+
+                    <label for="registrar-precio">
+                        Precio base (MXN)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="registrar-precio"
+                        name="precio"
+                        class="campo-formulario"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                    >
+
+                    <label for="registrar-cantidad">
+                        Cantidad inicial
+                    </label>
+
+                    <input
+                        type="number"
+                        id="registrar-cantidad"
+                        name="cantidad"
+                        class="campo-formulario"
+                        min="0"
+                        step="1"
+                        placeholder="0"
+                        required
+                    >
+
+                </section>
+
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+
+                <legend>Producción</legend>
+
+                <label class="opcion-produccion">
+
+                    <input
+                        type="checkbox"
+                        id="registrar-produccion"
+                        name="requiere-produccion"
+                        value="true"
+                    >
+
+                    <span>
+                        Requiere ciclo de producción
+                    </span>
+
+                </label>
+
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+
+                <legend>Imagen del producto</legend>
+
+                <label for="registrar-imagen">
+                    Seleccionar imagen
+                </label>
+
+                <input
+                    type="file"
+                    id="registrar-imagen"
+                    name="imagen"
+                    class="campo-formulario"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+            </fieldset>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="reset"
+                class="boton-limpiar"
+            >
+                Limpiar formulario
+            </button>
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="registrar-producto"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                class="boton-principal"
+            >
+                Guardar producto
+            </button>
+
+        </footer>
+
+    </form>
+
+</dialog>

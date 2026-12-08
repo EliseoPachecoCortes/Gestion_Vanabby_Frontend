@@ -1,0 +1,30 @@
+<vb-modal (cerrar)="cerrar.emit()">
+  <div class="modal modal--rel">
+    <button type="button" class="cerrar-x" aria-label="Cerrar" (click)="cerrar.emit()">×</button>
+    <div class="modal__body">
+      <div class="modal-icon alerta-roja"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div>
+      @if (pedido(); as c) {
+        <h3>¿Deseas cancelar el pedido #{{ c.folio }}?</h3>
+        <p class="muted small">Esta acción no se puede deshacer. Se notificará al cliente {{ c.cliente }}.</p>
+      }
+      <h4 class="sec">Motivo de cancelación</h4>
+      <div class="radios">
+        @for (m of motivos; track m) {
+          <label><input type="radio" name="motivo" [value]="m" [(ngModel)]="motivo"> {{ m }}</label>
+        }
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="comentarioCancel">Comentario adicional (opcional)</label>
+        <textarea id="comentarioCancel" rows="3" placeholder="Escribe el motivo o agrega más detalles..." [(ngModel)]="comentario"></textarea>
+      </div>
+    </div>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="modal__foot">
+      <button class="btn btn-light" (click)="cerrar.emit()">Volver</button>
+      <button class="btn btn-salmon" (click)="confirmar()">Confirmar</button>
+    </div>
+  </div>
+</vb-modal>

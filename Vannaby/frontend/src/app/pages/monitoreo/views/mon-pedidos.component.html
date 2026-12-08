@@ -1,0 +1,62 @@
+<section class="view" id="v-pedidos">
+  <div class="row-between">
+    <button class="link-back" (click)="mon.ir('v-hub')">← Volver al Hub Principal</button>
+    <span class="muted small" id="pedOperacion">{{ mon.pedOperacion() }}</span>
+  </div>
+  <div class="tabs">
+    <button [class.active]="mon.periodoPedidos() === 'hoy'" (click)="mon.setPeriodo('pedidos', 'hoy')">Hoy</button>
+    <button [class.active]="mon.periodoPedidos() === 'semana'" (click)="mon.setPeriodo('pedidos', 'semana')">Semana</button>
+    <button [class.active]="mon.periodoPedidos() === 'mes'" (click)="mon.setPeriodo('pedidos', 'mes')">Mes</button>
+    <button [class.active]="mon.periodoPedidos() === 'custom'" (click)="mon.setPeriodo('pedidos', 'custom')">Personalizado</button>
+  </div>
+  <div class="kpis" id="kpisPedidos">
+    <div class="card kpi"><div><small class="muted">Pendientes</small><div class="big">{{ mon.kpi().pend }}</div><small class="muted">Pedidos por confirmar</small></div><span class="ico"><i class='bi bi-clock' aria-hidden='true'></i></span></div>
+    <div class="card kpi"><div><small class="muted">En preparación</small><div class="big">{{ mon.kpi().prep }}</div><small class="muted">Pedidos en cocina</small></div><span class="ico"><i class='bi bi-egg-fried' aria-hidden='true'></i></span></div>
+    <div class="card kpi"><div><small class="muted">En camino</small><div class="big">{{ mon.kpi().ruta }}</div><small class="muted">Envíos en ruta</small></div><span class="ico"><i class='bi bi-truck' aria-hidden='true'></i></span></div>
+    <div class="card kpi alert"><div><small class="red">Incidencias</small><div class="big red">{{ mon.kpi().inc }}</div><small class="red">Retraso por atender</small></div><span class="ico"><i class='bi bi-exclamation-triangle' aria-hidden='true'></i></span></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="row-between"><div><h3>Tracking de Pedidos Activos</h3><p class="muted small">Próximas entregas primero</p></div>
+        <select id="filtroTracking" class="mini-select" [ngModel]="mon.filtroTracking()" (ngModelChange)="mon.filtrarTracking($event)"><option value="">Estado: Todos</option><option>En camino</option><option>Listo</option><option>En cocina</option><option>Pendiente</option></select></div>
+      <div class="tabla-wrap zona-datos">
+        <table class="tabla"><thead><tr><th>Folio</th><th>Cliente</th><th>Hora Entrega</th><th>Estado</th><th>Conductor</th><th>Acciones</th></tr></thead>
+        <tbody id="tbodyTracking">
+          @for (t of mon.trackingLista(); track t.folio) {
+          <tr>
+            <td class="link">{{ t.folio }}</td><td>{{ t.cliente }}</td><td><b>{{ t.hora }}</b></td>
+            <td><span [class]="'badge ' + mon.claseEstado[t.estado]">• {{ t.estado }}</span></td>
+            <td [class.muted]="t.conductor === 'Sin asignar'">{{ t.conductor }}</td>
+            <td class="acc-cell">
+              <button class="btn-icon" title="Ver seguimiento" (click)="mon.abrirSeguimiento(t.folio)"><i class='bi bi-eye' aria-hidden='true'></i></button>
+              <div class="kebab"><button class="btn-icon" title="Más acciones" aria-haspopup="true" (click)="mon.toggleMenu(t.folio)"><i class='bi bi-three-dots-vertical' aria-hidden='true'></i></button>
+                <div class="kebab-menu" [hidden]="mon.menuAbierto() !== t.folio">
+                  <button (click)="mon.accion('seguir', t)">Ver seguimiento</button>
+                  <button (click)="mon.accion('contactar', t)">Contactar al cliente</button>
+                  <button (click)="mon.accion('reasignar', t)">Reasignar repartidor</button>
+                  <button (click)="mon.accion('incidencia', t)">Reportar incidencia</button>
+                </div></div>
+            </td>
+          </tr>
+          }
+        </tbody></table>
+      </div>
+      <div class="row-between small muted pad-t"><span id="pieTracking">Mostrando {{ mon.trackingLista().length }} de {{ mon.totalTracking() }} pedidos activos</span><button class="link" (click)="mon.ir('v-seguimiento')">Ver Tracking Detallado →</button></div>
+    </div>
+    <div class="card">
+      <h3>Estadísticas de Entrega y Alertas</h3>
+      <div class="eficiencia">
+        <div><small class="muted">Eficiencia de Entregas</small><div class="big" id="efValor">{{ mon.kpi().efi }}%</div><div class="bar"><i id="efBar" [style.width.%]="mon.kpi().efi"></i></div><small class="muted">meta: 95%</small></div>
+        <div class="ring" id="efRing" [style.--p]="mon.kpi().efi"></div>
+      </div>
+      <div class="mini-stats"><div><b>{{ mon.kpi().entreg }}</b><small>Entregados</small></div><div><b>{{ mon.kpi().cancel }}</b><small>Cancelados</small></div><div class="warn"><b>{{ mon.kpi().retraso }}</b><small>Con retraso</small></div><div><b>{{ mon.kpi().prom }}</b><small>Tiempo promedio</small></div></div>
+      <h4 class="mt">ALERTAS ACTIVAS</h4>
+        @if (mon.kpi().retraso > 0) {
+        <div class="alerta"><b><i class='bi bi-exclamation-triangle' aria-hidden='true'></i> {{ mon.kpi().retraso }} pedido(s) con retraso por atender</b></div>
+          } @else {
+            <p class="muted small">Sin alertas activas.</p>
+          }
+      <div class="alerta"><b><i class='bi bi-exclamation-triangle' aria-hidden='true'></i> 1 retraso · Zona Norte · Tráfico Intenso</b><p class="small">#ENV-021 · Entrega estimada 14:45 (+15 min). Conductor: E. Torres</p><p class="small muted">Cliente notificado · Cancelaciones de hoy: 0</p></div>
+    </div>
+  </div>
+</section>

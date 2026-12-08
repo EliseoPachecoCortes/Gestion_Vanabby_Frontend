@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Repostería Vanabby</title>
+
+    <link rel="stylesheet" href="../../css/login/login.css">
+</head>
+
+<body class="login-body">
+
+    <main class="login-page">
+
+        <header class="login-header">
+            <img
+                src="../../img/logo-vanabby.png"
+                alt="Logotipo de Repostería Vanabby"
+                class="login-logo"
+                width="145"
+                height="145"
+            >
+
+            <h1 class="login-title">Repostería Vanabby</h1>
+
+            <p class="login-subtitle">
+                Sistema de Gestión de Repostería
+            </p>
+        </header>
+
+        <section class="login-card" aria-labelledby="titulo-login">
+
+            <h2 id="titulo-login" class="login-section-title">
+                Iniciar sesión
+            </h2>
+
+            <form
+                id="formulario-login"
+                class="login-form"
+                method="post"
+            >
+
+                <label for="nombre-usuario" class="login-label">
+                    Nombre de usuario
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre-usuario"
+                    name="nombre-usuario"
+                    class="login-input"
+                    placeholder="Nombre de usuario"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="contrasena" class="login-label">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    class="login-input"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="recuperar-contrasena"
+                    class="login-recovery-link"
+                >
+                    Recuperar contraseña
+                </button>
+
+                <button type="submit" class="login-button">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <circle cx="10" cy="10" r="9" fill="#ffffff"/>
+
+                        <path
+                            d="M10 3.9L11.5 8.1L15.9 8.2L12.5 10.9L13.7 15.2L10 12.7L6.3 15.2L7.5 10.9L4.1 8.2L8.5 8.1Z"
+                            fill="#6750a4"
+                        />
+                    </svg>
+
+                    <span>Ingresar</span>
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="login-footer">
+        <small>Repostería Vanabby - Sistema de Gestión</small>
+    </footer>
+
+    <script src="../../js/login/login.js"></script>
+
+</body>
+
+</html>

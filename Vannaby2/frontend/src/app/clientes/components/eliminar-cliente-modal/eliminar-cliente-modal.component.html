@@ -1,0 +1,52 @@
+<dialog
+  #dialogo
+  class="modal-cliente modal-confirmacion"
+  aria-labelledby="titulo-eliminar-cliente"
+  aria-describedby="descripcion-eliminar-cliente"
+>
+  @if (cliente(); as clienteSeleccionado) {
+    <article class="contenido-confirmacion">
+      <header class="encabezado-modal">
+        <h2 id="titulo-eliminar-cliente">Confirmar eliminación</h2>
+        <button type="button" class="boton-cerrar-modal" aria-label="Cerrar ventana" (click)="cerrar()">
+          &times;
+        </button>
+      </header>
+
+      <section class="contenido-modal">
+        <span class="icono-advertencia" aria-hidden="true">&#9888;</span>
+        <h3 class="pregunta-confirmacion">¿Eliminar a «{{ nombre(clienteSeleccionado) }}»?</h3>
+        <p id="descripcion-eliminar-cliente">
+          Confirma que deseas eliminar el registro de este cliente de Repostería Vanabby.
+        </p>
+
+        <section class="resumen-eliminacion" aria-labelledby="titulo-cliente-seleccionado">
+          <h4 id="titulo-cliente-seleccionado">Cliente seleccionado</h4>
+          <dl class="datos-cliente">
+            <dt>Identificador:</dt>
+            <dd>{{ clienteSeleccionado.cliente_id }}</dd>
+            <dt>Teléfono:</dt>
+            <dd>{{ valor(clienteSeleccionado.telefono) }}</dd>
+            <dt>Correo electrónico:</dt>
+            <dd>{{ valor(clienteSeleccionado.correo) }}</dd>
+          </dl>
+        </section>
+
+        <p class="aviso-eliminacion">
+          La eliminación del cliente puede estar restringida si existen pedidos, ventas u otros registros relacionados.
+        </p>
+
+        @if (mensaje()) {
+          <p class="mensaje-operacion" role="status" aria-live="polite">{{ mensaje() }}</p>
+        }
+      </section>
+
+      <footer class="pie-modal">
+        <button type="button" class="boton-cancelar" (click)="cerrar()">Cancelar</button>
+        <button type="button" class="boton-confirmar-eliminacion" [disabled]="eliminando()" (click)="confirmar()">
+          Eliminar cliente
+        </button>
+      </footer>
+    </article>
+  }
+</dialog>

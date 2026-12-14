@@ -1,0 +1,149 @@
+@if (errorConsulta()) {
+  <button type="button" class="btn btn-outline-primary"
+          [disabled]="cargando()" (click)="cargarClientes()">
+    Reintentar consulta
+  </button>
+}
+@if (errorConsulta()) {
+  <div class="alert alert-danger" role="alert">
+    {{ errorConsulta() }}
+  </div>
+}
+<aside class="barra-lateral" aria-label="Barra lateral">
+  <a href="/inicio" class="marca">
+    <strong>VANABBY</strong>
+    <small>Repostería</small>
+  </a>
+  <nav class="navegacion-principal" aria-label="Navegación principal">
+    <a href="/inicio" class="enlace-inicio">
+      <span class="icono-navegacion" aria-hidden="true">⌂</span>
+      <span>Inicio</span>
+    </a>
+  </nav>
+</aside>
+
+<div class="estructura-principal">
+  <header class="barra-superior">
+    <section class="perfil-usuario" aria-label="Sesión actual">
+      <span class="icono-perfil" aria-hidden="true">◉</span>
+      <p class="datos-usuario">
+        <strong>{{ auth.usuario()?.nombre }}</strong>
+        <small>{{ auth.rolEtiqueta() }}</small>
+      </p>
+    </section>
+    <time class="fecha-actual" [attr.datetime]="fechaIso">{{ fechaTexto }}</time>
+    <button type="button" class="cerrar-sesion" (click)="auth.cerrarSesion()" aria-label="Cerrar sesión" title="Cerrar sesión">
+      <span aria-hidden="true">⇥</span>
+    </button>
+  </header>
+
+  <main class="contenido-principal">
+    <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+      <h1 id="titulo-bienvenida">Gestión de Clientes</h1>
+      <p>
+        Administración de datos generales, información de contacto y direcciones de los clientes de Repostería Vanabby.
+      </p>
+    </section>
+
+    <section class="seccion-clientes" aria-labelledby="titulo-clientes">
+      <header class="encabezado-clientes">
+        <section class="informacion-modulo" aria-labelledby="titulo-clientes">
+          <h2 id="titulo-clientes">Cartera de Clientes</h2>
+          <p>Consulta, registro y administración de clientes.</p>
+        </section>
+        <button type="button" class="boton-principal" (click)="abrirRegistro()">+ Nuevo cliente</button>
+      </header>
+
+      <section class="resumen-clientes" aria-label="Resumen de clientes">
+        <article class="tarjeta-indicador">
+          <header><h3>Total de clientes</h3><small>Registros existentes</small></header>
+          <strong>{{ clientes().length }}</strong>
+        </article>
+        <article class="tarjeta-indicador">
+          <header><h3>Con teléfono</h3><small>Clientes con teléfono registrado</small></header>
+          <strong>{{ totalConTelefono() }}</strong>
+        </article>
+        <article class="tarjeta-indicador">
+          <header><h3>Con correo</h3><small>Clientes con correo registrado</small></header>
+          <strong>{{ totalConCorreo() }}</strong>
+        </article>
+      </section>
+
+      <section class="seccion-filtros" aria-label="Búsqueda de clientes">
+        <form class="formulario-filtros" role="search" (submit)="$event.preventDefault()">
+          <label for="buscar-cliente" class="titulo-oculto">Buscar cliente</label>
+          <input
+            type="search"
+            id="buscar-cliente"
+            name="busqueda"
+            class="campo-busqueda"
+            placeholder="Buscar por nombre, apellidos, teléfono, correo o dirección..."
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+          >
+        </form>
+      </section>
+
+      <section class="panel-cartera" aria-labelledby="titulo-cartera">
+        <header class="encabezado-cartera">
+          <h3 id="titulo-cartera">Clientes registrados</h3>
+          <p aria-live="polite">
+            Mostrando {{ clientesVisibles().length }} de {{ clientesFiltrados().length }} clientes
+          </p>
+        </header>
+
+        <section class="contenedor-tabla" aria-label="Listado de clientes">
+          <table class="tabla-clientes">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre completo</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Dirección</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (cliente of clientesVisibles(); track cliente.cliente_id) {
+                <tr class="fila-cliente">
+                  <td class="celda-id">{{ cliente.cliente_id }}</td>
+                  <td class="celda-nombre">{{ nombre(cliente) }}</td>
+                  <td class="celda-telefono">{{ valor(cliente.telefono) }}</td>
+                  <td class="celda-correo">{{ valor(cliente.correo) }}</td>
+                  <td class="celda-direccion"><span class="domicilio-cliente">{{ direccion(cliente) }}</span></td>
+                  <td class="celda-acciones">
+                    <button type="button" class="boton-editar" [attr.aria-label]="'Editar ' + nombre(cliente)"
+                      (click)="abrirEdicion(cliente)">Editar</button>
+                    <button type="button" class="boton-eliminar" [attr.aria-label]="'Eliminar ' + nombre(cliente)"
+                      (click)="abrirEliminacion(cliente)">Eliminar</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+
+        @if (clientesFiltrados().length === 0) {
+          <p class="estado-clientes" role="status">{{ estadoTexto() }}</p>
+        }
+
+        <footer class="pie-cartera">
+          <p>Datos de contacto y direcciones vinculadas a los clientes registrados.</p>
+          <nav class="paginacion" aria-label="Paginación de clientes">
+            <button type="button" class="boton-paginacion" [disabled]="paginaActual() <= 1"
+              (click)="paginaAnterior()">Anterior</button>
+            <span>{{ paginaActual() }}</span>
+            <button type="button" class="boton-paginacion" [disabled]="paginaActual() >= totalPaginas()"
+              (click)="paginaSiguiente()">Siguiente</button>
+          </nav>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie-pagina"><small>Repostería Vanabby - Sistema de Gestión</small></footer>
+</div>
+
+<app-cliente-form-modal (guardado)="operacionCompletada()" />
+<app-eliminar-cliente-modal (eliminado)="operacionCompletada()" />

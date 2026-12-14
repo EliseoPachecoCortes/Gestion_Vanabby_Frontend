@@ -1,0 +1,132 @@
+<dialog
+  #dialogo
+  class="modal-cliente"
+  [attr.aria-labelledby]="clienteEdicion() ? 'titulo-editar-cliente' : 'titulo-registrar-cliente'"
+>
+  <form class="formulario-cliente" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <header class="encabezado-modal">
+      <section class="titulo-modal">
+        <h2 [id]="clienteEdicion() ? 'titulo-editar-cliente' : 'titulo-registrar-cliente'">
+          {{ clienteEdicion() ? 'Editar cliente' : 'Registrar cliente' }}
+        </h2>
+        <p>
+          {{ clienteEdicion()
+            ? 'Modificación de datos generales, información de contacto y dirección.'
+            : 'Datos generales, información de contacto y dirección.' }}
+        </p>
+      </section>
+
+      <button type="button" class="boton-cerrar-modal" aria-label="Cerrar ventana" (click)="cerrar()">
+        &times;
+      </button>
+    </header>
+
+    <section class="contenido-modal" aria-label="Datos del cliente">
+      @if (clienteEdicion(); as cliente) {
+        <section class="seccion-formulario" aria-labelledby="titulo-identificacion-cliente">
+          <h3 id="titulo-identificacion-cliente">Identificación del cliente</h3>
+          <dl class="datos-cliente">
+            <dt>ID:</dt>
+            <dd>{{ cliente.cliente_id }}</dd>
+            <dt>Fecha de registro:</dt>
+            <dd><time [attr.datetime]="cliente.creado_en || null">{{ fechaRegistro() }}</time></dd>
+          </dl>
+        </section>
+      }
+
+      <section class="seccion-formulario" aria-labelledby="titulo-datos-cliente">
+        <h3 id="titulo-datos-cliente">
+          {{ clienteEdicion() ? 'Información general' : 'Datos del cliente' }}
+        </h3>
+
+        <fieldset class="grupo-formulario">
+          <legend>Información personal</legend>
+          <section class="campos-formulario">
+            <label for="cliente-nombre">Nombre</label>
+            <input id="cliente-nombre" name="nombre" type="text" class="campo-formulario"
+              maxlength="80" formControlName="nombre" required>
+
+            <label for="cliente-apellido-paterno">Apellido paterno</label>
+            <input id="cliente-apellido-paterno" name="ap_paterno" type="text" class="campo-formulario"
+              maxlength="60" formControlName="ap_paterno" required>
+
+            <label for="cliente-apellido-materno">Apellido materno</label>
+            <input id="cliente-apellido-materno" name="ap_materno" type="text" class="campo-formulario"
+              maxlength="60" formControlName="ap_materno" required>
+          </section>
+        </fieldset>
+
+        <fieldset class="grupo-formulario">
+          <legend>Información de contacto</legend>
+          <section class="campos-formulario">
+            <label for="cliente-telefono">Teléfono</label>
+            <input id="cliente-telefono" name="telefono" type="tel" class="campo-formulario"
+              maxlength="20" inputmode="numeric" autocomplete="tel" formControlName="telefono" required>
+
+            <label for="cliente-correo">Correo electrónico</label>
+            <input id="cliente-correo" name="correo" type="text" inputmode="email" class="campo-formulario"
+              maxlength="120" autocomplete="email" formControlName="correo" required>
+          </section>
+        </fieldset>
+      </section>
+
+      <section class="seccion-formulario" aria-labelledby="titulo-direccion-cliente">
+        <h3 id="titulo-direccion-cliente">Dirección del cliente</h3>
+        <fieldset class="grupo-formulario">
+          <legend>Información de dirección</legend>
+          <section class="campos-formulario">
+            <label for="cliente-alias">Alias de dirección</label>
+            <input id="cliente-alias" name="alias" type="text" class="campo-formulario" maxlength="40"
+              placeholder="Casa, trabajo, otra" formControlName="alias" required>
+
+            <label for="cliente-calle">Calle</label>
+            <input id="cliente-calle" name="calle" type="text" class="campo-formulario" maxlength="150"
+              formControlName="calle" required>
+
+            <label for="cliente-numero">Número</label>
+            <input id="cliente-numero" name="numero" type="text" class="campo-formulario" maxlength="20"
+              formControlName="numero" required>
+
+            <label for="cliente-colonia">Colonia</label>
+            <input id="cliente-colonia" name="colonia" type="text" class="campo-formulario" maxlength="100"
+              formControlName="colonia" required>
+
+            <label for="cliente-ciudad">Ciudad</label>
+            <input id="cliente-ciudad" name="ciudad" type="text" class="campo-formulario" maxlength="80"
+              formControlName="ciudad" required>
+
+            <label for="cliente-estado-geo">Estado</label>
+            <input id="cliente-estado-geo" name="estado_geo" type="text" class="campo-formulario" maxlength="80"
+              formControlName="estado_geo" required>
+
+            <label for="cliente-cp">Código postal</label>
+            <input id="cliente-cp" name="cp" type="text" class="campo-formulario" maxlength="10"
+              inputmode="numeric" formControlName="cp" required>
+
+            <label for="cliente-es-principal">Dirección principal</label>
+            <select id="cliente-es-principal" name="es_principal" class="campo-formulario"
+              formControlName="es_principal" required>
+              <option value="">Sin especificar</option>
+              <option value="1">Sí</option>
+              <option value="0">No</option>
+            </select>
+          </section>
+        </fieldset>
+      </section>
+
+      @if (mensaje()) {
+        <p class="mensaje-operacion" role="status" aria-live="polite">{{ mensaje() }}</p>
+      }
+    </section>
+
+    <footer class="pie-modal">
+      @if (!clienteEdicion()) {
+        <button type="button" class="boton-limpiar" (click)="limpiar()">Limpiar formulario</button>
+      }
+      <button type="button" class="boton-cancelar" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="boton-principal" [disabled]="enviando()">
+        {{ clienteEdicion() ? 'Guardar cambios' : 'Guardar cliente' }}
+      </button>
+    </footer>
+  </form>
+</dialog>

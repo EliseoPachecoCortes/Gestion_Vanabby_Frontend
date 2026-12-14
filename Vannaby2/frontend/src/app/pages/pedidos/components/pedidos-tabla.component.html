@@ -1,0 +1,50 @@
+<section class="card tabla-card">
+  <div class="tabla-head">
+    <h2>Pedidos <span class="badge badge-lilac" id="contadorPedidos">{{ pedidos().length }}</span></h2>
+    <div class="tabla-head__tools">
+      <select id="filtroEstado" class="mini-select" [ngModel]="filtroEstado()" (ngModelChange)="cambiarFiltroEstado($event)">
+        <option value="">Todos los estados</option>
+        @for (e of estados(); track e) { <option [value]="e">{{ e }}</option> }
+      </select>
+      <span class="muted small">Todos tus pedidos, en un solo lugar</span>
+    </div>
+  </div>
+
+  <div class="tabla-wrap zona-datos">
+    <table class="tabla">
+      <thead>
+        <tr><th>Pedido y Cliente</th><th>Entrega y Modalidad</th><th>Total</th><th>Estado</th><th>Prioridad</th><th>Acciones</th></tr>
+      </thead>
+      <tbody id="tbodyPedidos">
+        @for (p of lista(); track p.id) {
+          <tr>
+            <td><span class="ped-id">{{ p.folio }}</span><span class="ped-cliente">{{ p.cliente }}</span></td>
+            <td class="fecha-mod">{{ p.fecha | fechaCorta }} · {{ p.hora }} h<small>{{ p.modalidad }}</small></td>
+            <td><strong>{{ p.total | moneda }}</strong></td>
+            <td>
+              <select class="pill-select" [class]="'pill-select ' + claseEstado(p.estado)" [disabled]="p.estado === 'Cancelado' || soloLectura()"
+                      [ngModel]="p.estado" (ngModelChange)="estadoCambio.emit({ pedido: p, valor: $event })">
+                @for (e of opcionesEstado(p); track e) { <option [value]="e">{{ e }}</option> }
+              </select>
+            </td>
+            <td>
+              <select [class]="'pill-select ' + clasePrioridad(p.prioridad)" [disabled]="p.estado === 'Cancelado' || soloLectura()"
+                      [ngModel]="p.prioridad" (ngModelChange)="prioridadCambio.emit({ pedido: p, valor: $event })">
+                @for (x of prioridades(); track x) { <option [value]="x">{{ x }}</option> }
+              </select>
+            </td>
+            <td class="acciones">
+              <button class="btn-icon" title="Editar pedido" [disabled]="p.estado === 'Cancelado' || soloLectura()" (click)="editar.emit(p)"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+              <button class="btn-icon" title="Cancelar pedido" [disabled]="p.estado === 'Cancelado' || soloLectura()" (click)="cancelar.emit(p)"><i class="bi bi-trash" aria-hidden="true"></i></button>
+              <button class="btn-icon" title="Ver comprobante" (click)="ver.emit(p)"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="muted" style="text-align:center;padding:30px">Sin pedidos para este filtro.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tabla-foot muted small"><span id="pieTabla">Mostrando {{ lista().length }} de {{ pedidos().length }} pedidos</span><span>Página 1 de 1</span></div>
+</section>

@@ -1,0 +1,134 @@
+<!-- Registro y edición -->
+            <section
+                id="vista-formulario"
+                class="vista-envios"
+                aria-labelledby="titulo-formulario"
+                hidden
+            >
+
+                <header class="encabezado-pagina">
+
+                    <button type="button" class="boton-volver" data-ir="listado">
+                        ← Volver a envíos
+                    </button>
+
+                    <h1 id="titulo-formulario">Registrar envío</h1>
+
+                    <p id="descripcion-formulario">
+                        Asignar una entrega a partir de un pedido existente.
+                    </p>
+
+                </header>
+
+                <form id="formulario-envio" class="tarjeta-formulario">
+
+                    <header class="encabezado-tarjeta">
+                        <h2 id="titulo-datos-envio">Información del envío</h2>
+                    </header>
+
+                    <fieldset class="campos-envio">
+
+                        <legend class="titulo-oculto">Datos de la entrega</legend>
+
+                        <label for="envio-pedido">
+                            Pedido
+                            <select id="envio-pedido" name="pedido" required>
+                                <option value="">Selecciona un pedido</option>
+                            </select>
+                        </label>
+
+                        <label for="envio-cliente">
+                            Cliente
+                            <input
+                                type="text"
+                                id="envio-cliente"
+                                name="cliente"
+                                readonly
+                            >
+                        </label>
+
+                        <label for="envio-direccion">
+                            Dirección de entrega
+                            <input
+                                type="text"
+                                id="envio-direccion"
+                                name="direccion"
+                                required
+                            >
+                        </label>
+
+                        <label for="envio-telefono">
+                            Teléfono
+                            <input
+                                type="tel"
+                                id="envio-telefono"
+                                name="telefono"
+                            >
+                        </label>
+
+                        <label for="envio-fecha">
+                            Fecha de entrega
+                            <input
+                                type="date"
+                                id="envio-fecha"
+                                name="fecha"
+                                required
+                            >
+                        </label>
+
+                        <label for="envio-hora">
+                            Hora estimada
+                            <input
+                                type="time"
+                                id="envio-hora"
+                                name="hora"
+                                required
+                            >
+                        </label>
+
+                        <label for="envio-repartidor">
+                            Repartidor asignado
+                            <select
+                                id="envio-repartidor"
+                                name="repartidor"
+                                required
+                            >
+                                <option value="">Selecciona un repartidor</option>
+                            </select>
+                        </label>
+
+                        <label for="envio-observaciones">
+                            Observaciones (opcional)
+                            <textarea
+                                id="envio-observaciones"
+                                name="observaciones"
+                                rows="3"
+                                placeholder="Indicaciones para la entrega"
+                            ></textarea>
+                        </label>
+
+                    </fieldset>
+
+                    <footer class="pie-tarjeta">
+
+                        <button
+                            type="button"
+                            class="boton-secundario"
+                            data-ir="listado"
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="guardar-formulario"
+                            class="boton-principal"
+                        >
+                            Registrar envío
+                        </button>
+
+                    </footer>
+
+                </form>
+
+            </section>

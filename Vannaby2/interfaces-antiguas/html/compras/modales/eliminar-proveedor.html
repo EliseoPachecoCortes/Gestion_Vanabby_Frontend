@@ -1,0 +1,65 @@
+
+<dialog
+    id="eliminar-proveedor"
+    class="modal-compra modal-confirmacion"
+    aria-labelledby="titulo-eliminar-proveedor"
+    aria-describedby="descripcion-eliminar-proveedor"
+>
+    <article class="contenido-confirmacion">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-eliminar-proveedor">
+                Eliminar proveedor
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="eliminar-proveedor"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <p id="descripcion-eliminar-proveedor">
+                ¿Estás seguro de que deseas eliminar este proveedor?
+            </p>
+
+            <p
+                id="nombre-proveedor-eliminar"
+                class="nombre-confirmacion"
+            ></p>
+
+            <p class="advertencia-eliminacion">
+                Esta acción no se puede deshacer.
+            </p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="eliminar-proveedor"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="confirmar-eliminar-proveedor"
+                class="boton-eliminar"
+            >
+                Eliminar
+            </button>
+
+        </footer>
+
+    </article>
+</dialog>

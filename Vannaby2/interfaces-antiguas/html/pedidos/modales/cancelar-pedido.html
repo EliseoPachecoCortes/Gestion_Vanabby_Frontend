@@ -1,0 +1,123 @@
+
+<dialog
+    id="cancelar-pedido"
+    class="modal-pedidos"
+    aria-labelledby="titulo-cancelar-pedido"
+    aria-describedby="descripcion-cancelar-pedido"
+>
+    <article class="contenido-confirmacion">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-cancelar-pedido">
+                Cancelar pedido
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="cancelar-pedido"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <span class="icono-advertencia" aria-hidden="true">⚠</span>
+
+            <p id="descripcion-cancelar-pedido">
+                ¿Estás seguro de que deseas cancelar este pedido?
+            </p>
+
+            <p id="cancelar-identificador" class="pedido-confirmacion"></p>
+
+            <fieldset class="grupo-formulario">
+
+                <legend>Motivo de cancelación</legend>
+
+                <section class="opciones-cancelacion">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="motivo-cancelacion"
+                            value="Cliente solicitó cancelación"
+                            checked
+                        >
+                        Cliente solicitó cancelación
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="motivo-cancelacion"
+                            value="Falta de insumos"
+                        >
+                        Falta de insumos
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="motivo-cancelacion"
+                            value="Problema con la entrega"
+                        >
+                        Problema con la entrega
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="motivo-cancelacion"
+                            value="Otro"
+                        >
+                        Otro
+                    </label>
+
+                </section>
+
+            </fieldset>
+
+            <label class="campo-comentario" for="comentario-cancelacion">
+                Comentario adicional (opcional)
+
+                <textarea
+                    id="comentario-cancelacion"
+                    name="comentario"
+                    class="campo-formulario"
+                    rows="3"
+                    placeholder="Escribe el motivo o agrega más detalles..."
+                ></textarea>
+            </label>
+
+            <p class="advertencia-cancelacion">
+                Esta acción no se puede deshacer.
+            </p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-secundario"
+                data-cerrar-modal="cancelar-pedido"
+            >
+                Volver
+            </button>
+
+            <button
+                type="button"
+                id="confirmar-cancelacion-pedido"
+                class="boton-confirmar-cancelacion"
+            >
+                Confirmar cancelación
+            </button>
+
+        </footer>
+
+    </article>
+</dialog>

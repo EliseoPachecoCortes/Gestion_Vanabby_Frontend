@@ -1,0 +1,3 @@
+ALTER TABLE vanabby.envio
+    ADD COLUMN IF NOT EXISTS latitud NUMERIC(9,6),
+    ADD COLUMN IF NOT EXISTS longitud NUMERIC(9,6);

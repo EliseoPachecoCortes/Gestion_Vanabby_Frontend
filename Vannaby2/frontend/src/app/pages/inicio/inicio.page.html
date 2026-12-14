@@ -1,0 +1,77 @@
+<!-- Navegación lateral -->
+<aside class="barra-lateral">
+  <a class="marca" routerLink="/inicio" aria-label="Vanabby, página principal">
+    <strong>VANABBY</strong>
+    <small>Repostería</small>
+  </a>
+  <nav class="navegacion-principal" aria-label="Navegación principal">
+    <a class="enlace-inicio" routerLink="/inicio" aria-current="page">
+      <i class="bi bi-house-door" aria-hidden="true"></i>
+      <span>Inicio</span>
+    </a>
+  </nav>
+</aside>
+
+<div class="estructura-principal">
+  <header class="barra-superior">
+    <section class="perfil-usuario" aria-label="Sesión actual">
+      <i class="bi bi-person-circle icono-perfil" aria-hidden="true"></i>
+      <p class="datos-usuario">
+        <strong>{{ auth.usuario()?.nombre }}</strong>
+        <small>{{ auth.rolEtiqueta() }}</small>
+      </p>
+    </section>
+    <time class="fecha-actual">{{ hoy | fechaCorta }}</time>
+    <a class="cerrar-sesion" href="/login" aria-label="Cerrar sesión" title="Cerrar sesión" (click)="cerrarSesion($event)">
+      <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+    </a>
+  </header>
+
+  <main class="contenido-principal container-fluid">
+    <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+      <h1 id="titulo-bienvenida">Bienvenido al sistema Vanabby</h1>
+      <p>Panel de Control · {{ auth.rolEtiqueta() }}</p>
+    </section>
+
+    <section class="seccion-modulos" aria-label="Módulos del sistema">
+      <div #carrusel id="carrusel-modulos" class="carousel slide">
+        <div class="carousel-inner">
+          @for (grupo of paginasModulos(); track $index) {
+            <div class="carousel-item" [class.active]="$index === 0">
+              <nav class="cuadricula-modulos" aria-label="Módulos autorizados">
+                @for (mod of grupo; track mod.ruta) {
+                  <a [routerLink]="'/' + mod.ruta" class="tarjeta-modulo" [class]="mod.clase">
+                    <i class="bi" [class]="mod.icono" aria-hidden="true"></i>
+                    <span>{{ mod.etiqueta }}</span>
+                  </a>
+                }
+              </nav>
+            </div>
+          }
+        </div>
+
+        @if (paginasModulos().length > 1) {
+          <button class="carousel-control-prev control-carrusel" type="button" aria-label="Módulos anteriores" (click)="prev()">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="carousel-control-next control-carrusel" type="button" aria-label="Módulos siguientes" (click)="next()">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="seccion-destacados" aria-labelledby="titulo-destacados">
+      <header class="encabezado-destacados">
+        <h2 id="titulo-destacados">Productos Destacados</h2>
+      </header>
+      <div class="row">
+        <div class="col-12 destacados-vacios" role="status">
+          <i class="bi bi-box" aria-hidden="true"></i>
+          <strong>No hay productos destacados disponibles.</strong>
+          <span>Esta sección mostrará productos cuando exista una fuente de datos verificada.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

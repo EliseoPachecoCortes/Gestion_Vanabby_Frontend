@@ -1,0 +1,204 @@
+
+<dialog
+    id="registrar-proveedor"
+    class="modal-compra"
+    aria-labelledby="titulo-proveedor"
+>
+    <form
+        id="formulario-proveedor"
+        class="formulario-proveedor"
+        method="post"
+    >
+        <input
+            type="hidden"
+            id="proveedor-id"
+            name="id"
+        >
+
+        <header class="encabezado-modal">
+            <h2 id="titulo-proveedor">Registrar proveedor</h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="registrar-proveedor"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+        </header>
+
+        <section class="contenido-modal">
+
+            <fieldset class="grupo-formulario">
+                <legend>Información del proveedor</legend>
+
+                <section class="campos-formulario">
+
+                    <label for="proveedor-nombre">Nombre</label>
+                    <input
+                        type="text"
+                        id="proveedor-nombre"
+                        name="nombre"
+                        class="campo-formulario"
+                        maxlength="120"
+                        required
+                    >
+
+                    <label for="proveedor-telefono">Teléfono</label>
+                    <input
+                        type="tel"
+                        id="proveedor-telefono"
+                        name="telefono"
+                        class="campo-formulario"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                    <label for="proveedor-correo">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="proveedor-correo"
+                        name="correo"
+                        class="campo-formulario"
+                        maxlength="150"
+                        required
+                    >
+
+                </section>
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+                <legend>Domicilio del proveedor</legend>
+
+                <section class="campos-formulario">
+
+                    <label for="proveedor-calle">Calle</label>
+                    <input
+                        type="text"
+                        id="proveedor-calle"
+                        name="calle"
+                        class="campo-formulario"
+                    >
+
+                    <label for="proveedor-colonia">Colonia</label>
+                    <input
+                        type="text"
+                        id="proveedor-colonia"
+                        name="colonia"
+                        class="campo-formulario"
+                    >
+
+                    <label for="proveedor-numero-exterior">
+                        Número exterior
+                    </label>
+                    <input
+                        type="text"
+                        id="proveedor-numero-exterior"
+                        name="numero-exterior"
+                        class="campo-formulario"
+                    >
+
+                    <label for="proveedor-numero-interior">
+                        Número interior
+                    </label>
+                    <input
+                        type="text"
+                        id="proveedor-numero-interior"
+                        name="numero-interior"
+                        class="campo-formulario"
+                    >
+
+                    <label for="proveedor-codigo-postal">
+                        Código postal
+                    </label>
+                    <input
+                        type="text"
+                        id="proveedor-codigo-postal"
+                        name="codigo-postal"
+                        class="campo-formulario"
+                        inputmode="numeric"
+                        pattern="[0-9]{5}"
+                        maxlength="5"
+                    >
+
+                    <label for="proveedor-municipio">Municipio</label>
+                    <input
+                        type="text"
+                        id="proveedor-municipio"
+                        name="municipio"
+                        class="campo-formulario"
+                    >
+
+                    <label for="proveedor-estado">Estado</label>
+                    <input
+                        type="text"
+                        id="proveedor-estado"
+                        name="estado"
+                        class="campo-formulario"
+                    >
+
+                </section>
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+                <legend>Insumos relacionados</legend>
+
+                <section class="campos-formulario">
+
+                    <label for="proveedor-categoria">Categoría</label>
+                    <select
+                        id="proveedor-categoria"
+                        name="categoria"
+                        class="campo-formulario"
+                        required
+                    >
+                        <option value="">Selecciona una categoría</option>
+                    </select>
+
+                    <label for="proveedor-insumo">Insumo</label>
+                    <select
+                        id="proveedor-insumo"
+                        name="insumo"
+                        class="campo-formulario"
+                    >
+                        <option value="">Selecciona un insumo</option>
+                    </select>
+
+                </section>
+            </fieldset>
+
+            <p
+                id="mensaje-proveedor"
+                class="mensaje-operacion"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="registrar-proveedor"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                id="guardar-proveedor"
+                class="boton-principal"
+            >
+                Guardar proveedor
+            </button>
+
+        </footer>
+    </form>
+</dialog>
+

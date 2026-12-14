@@ -1,0 +1,26 @@
+<vb-shell>
+  <section class="banner">
+    <div><h1>¡Hola {{ auth.usuario()?.nombre }}!</h1><p>Panel de Control de Pedidos</p></div>
+    @if (auth.tiene('PEDIDOS_GESTIONAR')) {
+      <button class="btn btn-green" (click)="abrirRegistro()"><i class="bi bi-person-plus" aria-hidden="true"></i> Registrar Pedido</button>
+    }
+  </section>
+
+  <app-pedidos-tabla
+    [pedidos]="svc.pedidos()" [estados]="svc.estados()" [prioridades]="svc.prioridades()" [soloLectura]="!auth.tiene('PEDIDOS_GESTIONAR')"
+    (estadoCambio)="cambiarEstado($event.pedido, $event.valor)" (prioridadCambio)="cambiarPrioridad($event.pedido, $event.valor)"
+    (filtroEstadoCambio)="filtrarEstado($event)"
+    (editar)="abrirRegistro($event)" (cancelar)="cancelando.set($event)" (ver)="consultarPedido($event)" />
+</vb-shell>
+
+@if (formPedido(); as fp) {
+  <app-pedido-form-modal
+    [pedido]="fp.editando" [clientes]="svc.clientes()" [productos]="svc.productos()" [prioridades]="svc.prioridades()"
+    (guardado)="guardar(fp.editando, $event)" (cerrar)="formPedido.set(null)" />
+}
+@if (cancelando(); as p) {
+  <app-cancelar-pedido-modal [pedido]="p" (confirmado)="cancelar(p, $event)" (cerrar)="cancelando.set(null)" />
+}
+@if (verPedido(); as p) {
+  <app-comprobante-modal [pedido]="p" [cliente]="svc.cliente(p.clienteId)" [productos]="svc.productos()" (cerrar)="verPedido.set(null)" />
+}

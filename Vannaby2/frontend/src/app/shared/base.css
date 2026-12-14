@@ -1,0 +1,300 @@
+/* ===== VANABBY · Estilos base compartidos ===== */
+html.vanabby-integrated {
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --sidebar: #f1f1f8;
+  --line: #e7e5ee;
+  --text: #1f1b2e;
+  --muted: #7b7890;
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --lilac: #e0dcf0;
+  --lilac-soft: #efeaf9;
+  --green: #cfeedd;
+  --green-text: #1b7a4b;
+  --orange: #fde9c4;
+  --orange-text: #a05a00;
+  --red: #fcd9d9;
+  --red-text: #c0262d;
+  --blue: #dbe8fd;
+  --blue-text: #1f5fbf;
+  --salmon: #f6a99a;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(40, 30, 80, 0.08);
+}
+
+html.vanabby-integrated * { box-sizing: border-box; margin: 0; padding: 0; }
+html.vanabby-integrated, html.vanabby-integrated body { height: 100%; }
+html.vanabby-integrated body {
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+html.vanabby-integrated button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+html.vanabby-integrated input, html.vanabby-integrated select, html.vanabby-integrated textarea { font-family: inherit; font-size: 13px; color: var(--text); }
+html.vanabby-integrated a { color: inherit; text-decoration: none; }
+html.vanabby-integrated [hidden] { display: none !important; }
+html.vanabby-integrated .visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* ---------- Layout ---------- */
+html.vanabby-integrated .app { display: grid; grid-template-columns: 80px 1fr; min-height: 100vh; }
+html.vanabby-integrated .sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 14px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+html.vanabby-integrated .side-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; font-weight: 600; padding: 10px 12px;
+  border-radius: 12px; background: #e4e4ee;
+}
+html.vanabby-integrated .side-btn span { font-size: 20px; }
+html.vanabby-integrated .main { display: flex; flex-direction: column; min-width: 0; }
+html.vanabby-integrated .topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 12px 24px; gap: 16px;
+}
+html.vanabby-integrated .brand { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .5px; }
+html.vanabby-integrated .brand small { display: block; font-size: 9px; font-weight: 400; }
+html.vanabby-integrated .topbar__title { font-weight: 700; font-size: 16px; flex: 1; }
+html.vanabby-integrated .topbar__user { display: flex; align-items: center; gap: 14px; }
+html.vanabby-integrated .avatar-circle {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #1f1b2e; color: #fff; display: grid; place-items: center; font-size: 16px;
+}
+html.vanabby-integrated .user-info { line-height: 1.2; }
+html.vanabby-integrated .user-info strong { font-size: 13px; display: block; }
+html.vanabby-integrated .user-info small {
+  background: #ececf2; color: var(--muted); border-radius: 6px; padding: 1px 6px; font-size: 10px;
+}
+html.vanabby-integrated .topbar__date { border-left: 1px solid var(--line); padding-left: 14px; font-weight: 600; }
+html.vanabby-integrated .btn-salir { font-size: 18px; padding: 4px 8px; border-radius: 8px; }
+html.vanabby-integrated .btn-salir:hover { background: var(--lilac-soft); }
+html.vanabby-integrated .content { padding: 22px 28px 40px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+/* ---------- Componentes ---------- */
+html.vanabby-integrated .banner {
+  background: var(--lilac); border-radius: var(--radius);
+  padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 18px;
+}
+html.vanabby-integrated .banner h1 { font-size: 18px; color: #3b2f6b; }
+html.vanabby-integrated .banner p { color: #5b4f8f; font-size: 12px; }
+html.vanabby-integrated .card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+}
+html.vanabby-integrated .card h2, html.vanabby-integrated .card h3 { font-size: 15px; margin-bottom: 10px; }
+html.vanabby-integrated .muted { color: var(--muted); }
+html.vanabby-integrated .small { font-size: 12px; }
+
+html.vanabby-integrated .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 13px;
+  transition: filter .15s, transform .05s;
+}
+html.vanabby-integrated .btn:hover { filter: brightness(.96); }
+html.vanabby-integrated .btn:active { transform: scale(.98); }
+html.vanabby-integrated .btn-primary { background: var(--primary); color: #fff; }
+html.vanabby-integrated .btn-primary:hover { background: var(--primary-dark); filter: none; }
+html.vanabby-integrated .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: #fff; }
+html.vanabby-integrated .btn-green { background: var(--green); color: var(--green-text); }
+html.vanabby-integrated .btn-salmon { background: var(--salmon); color: #7a2a1a; }
+html.vanabby-integrated .btn-light { background: #ececf2; }
+html.vanabby-integrated .btn-danger { background: #dc2626; color: #fff; }
+html.vanabby-integrated .btn-icon { width: 30px; height: 30px; border-radius: 8px; background: #f0eef6; display: inline-grid; place-items: center; font-size: 14px; }
+html.vanabby-integrated .btn-icon:hover { background: var(--lilac); }
+
+html.vanabby-integrated .badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+html.vanabby-integrated .badge-green { background: var(--green); color: var(--green-text); }
+html.vanabby-integrated .badge-orange { background: var(--orange); color: var(--orange-text); }
+html.vanabby-integrated .badge-red { background: var(--red); color: var(--red-text); }
+html.vanabby-integrated .badge-blue { background: var(--blue); color: var(--blue-text); }
+html.vanabby-integrated .badge-lilac { background: var(--lilac); color: #5a3fc0; }
+
+html.vanabby-integrated .field { display: flex; flex-direction: column; gap: 4px; }
+html.vanabby-integrated .field label { font-size: 11px; font-weight: 600; color: var(--muted); }
+html.vanabby-integrated .field input, html.vanabby-integrated .field select, html.vanabby-integrated .field textarea {
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: #fff; width: 100%;
+}
+html.vanabby-integrated .field input:focus, html.vanabby-integrated .field select:focus, html.vanabby-integrated .field textarea:focus {
+  outline: 2px solid var(--lilac); border-color: var(--primary);
+}
+html.vanabby-integrated .field input[readonly] { background: #f4f3f7; color: var(--muted); }
+html.vanabby-integrated .field .error { color: var(--red-text); font-size: 11px; min-height: 13px; }
+html.vanabby-integrated .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+
+html.vanabby-integrated table.tabla { width: 100%; border-collapse: collapse; }
+html.vanabby-integrated .tabla th {
+  text-align: left; font-size: 11px; color: var(--muted); font-weight: 600;
+  padding: 10px 12px; background: #faf8f4; border-bottom: 1px solid var(--line);
+}
+html.vanabby-integrated .tabla td { padding: 11px 12px; border-bottom: 1px solid #f0eef4; font-size: 13px; vertical-align: middle; }
+html.vanabby-integrated .tabla tr:last-child td { border-bottom: none; }
+
+/* ---------- Modales ---------- */
+html.vanabby-integrated .modal-overlay {
+  position: fixed; inset: 0; background: rgba(30, 25, 50, .45);
+  display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+}
+html.vanabby-integrated .modal {
+  background: #fff; border-radius: 18px; width: 100%; max-width: 480px;
+  max-height: 92vh; overflow: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+  animation: pop .15s ease-out;
+}
+html.vanabby-integrated .modal--lg { max-width: 760px; }
+html.vanabby-integrated .modal__head {
+  background: var(--lilac); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+  font-weight: 700; color: #3b2f6b;
+}
+html.vanabby-integrated .modal__head button { font-size: 18px; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
+html.vanabby-integrated .modal__body { padding: 18px 20px; }
+html.vanabby-integrated .modal__foot { padding: 12px 20px 18px; display: flex; justify-content: space-between; gap: 10px; }
+html.vanabby-integrated .modal__foot.end { justify-content: flex-end; }
+html.vanabby-integrated .modal-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--red); display: grid; place-items: center; margin-bottom: 8px; }
+@keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+
+html.vanabby-integrated #toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 200; max-width: calc(100vw - 32px); }
+html.vanabby-integrated .toast {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; color: var(--text); padding: 11px 16px 11px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; min-width: 220px; max-width: 360px;
+  border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.14); animation: pop .2s;
+}
+html.vanabby-integrated .toast::before { content: ''; width: 8px; height: 8px; min-width: 8px; border-radius: 50%; }
+
+html.vanabby-integrated .toast.crear, html.vanabby-integrated .toast.ok { background: var(--green); color: var(--green-text); border-color: #b7e5cb; }
+html.vanabby-integrated .toast.crear::before, html.vanabby-integrated .toast.ok::before { background: var(--green-text); }
+
+html.vanabby-integrated .toast.actualizar { background: var(--blue); color: var(--blue-text); border-color: #c3d8f9; }
+html.vanabby-integrated .toast.actualizar::before { background: var(--blue-text); }
+
+html.vanabby-integrated .toast.estado { background: var(--orange); color: var(--orange-text); border-color: #f6dba0; }
+html.vanabby-integrated .toast.estado::before { background: var(--orange-text); }
+
+html.vanabby-integrated .toast.eliminar { background: var(--red); color: var(--red-text); border-color: #f5bcbc; }
+html.vanabby-integrated .toast.eliminar::before { background: var(--red-text); }
+
+html.vanabby-integrated .toast.error { background: #c0262d; color: #fff; border-color: transparent; }
+html.vanabby-integrated .toast.error::before { background: #fff; }
+
+/* ---------- Estado vacío (listas/tablas sin datos precargados) ---------- */
+html.vanabby-integrated .sin-registros {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 52px 20px; color: var(--muted); text-align: center;
+}
+html.vanabby-integrated .sin-registros .bi { font-size: 26px; opacity: .55; margin-bottom: 4px; }
+html.vanabby-integrated .sin-registros strong { font-size: 13px; color: var(--text); font-weight: 700; }
+html.vanabby-integrated .sin-registros small { font-size: 12px; }
+
+/* ---------- Tabla responsiva (evita desbordes en pantallas pequeñas) ---------- */
+html.vanabby-integrated .tabla-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+html.vanabby-integrated .tabla-scroll table.tabla { min-width: 640px; }
+
+/* ---------- Simetría de botones/controles en barras de herramientas ---------- */
+html.vanabby-integrated .fila-acciones { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Tarjetas KPI (antes solo vivían en monitoreo.page.css; ahora son compartidas) ---------- */
+html.vanabby-integrated .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+html.vanabby-integrated .kpis3 { grid-template-columns: repeat(3, 1fr); }
+html.vanabby-integrated .kpi { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+html.vanabby-integrated .kpi.alert { background: #fdeaea; border-color: #f5c6c6; }
+html.vanabby-integrated .ico { font-size: 22px; background: var(--lilac-soft); border-radius: 10px; width: 42px; height: 42px; display: grid; place-items: center; }
+html.vanabby-integrated .ico .bi { font-size: 20px; color: #4a3a8f; }
+html.vanabby-integrated .big { font-size: 22px; font-weight: 800; margin: 2px 0; }
+
+/* ---------- Paginación propia del sistema (reemplaza .pagination de Bootstrap) ---------- */
+html.vanabby-integrated .paginador { display: flex; align-items: center; gap: 4px; }
+html.vanabby-integrated .pagina-btn {
+  width: 30px; height: 30px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--muted);
+  display: inline-grid; place-items: center;
+}
+html.vanabby-integrated .pagina-btn:hover { background: var(--lilac-soft); color: var(--primary-dark); }
+html.vanabby-integrated .pagina-btn.activa { background: var(--primary); color: #fff; }
+html.vanabby-integrated .pagina-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+@media (max-width: 860px) {
+  html.vanabby-integrated .app { grid-template-columns: 60px 1fr; }
+  html.vanabby-integrated .content { padding: 16px; }
+  html.vanabby-integrated .form-grid { grid-template-columns: 1fr; }
+  html.vanabby-integrated .topbar__date, html.vanabby-integrated .user-info { display: none; }
+}
+
+/* ---------- Responsive estricto para barras de filtros/herramientas (768px) ---------- */
+@media (max-width: 768px) {
+  html.vanabby-integrated .tabla-head, html.vanabby-integrated .panel-head, html.vanabby-integrated .row-between, html.vanabby-integrated .filtros, html.vanabby-integrated .banner__actions, html.vanabby-integrated .tabla-head__tools, html.vanabby-integrated .fila-acciones, html.vanabby-integrated .banner {
+    flex-direction: column; align-items: stretch;
+  }
+  html.vanabby-integrated .tabla-head__tools, html.vanabby-integrated .filtros, html.vanabby-integrated .fila-acciones { width: 100%; }
+  html.vanabby-integrated .tabla-head__tools .btn, html.vanabby-integrated .filtros .btn, html.vanabby-integrated .fila-acciones .btn { flex: 1; }
+  html.vanabby-integrated .kpis, html.vanabby-integrated .kpis3 { grid-template-columns: 1fr; }
+  html.vanabby-integrated #toasts { left: 16px; right: 16px; align-items: stretch; }
+  html.vanabby-integrated .toast { max-width: none; }
+}
+
+@media print {
+  html.vanabby-integrated .sidebar, html.vanabby-integrated .topbar, html.vanabby-integrated .no-print { display: none !important; }
+}
+
+/* ---------- Ajustes según mockups ---------- */
+html.vanabby-integrated .sidebar { padding-top: 18px; }
+html.vanabby-integrated .side-btn { background: none; font-size: 12px; font-weight: 700; gap: 4px; padding: 0; }
+html.vanabby-integrated .side-btn span { width: 44px; height: 44px; border-radius: 12px; background: #e6e6ee; display: grid; place-items: center; font-size: 20px; filter: grayscale(1) brightness(.2); }
+html.vanabby-integrated .topbar { box-shadow: 0 1px 0 var(--line); }
+html.vanabby-integrated .brand { font-weight: 400; letter-spacing: 0; font-size: 14px; }
+html.vanabby-integrated .avatar-circle { filter: none; background: #fff; border: 2px solid #111; color: #111; }
+html.vanabby-integrated .banner h1 { color: #2b2540; }
+html.vanabby-integrated .banner p { color: #4d4668; }
+html.vanabby-integrated .tabla th { background: #f6f2e9; }
+html.vanabby-integrated .modal__head { background: var(--lilac); color: #2b2540; }
+html.vanabby-integrated .btn-primary { box-shadow: 0 1px 2px rgba(124, 58, 237, .25); }
+
+/* ---------- Marco compartido con el resto de módulos ---------- */
+html.vanabby-integrated { --primary: #8857ef; --primary-dark: #7043d5; }
+html.vanabby-integrated .app { grid-template-columns: 100px 1fr; }
+html.vanabby-integrated .sidebar { position: sticky; top: 0; height: 100vh; padding: 0 10px; align-items: stretch; gap: 0; background: #f5f4f9; }
+html.vanabby-integrated .marca { display: block; text-align: center; padding: 28px 0 24px; color: #77717e; }
+html.vanabby-integrated .marca strong { display: block; font-size: 16px; font-weight: 500; }
+html.vanabby-integrated .marca small { font-size: 10px; }
+html.vanabby-integrated .side-btn { background: #edebf3; border-radius: 12px; padding: 14px 8px; gap: 8px; font-size: 13px; font-weight: 600; color: #292633; }
+html.vanabby-integrated .side-btn:hover { background: var(--lilac-soft); color: var(--primary-dark); }
+html.vanabby-integrated .side-btn i { font-size: 22px; line-height: 1; }
+html.vanabby-integrated .side-btn span { width: auto; height: auto; background: none; filter: none; display: inline; font-size: 13px; }
+html.vanabby-integrated .topbar { min-height: 84px; justify-content: flex-end; padding: 0 24px; }
+html.vanabby-integrated .topbar__title { flex: 1; font-weight: 700; font-size: 16px; }
+html.vanabby-integrated .avatar-icon { font-size: 34px; line-height: 1; }
+html.vanabby-integrated .btn-salir { font-size: 22px; padding: 4px 8px; border-radius: 8px; color: #111; display: inline-grid; place-items: center; }
+@media (max-width: 860px) { html.vanabby-integrated .app { grid-template-columns: 70px 1fr; } html.vanabby-integrated .marca strong { font-size: 12px; } }
+
+/* ---------- Íconos de línea (Bootstrap Icons) como en los mockups ---------- */
+html.vanabby-integrated .bi { line-height: 1; vertical-align: -0.125em; }
+html.vanabby-integrated .btn-icon { color: #3a3650; }
+html.vanabby-integrated .btn-icon .bi { font-size: 14px; vertical-align: middle; }
+html.vanabby-integrated .btn-icon:hover { color: var(--primary-dark); }
+html.vanabby-integrated .buscador-wrap { position: relative; }
+html.vanabby-integrated .buscador-wrap > .bi { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 14px; }
+html.vanabby-integrated .buscador-wrap > input { padding-left: 34px !important; }
+html.vanabby-integrated .icono-campo { position: relative; }
+html.vanabby-integrated .icono-campo input { padding-right: 36px; }
+html.vanabby-integrated .icono-campo > .bi { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+html.vanabby-integrated .icono-campo input::-webkit-calendar-picker-indicator { opacity: 0; position: absolute; right: 10px; top: 0; width: 40px; height: 100%; cursor: pointer; }
+html.vanabby-integrated .modal-icon .bi { font-size: 18px; color: var(--red-text); }
+
+
+html.vanabby-integrated input[type="date"] { position: relative; padding-right: 36px; }
+html.vanabby-integrated input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  margin: 0; cursor: pointer;
+}

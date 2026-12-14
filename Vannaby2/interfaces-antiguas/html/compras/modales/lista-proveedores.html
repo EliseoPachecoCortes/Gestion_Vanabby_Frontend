@@ -1,0 +1,112 @@
+
+<dialog
+    id="lista-proveedores"
+    class="modal-compra modal-amplio"
+    aria-labelledby="titulo-lista-proveedores"
+>
+    <article class="contenido-modal-proveedores">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-lista-proveedores">
+                Proveedores registrados
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="lista-proveedores"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal" aria-label="Listado de proveedores">
+
+            <section class="contenedor-tabla">
+
+                <table class="tabla-proveedores">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Correo</th>
+                            <th scope="col">Teléfono</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-proveedores"></tbody>
+
+                </table>
+
+            </section>
+
+            <p
+                id="estado-proveedores"
+                class="estado-vacio"
+                role="status"
+            >
+                No hay proveedores registrados.
+            </p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <p id="contador-proveedores">
+                0 proveedores registrados
+            </p>
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="lista-proveedores"
+            >
+                Cerrar
+            </button>
+
+        </footer>
+
+        <!-- Plantilla reutilizable -->
+        <template id="plantilla-proveedor">
+
+            <tr class="fila-proveedor">
+
+                <td class="proveedor-nombre"></td>
+
+                <td class="proveedor-correo"></td>
+
+                <td class="proveedor-telefono"></td>
+
+                <td class="proveedor-categoria"></td>
+
+                <td class="acciones-proveedor">
+
+                    <button
+                        type="button"
+                        class="boton-editar"
+                        data-accion="editar-proveedor"
+                    >
+                        Editar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="boton-eliminar"
+                        data-accion="eliminar-proveedor"
+                    >
+                        Eliminar
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </template>
+
+    </article>
+</dialog>

@@ -1,0 +1,32 @@
+<vb-modal (cerrar)="cerrar.emit()">
+  <div class="modal">
+    @if (pedido(); as p) {
+      <div class="modal__head"><span style="margin:auto">Comprobante de Pedido #{{ p.folio }}</span><button type="button" (click)="cerrar.emit()">×</button></div>
+      <div class="modal__body ticket">
+        <h2>VANABBY</h2>
+        <div class="sub">Repostería</div>
+        <div class="sub">Pedido #{{ p.folio }} · Entrega {{ p.fecha | fechaCorta }}, {{ p.hora }} h</div>
+        <hr>
+        <div><strong>Cliente:</strong> {{ p.cliente }}</div>
+        <div><strong>Teléfono:</strong> {{ cliente()?.telefono }}</div>
+        <div><strong>Dirección:</strong> {{ direccion() }}</div>
+        <div><strong>Modalidad:</strong> {{ p.modalidad }}</div>
+        <hr>
+        <div class="fila muted small"><span>CANT. / DESCRIPCIÓN</span><span>IMPORTE</span></div>
+        @for (i of p.items; track $index) {
+          <div class="fila"><span>{{ i.cantidad }} × {{ producto(i.productoId)?.nombre }}</span><span>{{ i.precio * i.cantidad | moneda }}</span></div>
+        }
+        <hr>
+        <div class="fila"><span>Subtotal:</span><span>{{ p.subtotal | moneda }}</span></div>
+        <div class="fila"><span>Envío (Oaxaca, Oaxaca):</span><span>{{ p.costoEnvio | moneda }}</span></div>
+        <div class="fila total"><span>TOTAL MXN:</span><span>{{ p.total | moneda }}</span></div>
+        <div class="muted small" style="text-align:right">IVA incluido</div>
+        <div class="qr"><span [innerHTML]="qrHtml()"></span><small>QR ilustrativo · No funcional</small></div>
+      </div>
+    }
+    <div class="modal__foot end no-print">
+      <button class="btn btn-salmon" (click)="cerrar.emit()">Cerrar</button>
+      <button class="btn btn-green" (click)="imprimir()">Imprimir</button>
+    </div>
+  </div>
+</vb-modal>

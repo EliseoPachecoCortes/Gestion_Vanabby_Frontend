@@ -1,0 +1,16 @@
+<router-outlet />
+
+@if (avisosApi.fallos().length) {
+  <aside role="alert"
+    style="position:fixed;bottom:16px;right:16px;z-index:10000;
+           background:#fff5e5;color:#704600;border:1px solid #d9b477;
+           border-radius:8px;padding:14px;max-width:min(440px,90vw);
+           max-height:35vh;overflow:auto;font:14px Arial,sans-serif;">
+    <strong>Información no disponible</strong>
+    <p>El servidor no pudo atender las siguientes consultas (HTTP 404).
+       Los datos mostrados pueden estar incompletos.</p>
+    @for (ruta of avisosApi.fallos(); track ruta) {
+      <div>{{ ruta }}</div>
+    }
+  </aside>
+}

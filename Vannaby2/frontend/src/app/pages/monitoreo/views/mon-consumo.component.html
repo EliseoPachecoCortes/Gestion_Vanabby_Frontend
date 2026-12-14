@@ -1,0 +1,40 @@
+<section class="view" id="v-consumo">
+  <button class="link-back" (click)="mon.ir('v-almacen')">← Volver a Monitoreo de Almacén</button>
+  <p class="muted small">Harina de Trigo · #INS-004 · Categoría: Harinas y derivados · Sincronizado · 13 Oct 2026, 14:30</p>
+  <h2 class="mb">Harina de Trigo <span class="badge badge-red">• Nivel Crítico · 15%</span></h2>
+  <div class="kpis kpis3">
+    <div class="card kpi"><div><small class="muted">Stock Actual</small><div class="big red">15 kg</div><small class="muted">Mínimo recomendado: 50 kg</small></div><span class="ico"><i class='bi bi-exclamation-triangle' aria-hidden='true'></i></span></div>
+    <div class="card kpi"><div><small class="muted">Consumo Promedio Diario</small><div class="big">12 kg / día</div><small class="muted">Promedio últimos 30 días</small></div><span class="ico"><i class='bi bi-graph-up-arrow' aria-hidden='true'></i></span></div>
+    <div class="card kpi"><div><small class="muted">Días de Autonomía Restantes</small><div class="big red" id="autonomia">{{ mon.autonomia }}</div><small class="red small">▲ Reabastecimiento urgente</small></div><span class="ico"><i class='bi bi-calendar-check' aria-hidden='true'></i></span></div>
+  </div>
+  <div class="two-col">
+    <div class="card"><h3>Consumo histórico · últimos 30 días</h3><div class="row-between"><p class="muted small">Consumo real vs umbral de reorden (solo lectura)</p><div class="leyenda-linea"><span><i style="background:#7c5cf0"></i>Consumo real</span><span><i style="background:#dc2626"></i>Umbral de reorden</span></div></div>
+      <div id="chartConsumo">
+        <svg class="chart-svg" [attr.viewBox]="'0 0 ' + mon.cW + ' ' + mon.cH" role="img" aria-label="Consumo histórico de harina">
+          @for (v of mon.cEjes; track v) {
+            <line x1="40" [attr.x2]="mon.cX2" [attr.y1]="mon.cy(v)" [attr.y2]="mon.cy(v)" stroke="#eceaf3"/>
+            <text x="34" [attr.y]="mon.cy(v) + 3" font-size="9" text-anchor="end" fill="#888">{{ v }} kg</text>
+          }
+          <line x1="40" [attr.x2]="mon.cX2" [attr.y1]="mon.cy(50)" [attr.y2]="mon.cy(50)" stroke="#dc2626" stroke-dasharray="5 4"/>
+          <text [attr.x]="mon.cW - 12" [attr.y]="mon.cy(50) - 5" font-size="9" text-anchor="end" fill="#dc2626">Umbral de reorden: 50 kg</text>
+          <polyline [attr.points]="mon.cPuntos" fill="none" stroke="#7c5cf0" stroke-width="2"/>
+          @for (e of mon.cFechas; track e.f) {
+            <text [attr.x]="e.x" [attr.y]="mon.cH - 10" font-size="9" text-anchor="middle" fill="#888">{{ e.f }}</text>
+          }
+        </svg>
+      </div></div>
+    <div>
+      <div class="card"><h3>Tiempo de entrega · Proveedores</h3>
+        <div id="proveedoresTiempo" class="zona-datos pad-sm">
+          @for (p of mon.proveedoresTiempo(); track p[0]) {
+          <div class="prov-row"><div class="row-between"><b>{{ p[0] }}</b><b [style.color]="p[3]">{{ p[1] }}</b></div><div class="bar"><i [style.width.%]="p[2]" [style.background]="p[3]"></i></div></div>
+          }
+        </div>
+        <div class="tip lilac small">Proveedor recomendado: Molinos del Sur · Lead time más corto para reposición urgente.</div></div>
+      <div class="card mt"><table class="tabla"><thead><tr><th>Lote</th><th>Cantidad</th><th>Caducidad</th><th>Estado</th></tr></thead><tbody>
+        <tr><td class="link">#LT-2241</td><td>8 kg</td><td>15 Oct 2026</td><td><span class="badge badge-orange">• 2 días</span></td></tr>
+        <tr><td class="link">#LT-2238</td><td>7 kg</td><td>18 Oct 2026</td><td><span class="badge badge-orange">• 5 días</span></td></tr>
+        <tr><td class="link">#LT-2235</td><td>0 kg</td><td>13 Oct 2026</td><td><span class="badge badge-red">• Agotado</span></td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>

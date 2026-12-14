@@ -1,0 +1,44 @@
+<section class="view" id="v-cliente-detalle">
+  <button class="link-back" (click)="mon.ir('v-clientes')">← Volver a Monitoreo de Clientes</button>
+  <div class="card perfil">
+    <div class="avatar-lg">AG</div>
+    <div><h2>Ana García</h2><span class="badge badge-lilac">• VIP / Recurrente</span><p class="muted small mt">ana.garcia&#64;email.com · 55 1234 5678</p></div>
+    <div class="perfil__k"><small class="muted">Lifetime Value</small><b>$12,450 MXN</b></div>
+    <div class="perfil__k"><small class="muted">Total Orders</small><b>8</b></div>
+    <div class="perfil__k"><small class="muted">Avg Ticket</small><b>$1,556 MXN</b></div>
+  </div>
+  <div class="two-col rev">
+    <div class="card"><div class="row-between"><h3>Historial de Pedidos</h3><span class="muted small">8 pedidos</span></div>
+      <div class="tabla-wrap zona-datos">
+      <table class="tabla"><thead><tr><th>Folio</th><th>Date</th><th>Items</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody id="tbodyHistorial">
+          @for (h of mon.historialCliente(); track h[0]) {
+          <tr><td class="link">{{ h[0] }}</td><td>{{ h[1] }}</td><td>{{ h[2] }}</td><td><b>{{ h[3] }}</b></td>
+            <td><span class="badge" [class.badge-green]="h[4] === 'Entregado'" [class.badge-lilac]="h[4] !== 'Entregado'">• {{ h[4] }}</span></td></tr>
+          }
+        </tbody></table>
+      </div>
+      <p class="muted small mt">Mostrando 4 de 8 pedidos</p></div>
+    <div class="card"><h3>Reseñas y preferencias</h3>
+      <div class="resena"><div class="avatar-sm">AG</div><div><b>Ana García</b> <span class="stars">★★★★★</span><br><small class="muted">13 Oct 2026 · Compra verificada</small></div></div>
+      <blockquote>“El Red Velvet tiene un sabor increíble… ¡Mi favorito! Siempre cuidan cada detalle.”<br><small class="rubros">Sabor <span class="stars">★★★★★</span> · Atención <span class="stars">★★★★★</span></small></blockquote>
+      <div class="two-col rev inner">
+        <div><h4>Productos favoritos</h4><div class="donut-wrap"><div class="donut" style="background:conic-gradient(#7c3aed 0 62.5%,#a78bfa 62.5% 87.5%,#ddd6fe 87.5% 100%)"></div>
+          <ul class="leyenda"><li><i style="background:#7c3aed"></i>Red Velvet 62.5%</li><li><i style="background:#a78bfa"></i>Cupcakes 25%</li><li><i style="background:#ddd6fe"></i>Otros 12.5%</li></ul></div></div>
+        <div><h4>Historial de calificación</h4>
+          <div id="chartRating">
+            <svg class="chart-svg" [attr.viewBox]="'0 0 ' + mon.rW + ' ' + mon.rH">
+              @for (v of mon.rEjes; track v) {
+                <line x1="22" [attr.x2]="mon.rW - 8" [attr.y1]="mon.ry(v)" [attr.y2]="mon.ry(v)" stroke="#eceaf3"/>
+                <text x="16" [attr.y]="mon.ry(v) + 3" font-size="8" text-anchor="end" fill="#888">{{ v }}</text>
+              }
+              <polyline fill="none" stroke="#7c5cf0" stroke-width="2" [attr.points]="mon.rPuntos"/>
+              @for (m of mon.rMeses; track m.m) {
+                <text [attr.x]="m.x" [attr.y]="mon.rH - 4" font-size="8" text-anchor="middle" fill="#888">{{ m.m }}</text>
+              }
+            </svg>
+          </div></div>
+      </div>
+      <p class="muted small">Cliente desde febrero de 2026 · Prefiere entregas por la tarde.</p></div>
+  </div>
+</section>

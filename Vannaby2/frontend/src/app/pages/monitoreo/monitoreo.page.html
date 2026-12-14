@@ -1,0 +1,13 @@
+<vb-shell [titulo]="m.tituloVista()">
+  @switch (m.vista()) {
+    @case ('v-hub') { <app-mon-hub /> }
+    @case ('v-pedidos') { <app-mon-pedidos /> }
+    @case ('v-almacen') { <app-mon-almacen /> }
+    @case ('v-clientes') { <app-mon-clientes /> }
+    @case ('v-auditoria') { <app-mon-auditoria /> }
+    @case ('v-consumo') { <app-mon-consumo /> }
+    @case ('v-cliente-detalle') { <app-mon-cliente-detalle /> }
+    @case ('v-seguimiento') { <app-mon-seguimiento /> }
+    @case ('v-inspeccion') { <app-mon-inspeccion /> }
+  }
+</vb-shell>

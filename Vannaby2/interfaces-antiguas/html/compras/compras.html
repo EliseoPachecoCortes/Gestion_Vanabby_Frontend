@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Compras | Repostería Vanabby</title>
+
+    <link rel="stylesheet" href="../../css/compartido/estructura.css">
+    <link rel="stylesheet" href="../../css/compras/compras.css">
+    <link rel="stylesheet" href="../../css/compras/modales.css">
+</head>
+
+<body class="pagina-sistema">
+
+    <aside class="barra-lateral" aria-label="Barra lateral">
+
+        <a href="../inicio/inicio.html" class="marca">
+            <strong>VANABBY</strong>
+            <small>Repostería</small>
+        </a>
+
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+            <a href="../inicio/inicio.html" class="enlace-inicio">
+                <span class="icono-navegacion" aria-hidden="true">⌂</span>
+                <span>Inicio</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <header class="barra-superior">
+
+            <section class="perfil-usuario" aria-label="Sesión actual">
+
+                <span class="icono-perfil" aria-hidden="true">◉</span>
+
+                <p class="datos-usuario">
+                    <strong id="nombre-usuario-actual">Usuario</strong>
+                    <small id="rol-usuario-actual">Sin identificar</small>
+                </p>
+
+            </section>
+
+            <time id="fecha-actual" class="fecha-actual"></time>
+
+            <button
+                type="button"
+                id="cerrar-sesion"
+                class="cerrar-sesion"
+                aria-label="Cerrar sesión"
+            >
+                <span aria-hidden="true">⇥</span>
+            </button>
+
+        </header>
+
+        <main class="contenido-principal">
+
+            <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+
+                <h1 id="titulo-bienvenida">Gestión de Compras</h1>
+
+                <p>Administración de insumos, proveedores y órdenes de compra.</p>
+
+            </section>
+
+            <section class="seccion-compras" aria-labelledby="titulo-compras">
+
+                <header class="encabezado-compras">
+
+                    <h2 id="titulo-compras">Control de Compras</h2>
+
+                    <nav class="acciones-proveedores" aria-label="Gestión de proveedores">
+
+                        <button
+                            type="button"
+                            class="boton-secundario"
+                            data-modal="registrar-proveedor"
+                        >
+                            + Registrar proveedor
+                        </button>
+
+                        <button
+                            type="button"
+                            class="boton-secundario"
+                            data-modal="lista-proveedores"
+                        >
+                            Ver proveedores
+                        </button>
+
+                    </nav>
+
+                </header>
+
+                <div class="compras-grid">
+
+                    <!-- Almacén de insumos -->
+                    <section class="panel-insumos" aria-labelledby="titulo-insumos">
+
+                        <header class="encabezado-panel">
+
+                            <h3 id="titulo-insumos">Almacén de Insumos</h3>
+
+                            <span id="contador-insumos">0 insumos</span>
+
+                        </header>
+
+                        <label for="buscar-insumo" class="titulo-oculto">
+                            Buscar insumo
+                        </label>
+
+                        <input
+                            type="search"
+                            id="buscar-insumo"
+                            class="campo-busqueda"
+                            placeholder="Buscar insumo o ingrediente..."
+                        >
+
+                        <ul
+                            id="lista-insumos"
+                            class="lista-insumos"
+                            aria-label="Insumos disponibles"
+                        ></ul>
+
+                        <p id="estado-insumos" class="estado-vacio" role="status">
+                            No hay insumos para mostrar.
+                        </p>
+
+                        <footer class="pie-panel">
+                            <p>Selecciona los insumos que necesites para tu compra.</p>
+                        </footer>
+
+                    </section>
+
+                    <!-- Orden de compra -->
+                    <aside class="panel-orden" aria-labelledby="titulo-orden">
+
+                        <header class="encabezado-panel">
+
+                            <h3 id="titulo-orden">Orden de Compra</h3>
+
+                            <span id="contador-orden">0 insumos</span>
+
+                        </header>
+
+                        <form id="formulario-compra">
+
+                            <label for="seleccionar-proveedor">
+                                Proveedor
+                            </label>
+
+                            <select
+                                id="seleccionar-proveedor"
+                                name="proveedor"
+                                class="campo-formulario"
+                                required
+                            >
+                                <option value="">Selecciona un proveedor</option>
+                            </select>
+
+                            <ul
+                                id="lista-orden"
+                                class="lista-orden"
+                                aria-label="Insumos de la orden"
+                            ></ul>
+
+                            <p id="orden-vacia" class="estado-vacio">
+                                Aún no agregas insumos a la orden.
+                            </p>
+
+                            <section class="resumen-orden" aria-label="Resumen de compra">
+
+                                <p>
+                                    <span>Total estimado</span>
+                                    <strong id="total-orden">$0.00</strong>
+                                </p>
+
+                                <small id="resumen-unidades">
+                                    0 unidades en esta compra
+                                </small>
+
+                            </section>
+
+                            <button
+                                type="submit"
+                                id="registrar-compra"
+                                class="boton-principal"
+                                disabled
+                            >
+                                Registrar compra
+                            </button>
+
+                            <p
+                                id="mensaje-compra"
+                                class="mensaje-operacion"
+                                role="status"
+                                hidden
+                            ></p>
+
+                        </form>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="pie-pagina">
+            <small>Repostería Vanabby - Sistema de Gestión</small>
+        </footer>
+
+    </div>
+
+    <!-- Plantilla de insumos -->
+    <template id="plantilla-insumo">
+
+        <li class="elemento-insumo">
+
+            <article class="tarjeta-insumo">
+
+                <header>
+                    <h4 class="nombre-insumo"></h4>
+                    <span class="stock-insumo"></span>
+                </header>
+
+                <p class="precio-insumo"></p>
+
+                <button
+                    type="button"
+                    class="boton-agregar"
+                    data-accion="agregar"
+                    aria-label="Agregar insumo a la orden"
+                >
+                    + Agregar
+                </button>
+
+            </article>
+
+        </li>
+
+    </template>
+
+    <!-- Plantilla de insumos seleccionados -->
+    <template id="plantilla-orden">
+
+        <li class="elemento-orden">
+
+            <article class="tarjeta-orden">
+
+                <header>
+                    <h4 class="nombre-insumo"></h4>
+
+                    <button
+                        type="button"
+                        class="boton-quitar"
+                        data-accion="quitar"
+                        aria-label="Quitar insumo"
+                    >
+                        ×
+                    </button>
+                </header>
+
+                <p class="subtotal-insumo"></p>
+
+                <section class="controles-cantidad" aria-label="Cantidad">
+
+                    <button
+                        type="button"
+                        data-accion="restar"
+                        aria-label="Disminuir cantidad"
+                    >
+                        −
+                    </button>
+
+                    <output class="cantidad-insumo">1</output>
+
+                    <button
+                        type="button"
+                        data-accion="sumar"
+                        aria-label="Aumentar cantidad"
+                    >
+                        +
+                    </button>
+
+                </section>
+
+            </article>
+
+        </li>
+
+    </template>
+
+    <!-- Modales independientes -->
+    <div id="contenedor-modales"></div>
+
+    <script src="../../js/compartido/estructura.js" defer></script>
+    <script src="../../js/compras/compras.js" defer></script>
+
+</body>
+
+</html>

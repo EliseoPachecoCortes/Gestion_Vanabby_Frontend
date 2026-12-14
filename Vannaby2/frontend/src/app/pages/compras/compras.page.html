@@ -1,0 +1,39 @@
+<vb-shell>
+  <section class="banner">
+    <div><h1>¡Hola {{ auth.usuario()?.nombre }}!</h1><p>Panel de Control de Compras</p></div>
+    <div class="banner__actions">
+      <button class="btn btn-green" (click)="abrirFormProveedor()"><i class="bi bi-person-plus" aria-hidden="true"></i> Registrar Proveedor</button>
+      <button class="btn btn-green" (click)="verProveedores()">Ver Proveedores</button>
+    </div>
+  </section>
+
+  <div class="compras-grid">
+    <app-insumos-panel [insumos]="almacen.insumos()" (agregar)="agregar($event)" (consultaAplicada)="confirmarConsultaInsumos($event)" />
+    <app-orden-compra
+      [lineas]="lineas()" [proveedores]="svc.proveedores()" [proveedorSel]="proveedorSel()" [fechaEsperada]="fechaEsperada()" [errores]="erroresOrden()"
+      [total]="total()" [guardando]="guardando()"
+      (proveedorCambio)="cambiarProveedor($event)" (fechaCambio)="cambiarFecha($event)"
+      (quitar)="quitar($event)" (cambiar)="cambiar($event.id, $event.delta)" (fijar)="fijar($event.id, $event.cantidad)"
+      (registrar)="registrarCompra()" />
+  </div>
+
+  <div style="margin-top:22px">
+    <app-historial-compras [compras]="svc.compras()" (filtroCambio)="filtrarCompras($event)" (recibir)="recibiendo.set($event)" (cancelar)="cancelarCompra($event)" />
+  </div>
+</vb-shell>
+
+@if (formProveedor(); as fp) {
+  <app-proveedor-form-modal [proveedor]="fp.editando" (guardado)="guardarProveedor(fp.editando, $event)" (cerrar)="formProveedor.set(null)" />
+}
+@if (listaAbierta()) {
+  <app-proveedores-lista-modal
+    [proveedores]="svc.proveedores()" (cerrar)="listaAbierta.set(false)"
+    (editar)="listaAbierta.set(false); abrirFormProveedor($event)" (eliminar)="eliminando.set($event)" />
+}
+@if (eliminando(); as p) {
+  <vb-confirm titulo="Eliminar Proveedor" mensaje="¿Estás seguro de que deseas eliminar este proveedor?" [nombre]="p.nombre"
+              (confirmar)="confirmarEliminar(p)" (cancelar)="eliminando.set(null)" />
+}
+@if (recibiendo(); as c) {
+  <app-recibir-compra-modal [compra]="c" (confirmar)="recibir(c, $event)" (cerrar)="recibiendo.set(null)" />
+}

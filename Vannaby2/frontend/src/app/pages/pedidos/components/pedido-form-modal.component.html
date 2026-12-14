@@ -1,0 +1,71 @@
+<vb-modal (cerrar)="cerrar.emit()">
+  <form class="modal modal--lg" id="formPedido" novalidate (ngSubmit)="guardar()">
+    <div class="modal__head"><span style="margin:auto" id="tituloRegistro">{{ pedido() ? 'Editar Pedido #' + pedido()!.folio : 'Registrar Pedido' }}</span><button type="button" (click)="cerrar.emit()">×</button></div>
+    <div class="modal__body">
+      <h3 class="sec">Selección de Cliente</h3>
+      <div class="form-grid">
+        <div class="field buscador-wrap"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="buscarCliente" placeholder="Buscar cliente..." [ngModel]="buscar()" (ngModelChange)="buscar.set($event)"></div>
+        <div class="field">
+          <select name="cliente" [ngModel]="clienteSel()" (ngModelChange)="clienteSel.set($event)">
+            <option value="">Seleccione al cliente</option>
+            @for (c of clientesFiltrados(); track c.id) { <option [value]="'' + c.id">{{ c.nombre }}</option> }
+          </select>
+          <span class="error">{{ errores()['cliente'] }}</span>
+        </div>
+      </div>
+
+      <h3 class="sec">Información del Cliente <span class="muted small"><i class="bi bi-lock" aria-hidden="true"></i> Solo lectura</span></h3>
+            <div class="form-grid">
+        <div class="field"><input placeholder="Nombre completo" readonly [value]="clienteActual().nombre"></div>
+        <div class="field"><input placeholder="Teléfono" readonly [value]="clienteActual().telefono"></div>
+        <div class="field"><input placeholder="Colonia" readonly [value]="clienteActual().colonia"></div>
+        <div class="field"><input placeholder="Calle" readonly [value]="clienteActual().calle"></div>
+        <div class="field"><input placeholder="Núm. exterior" readonly [value]="clienteActual().numExt"></div>
+        <div class="field"><input placeholder="Ciudad" readonly [value]="clienteActual().municipio"></div>
+        <div class="field"><input placeholder="Estado" readonly [value]="clienteActual().estado"></div>
+        <div class="field"><input placeholder="Código postal" readonly [value]="clienteActual().cp"></div>
+      </div>
+
+      <h3 class="sec">Entrega</h3>
+      <div class="entrega">
+        <div class="field"><select name="modalidad" [(ngModel)]="modalidad" (ngModelChange)="modalidadSig.set($event)"><option value="">Modalidad</option><option>A domicilio</option><option>Recoger en tienda</option></select><span class="error">{{ errores()['modalidad'] }}</span></div>
+        <div class="field icono-campo"><input type="date" name="fecha" [(ngModel)]="fecha" [min]="fechaMin"><i class="bi bi-calendar3" aria-hidden="true"></i><span class="error">{{ errores()['fecha'] }}</span></div>
+        <div class="field icono-campo"><input type="time" name="hora" [(ngModel)]="hora"><i class="bi bi-clock" aria-hidden="true"></i><span class="error">{{ errores()['hora'] }}</span></div>
+        <div class="field"><select name="prioridad" [(ngModel)]="prioridad">@for (x of prioridades(); track x) { <option>{{ x }}</option> }</select></div>
+      </div>
+
+      <h3 class="sec">Resumen del pedido <span class="muted small">Importe</span></h3>
+      <div class="agregar-prod">
+        <select name="prodSel" [(ngModel)]="prodSel">
+          @for (p of productos(); track p.id) { <option [ngValue]="p.id">{{ p.nombre }} — {{ p.precio | moneda }}</option> }
+        </select>
+        <input type="number" name="cantidad" min="1" [(ngModel)]="cantidad">
+        <button type="button" class="btn btn-outline" (click)="agregarProducto()">Agregar</button>
+      </div>
+      <span class="error">{{ errores()['items'] }}</span>
+      <ul class="items">
+        @for (i of borrador(); track $index) {
+          <li><span class="n">{{ $index + 1 }}</span><span class="desc">{{ producto(i.productoId)?.nombre }} × {{ i.cantidad }}</span>
+            <strong>{{ i.precio * i.cantidad | moneda }}</strong>
+            <button type="button" class="quitar" title="Quitar" (click)="quitar($index)"><i class="bi bi-x-lg" aria-hidden="true"></i></button></li>
+        }
+      </ul>
+      <div class="linea-envio"><span>Envío (Oaxaca, Oaxaca):</span><span>{{ envioBorrador() | moneda }}</span></div>
+      @if (errores()['general']) {
+        <p class="error" role="alert">{{ errores()['general'] }}</p>
+      }
+      @if (errores()['prioridad']) {
+        <p class="error" role="alert">{{ errores()['prioridad'] }}</p>
+      }
+
+      <div class="total-box"><strong>TOTAL MXN:</strong><strong>{{ totalBorrador() | moneda }}</strong></div>
+    </div>
+    <div class="modal__foot">
+      <span class="muted small" style="align-self:center">Revisa los datos antes de guardar.</span>
+      <div>
+        <button type="button" class="btn btn-salmon" (click)="cerrar.emit()">Cancelar</button>
+        <button type="submit" class="btn btn-green">Guardar <i class="bi bi-check-lg" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </form>
+</vb-modal>

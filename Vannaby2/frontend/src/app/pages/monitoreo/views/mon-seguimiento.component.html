@@ -1,0 +1,33 @@
+<section class="view" id="v-seguimiento">
+  <button class="link-back" (click)="mon.ir('v-pedidos')">← Volver a Monitoreo de Pedidos</button>
+  <div class="two-col rev">
+    <div>
+      <div class="card perfil2"><div class="avatar-sm lg">AG</div><div><b>Ana García</b><br><small class="muted">Cliente VIP · 8 pedidos</small><p class="small mt"><i class='bi bi-geo-alt' aria-hidden='true'></i> Av. Reforma 123<br><span class="muted">Zona Norte, Ciudad de México · Tel. 55 1234 5678</span></p></div><span class="badge badge-lilac">• En Ruta</span></div>
+      <div class="card mt"><div class="row-between"><h3>Desglose del pedido</h3><span class="badge badge-green">• Pagado</span></div>
+        <div class="item-ped"><span class="ico"><i class='bi bi-cake2' aria-hidden='true'></i></span><div><b>Red Velvet Aniversario - $1,500 MXN</b><br><small class="muted">1 pastel · 12 porciones · Mensaje: "Feliz aniversario"</small></div></div>
+        <div class="row-between small mt"><span class="muted">Total pagado · Transferencia #PG-0812</span><b>$1,500 MXN</b></div></div>
+      <div class="card mt"><h3>Seguimiento del pedido</h3>
+        <div class="timeline zona-datos pad-sm" id="timeline">
+          @for (p of mon.pasos(); track p.nombre) {
+          <div class="t-step" [class]="'t-step ' + p.clase"><i>{{ p.clase === 'hecho' ? '✓' : '' }}</i><b>{{ p.nombre }}</b><br>{{ p.hora }}@if (p.tiempo) {<small class="t-tiempo">{{ p.tiempo }}</small>}</div>
+          }
+        </div></div>
+    </div>
+    <div class="card">
+      <h3>Envío y repartidor</h3>
+      <div class="two-col rev inner"><div class="box"><small class="muted">Repartidor asignado</small><br><b>E. Torres</b> <small class="muted">ID: DRV-882</small></div><div class="box"><small class="muted">Hora estimada de entrega</small><br><b>14:45</b> <small class="red">+15 min estimado</small></div></div>
+      <div class="row-between small mt"><b>Ruta de entrega</b><span class="link">Zona Norte</span></div>
+      <svg class="mapa" viewBox="0 0 360 200" aria-label="Mapa ilustrativo de la ruta">
+        <rect width="360" height="200" fill="#eef0ec"/>
+        <g fill="#dfe3dc"><rect x="10" y="10" width="90" height="60"/><rect x="115" y="10" width="110" height="60"/><rect x="240" y="10" width="110" height="60"/><rect x="10" y="85" width="90" height="50"/><rect x="240" y="85" width="110" height="50"/><rect x="10" y="150" width="340" height="40"/></g>
+        <rect x="125" y="85" width="100" height="50" fill="#d3e5d0" rx="6"/>
+        <polyline id="ruta" points="35,150 35,110 105,110 105,70 235,70 235,25" fill="none" stroke="#7c5cf0" stroke-width="3"/>
+        <circle cx="35" cy="150" r="5" fill="#fff" stroke="#7c5cf0" stroke-width="2"/>
+        <circle cx="244" cy="19" r="3.5" fill="#7c5cf0"/><text x="251" y="22" font-size="10" fill="#333">Zona Norte</text>
+      </svg>
+      <div class="row-between mt"><span class="small">Velocidad actual</span>…</div>
+<div class="alerta amarilla small">…</div>
+<p class="muted small mt">El cliente ha sido notificado…</p>
+  </div>
+  </div>
+</section>

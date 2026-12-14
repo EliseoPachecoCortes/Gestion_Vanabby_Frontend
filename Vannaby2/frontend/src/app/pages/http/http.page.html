@@ -1,0 +1,32 @@
+<!-- K.I.S.S: Keep on simple stupid -->
+
+<main class="http-pagina">
+    <section class="http-contenido"
+             aria-labelledby="http-titulo">
+
+        <p class="http-codigo">
+            {{ codigo() ?? '—' }}
+        </p>
+
+        <h1 id="http-titulo">
+            {{ estado().titulo }}
+        </h1>
+
+        @if (imagen(); as recurso) {
+            <figure class="http-imagen">
+                <img [src]="recurso"
+                     alt="Ilustración de Utane Uta">
+            </figure>
+        }
+
+        <p class="http-mensaje">
+            {{ estado().mensaje }}
+        </p>
+
+        <a routerLink="/inicio"
+           class="http-regresar">
+            Regresar al inicio
+        </a>
+
+    </section>
+</main>

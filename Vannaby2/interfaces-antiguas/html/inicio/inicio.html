@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inicio | Repostería Vanabby</title>
+
+    <link rel="stylesheet" href="../../css/compartido/estructura.css">
+    <link rel="stylesheet" href="../../css/inicio/inicio.css">
+</head>
+
+<body class="pagina-sistema">
+
+    <!-- Navegación lateral -->
+    <aside class="barra-lateral" aria-label="Barra lateral">
+
+        <a href="./inicio.html" class="marca">
+            <strong>VANABBY</strong>
+            <small>Repostería</small>
+        </a>
+
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+
+            <a href="./inicio.html" class="enlace-inicio" aria-current="page">
+                <span class="icono-navegacion" aria-hidden="true">⌂</span>
+                <span>Inicio</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <div class="estructura-principal">
+
+        <!-- Encabezado compartido -->
+        <header class="barra-superior">
+
+            <section class="perfil-usuario" aria-label="Sesión actual">
+
+                <span class="icono-perfil" aria-hidden="true">◉</span>
+
+                <p class="datos-usuario">
+                    <strong id="nombre-usuario-actual">Usuario</strong>
+                    <small id="rol-usuario-actual">Sin identificar</small>
+                </p>
+
+            </section>
+
+            <time id="fecha-actual" class="fecha-actual"></time>
+
+            <button
+                type="button"
+                id="cerrar-sesion"
+                class="cerrar-sesion"
+                aria-label="Cerrar sesión"
+                title="Cerrar sesión"
+            >
+                <span aria-hidden="true">⇥</span>
+            </button>
+
+        </header>
+
+        <main class="contenido-principal">
+
+            <!-- Bienvenida -->
+            <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+
+                <h1 id="titulo-bienvenida">
+                    Bienvenido a Repostería Vanabby
+                </h1>
+
+                <p>Panel de Control</p>
+
+            </section>
+
+            <!-- Módulos del sistema -->
+            <section class="seccion-modulos" aria-labelledby="titulo-modulos">
+
+                <h2 id="titulo-modulos" class="titulo-oculto">
+                    Módulos del sistema
+                </h2>
+
+                <section
+                    id="grupo-modulos-uno"
+                    class="grupo-modulos"
+                    aria-label="Primer grupo de módulos"
+                >
+
+                    <nav class="cuadricula-modulos" aria-label="Acceso a módulos">
+
+                        <a href="../../productos.html" class="tarjeta-modulo modulo-productos">
+                            <span class="icono-modulo" aria-hidden="true">♢</span>
+                            <span>Productos</span>
+                        </a>
+
+                        <a href="../../clientes.html" class="tarjeta-modulo modulo-clientes">
+                            <span class="icono-modulo" aria-hidden="true">♙</span>
+                            <span>Clientes</span>
+                        </a>
+
+                        <a href="../../pagos.html" class="tarjeta-modulo modulo-pagos">
+                            <span class="icono-modulo" aria-hidden="true">$</span>
+                            <span>Pagos</span>
+                        </a>
+
+                        <a href="../../envios.html" class="tarjeta-modulo modulo-envios">
+                            <span class="icono-modulo" aria-hidden="true">➤</span>
+                            <span>Envíos</span>
+                        </a>
+
+                    </nav>
+
+                </section>
+
+                <section
+                    id="grupo-modulos-dos"
+                    class="grupo-modulos"
+                    aria-label="Segundo grupo de módulos"
+                    hidden
+                >
+
+                    <nav class="cuadricula-modulos" aria-label="Acceso a módulos">
+
+                        <a href="../../almacen.html" class="tarjeta-modulo modulo-almacen">
+                            <span class="icono-modulo" aria-hidden="true">□</span>
+                            <span>Almacén</span>
+                        </a>
+
+                        <a href="../../compras.html" class="tarjeta-modulo modulo-compras">
+                            <span class="icono-modulo" aria-hidden="true">▤</span>
+                            <span>Compras</span>
+                        </a>
+
+                        <a href="../../monitoreo.html" class="tarjeta-modulo modulo-monitoreo">
+                            <span class="icono-modulo" aria-hidden="true">▥</span>
+                            <span>Monitoreo</span>
+                        </a>
+
+                        <a href="../../pedidos.html" class="tarjeta-modulo modulo-pedidos">
+                            <span class="icono-modulo" aria-hidden="true">☷</span>
+                            <span>Pedidos</span>
+                        </a>
+
+                    </nav>
+
+                </section>
+
+                <nav class="controles-carrusel" aria-label="Controles de módulos">
+
+                    <button
+                        type="button"
+                        id="modulos-anteriores"
+                        class="control-carrusel"
+                        aria-label="Módulos anteriores"
+                        disabled
+                    >
+                        &#10094;
+                    </button>
+
+                    <button
+                        type="button"
+                        id="modulos-siguientes"
+                        class="control-carrusel"
+                        aria-label="Módulos siguientes"
+                    >
+                        &#10095;
+                    </button>
+
+                </nav>
+
+            </section>
+
+            <!-- Productos destacados -->
+            <section class="seccion-destacados" aria-labelledby="titulo-destacados">
+
+                <header class="encabezado-destacados">
+
+                    <h2 id="titulo-destacados">Productos Destacados</h2>
+
+                    <a href="../../productos.html" class="ver-mas">
+                        Ver más
+                    </a>
+
+                </header>
+
+                <section
+                    id="lista-productos-destacados"
+                    class="cuadricula-productos"
+                    aria-label="Listado de productos destacados"
+                ></section>
+
+                <p id="estado-productos" class="estado-productos">
+                    Los productos destacados todavía no están disponibles.
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer class="pie-pagina">
+            <small>Repostería Vanabby - Sistema de Gestión</small>
+        </footer>
+
+    </div>
+
+    <!-- Plantilla reutilizable para productos -->
+    <template id="plantilla-producto">
+
+        <article class="tarjeta-producto">
+
+            <figure class="contenido-producto">
+
+                <img
+                    class="imagen-producto"
+                    src=""
+                    alt=""
+                    loading="lazy"
+                >
+
+                <figcaption class="datos-producto">
+                    <span class="nombre-producto"></span>
+                    <span class="precio-producto"></span>
+                </figcaption>
+
+            </figure>
+
+            <button
+                type="button"
+                class="boton-vista-rapida"
+            >
+                Vista rápida
+            </button>
+
+            <button
+                type="button"
+                class="boton-agregar-rapido"
+                aria-label="Agregar producto al pedido"
+            >
+                +
+            </button>
+
+        </article>
+
+    </template>
+
+    <script src="../../js/compartido/estructura.js" defer></script>
+    <script src="../../js/inicio/inicio.js" defer></script>
+
+</body>
+
+</html>

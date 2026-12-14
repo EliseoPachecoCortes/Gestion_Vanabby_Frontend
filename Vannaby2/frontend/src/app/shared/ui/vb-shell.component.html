@@ -1,0 +1,20 @@
+<div class="app">
+  <aside class="sidebar">
+    <a class="marca" routerLink="/inicio" aria-label="Vanabby, página principal"><strong>VANABBY</strong><small>Repostería</small></a>
+    <nav aria-label="Navegación principal"><a class="side-btn" routerLink="/inicio"><i class="bi bi-house-door" aria-hidden="true"></i><span>Inicio</span></a></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__title">{{ titulo() }}</div>
+      <div class="topbar__user">
+        <i class="bi bi-person-circle avatar-icon" aria-hidden="true"></i>
+        <div class="user-info"><strong>{{ auth.usuario()?.nombre }}</strong><small>{{ auth.rolEtiqueta() }}</small></div>
+        <time class="topbar__date">{{ hoy | fechaCorta }}</time>
+        <a class="btn-salir" href="/login" (click)="cerrarSesion($event)" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <main class="content"><ng-content /></main>
+  </div>
+</div>

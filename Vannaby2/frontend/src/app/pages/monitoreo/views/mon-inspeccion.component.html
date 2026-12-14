@@ -1,0 +1,23 @@
+<section class="view" id="v-inspeccion">
+  <button class="link-back" (click)="mon.ir('v-auditoria')">← Volver a Bitácora</button>
+  @if (mon.inspeccion(); as r) {
+  <div class="card insp">
+    <div class="alerta" id="inspAlerta" [hidden]="!r.sensible"><b><i class='bi bi-shield-check' aria-hidden='true'></i> Acción Sensible Registrada: {{ r.titulo }}</b></div>
+    <div class="row-between mt"><h2 id="inspTitulo">{{ mon.inspTitulo() }}</h2><span class="badge badge-lilac">• Solo lectura</span></div>
+    <p class="muted small" id="inspSub">{{ mon.inspSub() }}</p>
+    <div class="form-grid zona-datos pad-sm mt" id="inspDatos">
+      <div class="dato"><small>Usuario</small><b>{{ r.usuario }} - {{ r.rol }}</b></div>
+      <div class="dato"><small>Fecha y hora</small><b>{{ r.fecha }}, {{ r.hora }}</b></div>
+      <div class="dato"><small>IP</small><b>{{ r.ip }}</b></div>
+      <div class="dato"><small>Dispositivo</small><b>{{ r.dispositivo }}</b></div>
+    </div>
+    <div class="form-grid zona-datos pad-sm mt" id="inspValores">
+      <div class="valor ant"><small>Valor Anterior</small><b>{{ r.anterior }}</b></div>
+      <div class="valor nue"><small>Valor Nuevo</small><b>{{ r.nuevo }}</b></div>
+    </div>
+    <div class="row-between mt"><div><b class="small">Registro protegido e inalterable</b><br><small class="muted">Conserva el historial completo de la modificación.</small></div><button class="btn btn-primary" id="btnReportePDF" (click)="mon.imprimir()">Descargar Reporte PDF</button></div>
+  </div>
+  } @else {
+  <div class="card insp"><p class="muted small">Selecciona un registro desde la bitácora para inspeccionarlo.</p></div>
+  }
+</section>

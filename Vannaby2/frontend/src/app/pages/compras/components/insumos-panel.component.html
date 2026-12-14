@@ -1,0 +1,23 @@
+<section class="card panel-insumos">
+          <div class="panel-head">
+            <h2><i class="bi bi-box-seam" aria-hidden="true"></i> Almacén de Insumos</h2>
+            <span class="muted small" id="contadorInsumos">{{ filtrados().length }} insumos</span>
+          </div>
+          <div class="buscador-wrap"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="buscarInsumo" class="buscador" placeholder="Buscar insumo o Ingrediente..." [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" (keyup.enter)="consultar()"></div>
+          <div class="insumos-grid" id="listaInsumos">
+            @for (i of filtrados(); track i.id) {
+              <article class="insumo">
+                <div class="insumo__icono"><i [class]="'bi ' + icono(i)"></i></div>
+                <div>
+                  <div class="insumo__nombre">{{ i.nombre }}</div>
+                  <div class="insumo__sub">{{ i.costo | moneda }} / {{ i.unidad }}</div>
+                </div>
+                <span [class]="'badge ' + claseStock(i) + ' insumo__stock'">Stock: {{ i.existencia }} {{ i.unidad }}</span>
+                <button class="btn-add" title="Agregar a la orden" style="grid-column:3;grid-row:2;justify-self:end" (click)="agregar.emit(i.id)">+</button>
+              </article>
+            } @empty {
+              <p class="muted small">No se encontraron insumos.</p>
+            }
+          </div>
+          <p class="muted small nota"><i class="bi bi-info-circle" aria-hidden="true"></i> Agrega los insumos que necesites a tu orden de compra.</p>
+        </section>

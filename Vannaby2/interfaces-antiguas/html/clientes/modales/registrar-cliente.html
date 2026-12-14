@@ -1,0 +1,292 @@
+
+<dialog
+    id="registrar-cliente"
+    class="modal-cliente"
+    aria-labelledby="titulo-registrar-cliente"
+>
+    <form
+        id="formulario-registrar-cliente"
+        class="formulario-cliente"
+        method="post"
+        enctype="multipart/form-data"
+    >
+
+        <header class="encabezado-modal">
+
+            <section class="titulo-modal">
+                <h2 id="titulo-registrar-cliente">
+                    Registrar cliente
+                </h2>
+
+                <p>
+                    Datos generales, información fiscal y comprobante de domicilio.
+                </p>
+            </section>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="registrar-cliente"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal" aria-label="Datos del nuevo cliente">
+
+            <!-- Tipo de persona -->
+            <fieldset class="grupo-formulario">
+
+                <legend>Tipo de persona</legend>
+
+                <section class="opciones-persona">
+
+                    <label class="opcion-persona">
+                        <input
+                            type="radio"
+                            name="tipo"
+                            value="pf"
+                            checked
+                        >
+                        Persona física
+                    </label>
+
+                    <label class="opcion-persona">
+                        <input
+                            type="radio"
+                            name="tipo"
+                            value="pm"
+                        >
+                        Persona moral
+                    </label>
+
+                </section>
+
+            </fieldset>
+
+            <!-- Información del cliente -->
+            <section
+                class="seccion-formulario"
+                aria-labelledby="titulo-datos-cliente"
+            >
+
+                <h3 id="titulo-datos-cliente">
+                    Datos del cliente
+                </h3>
+
+                <!-- Persona física -->
+                <fieldset
+                    id="registrar-campos-pf"
+                    class="grupo-formulario"
+                >
+
+                    <legend>Datos de persona física</legend>
+
+                    <section class="campos-formulario">
+
+                        <label for="registrar-nombre">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrar-nombre"
+                            name="nombre"
+                            class="campo-formulario"
+                            maxlength="80"
+                            required
+                        >
+
+                        <label for="registrar-apellido-paterno">
+                            Apellido paterno
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrar-apellido-paterno"
+                            name="apellido_paterno"
+                            class="campo-formulario"
+                            maxlength="80"
+                            required
+                        >
+
+                        <label for="registrar-apellido-materno">
+                            Apellido materno
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrar-apellido-materno"
+                            name="apellido_materno"
+                            class="campo-formulario"
+                            maxlength="80"
+                        >
+
+                        <label for="registrar-nombre-comercial">
+                            Nombre comercial (opcional)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrar-nombre-comercial"
+                            name="nombre_comercial"
+                            class="campo-formulario"
+                            maxlength="120"
+                        >
+
+                    </section>
+
+                </fieldset>
+
+                <!-- Persona moral -->
+                <fieldset
+                    id="registrar-campos-pm"
+                    class="grupo-formulario"
+                    hidden
+                    disabled
+                >
+
+                    <legend>Datos de persona moral</legend>
+
+                    <section class="campos-formulario">
+
+                        <label for="registrar-razon-social">
+                            Razón social
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrar-razon-social"
+                            name="razon_social"
+                            class="campo-formulario"
+                            maxlength="180"
+                            required
+                        >
+
+                    </section>
+
+                </fieldset>
+
+                <!-- Datos de contacto y fiscales -->
+                <fieldset class="grupo-formulario">
+
+                    <legend>Información fiscal y contacto</legend>
+
+                    <section class="campos-formulario">
+
+                        <label for="registrar-rfc">
+                            RFC
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrar-rfc"
+                            name="rfc"
+                            class="campo-formulario"
+                            minlength="12"
+                            maxlength="13"
+                            pattern="[A-Za-zÑñ&]{3,4}[0-9]{6}[A-Za-z0-9]{3}"
+                            placeholder="RFC del cliente"
+                            autocapitalize="characters"
+                            required
+                        >
+
+                        <label for="registrar-telefono">
+                            Teléfono de contacto
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="registrar-telefono"
+                            name="telefono"
+                            class="campo-formulario"
+                            inputmode="numeric"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            placeholder="9510000000"
+                            required
+                        >
+
+                    </section>
+
+                </fieldset>
+
+            </section>
+
+            <!-- Expediente -->
+            <section
+                class="seccion-formulario"
+                aria-labelledby="titulo-expediente-cliente"
+            >
+
+                <h3 id="titulo-expediente-cliente">
+                    Comprobante de domicilio
+                </h3>
+
+                <fieldset class="grupo-formulario">
+
+                    <legend>Documento PDF</legend>
+
+                    <label for="registrar-pdf" class="zona-archivo">
+                        Seleccionar comprobante de domicilio
+                    </label>
+
+                    <input
+                        type="file"
+                        id="registrar-pdf"
+                        name="comprobante_domicilio"
+                        class="campo-archivo"
+                        accept=".pdf,application/pdf"
+                    >
+
+                    <p
+                        id="registrar-nombre-archivo"
+                        class="nombre-archivo"
+                        aria-live="polite"
+                    >
+                        Ningún archivo seleccionado
+                    </p>
+
+                    <p class="ayuda-formulario">
+                        Puedes adjuntar un recibo de luz, agua u otro
+                        comprobante de domicilio en formato PDF.
+                    </p>
+
+                </fieldset>
+
+            </section>
+
+            <p
+                id="mensaje-registrar-cliente"
+                class="mensaje-operacion"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button type="reset" class="boton-limpiar">
+                Limpiar formulario
+            </button>
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="registrar-cliente"
+            >
+                Cancelar
+            </button>
+
+            <button type="submit" class="boton-principal">
+                Guardar cliente
+            </button>
+
+        </footer>
+
+    </form>
+</dialog>

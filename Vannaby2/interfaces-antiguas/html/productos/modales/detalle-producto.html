@@ -1,0 +1,177 @@
+
+<dialog
+    id="detalle-producto"
+    class="modal-producto"
+    aria-labelledby="titulo-detalle-producto"
+>
+    <article class="contenido-detalle">
+
+        <header class="encabezado-modal">
+
+            <h2 id="titulo-detalle-producto">
+                Detalle del Producto
+            </h2>
+
+            <button
+                type="button"
+                class="boton-cerrar-modal"
+                data-cerrar-modal="detalle-producto"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+
+        </header>
+
+        <section class="contenido-modal">
+
+            <!-- Identificación del producto -->
+            <section
+                class="resumen-producto"
+                aria-labelledby="detalle-nombre"
+            >
+
+                <figure class="figura-producto">
+
+                    <img
+                        id="detalle-imagen"
+                        class="imagen-detalle"
+                        alt=""
+                    >
+
+                    <figcaption>
+                        <h3 id="detalle-nombre"></h3>
+                        <span id="detalle-categoria"></span>
+                    </figcaption>
+
+                </figure>
+
+                <p class="estado-detalle">
+                    Estado:
+                    <strong id="detalle-estado"></strong>
+                </p>
+
+            </section>
+
+            <!-- Información técnica -->
+            <section
+                class="seccion-detalle"
+                aria-labelledby="titulo-informacion-tecnica"
+            >
+
+                <h3 id="titulo-informacion-tecnica">
+                    Información técnica
+                </h3>
+
+                <dl class="lista-detalles">
+
+                    <dt>Formato:</dt>
+                    <dd id="detalle-formato"></dd>
+
+                    <dt>Conservación:</dt>
+                    <dd id="detalle-conservacion"></dd>
+
+                    <dt>Caducidad:</dt>
+                    <dd id="detalle-caducidad"></dd>
+
+                    <dt>Tiempo de preparación:</dt>
+                    <dd id="detalle-preparacion"></dd>
+
+                </dl>
+
+            </section>
+
+            <!-- Ingredientes -->
+            <section
+                class="seccion-detalle"
+                aria-labelledby="titulo-ingredientes"
+            >
+
+                <h3 id="titulo-ingredientes">
+                    Ingredientes
+                </h3>
+
+                <ul
+                    id="detalle-ingredientes"
+                    class="lista-ingredientes"
+                ></ul>
+
+                <p class="informacion-alergenos">
+                    <strong>Alérgenos:</strong>
+                    <span id="detalle-alergenos"></span>
+                </p>
+
+            </section>
+
+            <!-- Información comercial -->
+            <section
+                class="seccion-detalle"
+                aria-labelledby="titulo-informacion-comercial"
+            >
+
+                <h3 id="titulo-informacion-comercial">
+                    Información comercial
+                </h3>
+
+                <dl class="lista-detalles">
+
+                    <dt>Precio base:</dt>
+                    <dd id="detalle-precio-base"></dd>
+
+                    <dt>Precio de venta:</dt>
+                    <dd
+                        id="detalle-precio"
+                        class="precio-destacado"
+                    ></dd>
+
+                    <dt>Existencias:</dt>
+                    <dd id="detalle-stock"></dd>
+
+                </dl>
+
+            </section>
+
+        </section>
+
+        <footer class="pie-modal">
+
+            <button
+                type="button"
+                class="boton-cancelar"
+                data-cerrar-modal="detalle-producto"
+            >
+                Cerrar
+            </button>
+
+            <button
+                type="button"
+                id="detalle-editar-producto"
+                class="boton-secundario"
+                data-modal="editar-producto"
+            >
+                Editar producto
+            </button>
+
+            <button
+                type="button"
+                id="detalle-mandar-envio"
+                class="boton-secundario"
+                data-accion="envio"
+            >
+                Mandar a envío
+            </button>
+
+            <button
+                type="button"
+                id="detalle-actualizar-estado"
+                class="boton-principal"
+                data-accion="estado"
+            >
+                Actualizar estado
+            </button>
+
+        </footer>
+
+    </article>
+
+</dialog>
